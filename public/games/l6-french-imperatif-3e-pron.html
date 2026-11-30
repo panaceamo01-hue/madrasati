@@ -141,12 +141,12 @@ const scr=[
 const R=[{a:'بعد',pre:'في الأمر المثبت، الضمير يأتي',post:'الفعل مع شرطة: Lève-toi !',t:'up',k:-8,choices:['بعد','قبل'],h:'في الأمر المثبت الضمير بعد الفعل: Lève-toi !'},
  {a:'قبل',pre:'في النهي، الضمير يعود',post:'الفعل: Ne te lève pas !',t:'down',k:8,choices:['قبل','بعد'],h:'في النهي الضمير قبل الفعل: Ne te lève pas !'}];
 const Q=[
- {q:'«___ ton cartable et viens !»',o:['Prends','Prend','Prenons','Prenez'],a:0,h:'الفعل prendre في الأمر مع tu هو «prends».'},
- {q:'«___ à l’école, mon fils !»',o:['Va','Vas','Allons','Allez'],a:0,h:'الفعل aller في الأمر مع tu هو «va» بلا s.'},
- {q:'«___ tes devoirs maintenant !»',o:['Fais','Fait','Faisons','Faites'],a:0,h:'الفعل faire في الأمر مع tu هو «fais».'},
- {q:'«___ vite, il est tard !»',o:['Lève-toi','Te lève','Lève-tu','Lèves-toi'],a:0,h:'في الأمر المثبت الضمير بعد الفعل، وte تصير toi.'},
- {q:'«___ les mains avant de manger !»',o:['Lave-toi','Te lave','Lave-tu','Laves-toi'],a:0,h:'الفعل se laver في الأمر مع tu: Lave-toi !'},
- {q:'«Ne ___ pas tard ce soir.»',o:['te couche','couche-toi','te couches','couches-toi'],a:0,h:'في النهي يعود الضمير قبل الفعل: Ne te couche pas.'}
+ {q:'«___ ton cartable et viens !»',o:['Prend','Prends','Prenons','Prenez'],a:1,h:'الفعل prendre في الأمر مع tu هو «prends».'},
+ {q:'«___ à l’école, mon fils !»',o:['Allons','Va','Vas','Allez'],a:1,h:'الفعل aller في الأمر مع tu هو «va» بلا s.'},
+ {q:'«___ tes devoirs maintenant !»',o:['Fais','Faites','Faisons','Fait'],a:0,h:'الفعل faire في الأمر مع tu هو «fais».'},
+ {q:'«___ vite, il est tard !»',o:['Te lève','Lève-tu','Lève-toi','Lèves-toi'],a:2,h:'في الأمر المثبت الضمير بعد الفعل، وte تصير toi.'},
+ {q:'«___ les mains avant de manger !»',o:['Laves-toi','Te lave','Lave-toi','Lave-tu'],a:2,h:'الفعل se laver في الأمر مع tu: Lave-toi !'},
+ {q:'«Ne ___ pas tard ce soir.»',o:['couches-toi','te couche','couche-toi','te couches'],a:1,h:'في النهي يعود الضمير قبل الفعل: Ne te couche pas.'}
 ];
 
 /* تنقّل */

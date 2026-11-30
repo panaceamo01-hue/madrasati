@@ -144,22 +144,22 @@ const scr=[
 const R=[{a:'«où ?»',pre:'متمم المكان (CCL) يجيب عن سؤال',post:'(أين؟).',t:'up',k:-8,choices:['«où ?»','«quand ?»'],h:'متمم المكان يجيب عن «où ?» (أين؟).'},
  {a:'«quand ?»',pre:'متمم الزمان (CCT) يجيب عن سؤال',post:'(متى؟).',t:'down',k:8,choices:['«quand ?»','«où ?»'],h:'متمم الزمان يجيب عن «quand ?» (متى؟).'}];
 const Q=[
- {q:'«Je joue dans le jardin.» — CCL هو:',o:['dans le jardin','Je','joue','dans'],a:0,
+ {q:'«Je joue dans le jardin.» — CCL هو:',o:['dans le jardin','dans','joue','Je'],a:0,
   why:'«dans le jardin» يجيب عن سؤال «où ?»: أين ألعب؟ في الحديقة، فهو متمم المكان (CCL).',
   h:'متمم المكان يجيب عن «où ?» (أين؟).'},
- {q:'«Nous partons demain.» — CCT هو:',o:['demain','Nous','partons','à'],a:0,
+ {q:'«Nous partons demain.» — CCT هو:',o:['Nous','à','partons','demain'],a:3,
   why:'«demain» يجيب عن سؤال «quand ?»: متى نغادر؟ غدا، فهو متمم الزمان (CCT).',
   h:'متمم الزمان يجيب عن «quand ?» (متى؟).'},
- {q:'«Le chat dort sous la table.» — عن ماذا نسأل لنجد المتمم؟',o:['où ?','quand ?','comment ?','qui ?'],a:0,
+ {q:'«Le chat dort sous la table.» — عن ماذا نسأل لنجد المتمم؟',o:['où ?','comment ?','quand ?','qui ?'],a:0,
   why:'«sous la table» مكان، نسأل عنه بـ «où ?».',
   h:'«sous la table» مكان.'},
- {q:'«Elle arrive à huit heures.» — المتمم هو:',o:['à huit heures','Elle','arrive','heures'],a:0,
+ {q:'«Elle arrive à huit heures.» — المتمم هو:',o:['arrive','Elle','à huit heures','heures'],a:2,
   why:'«à huit heures» زمان، فهو متمم الزمان (CCT).',
   h:'«à huit heures» زمان.'},
- {q:'«Nous mangeons à la cantine à midi.» — CCL هو:',o:['à la cantine','à midi','Nous','mangeons'],a:0,
+ {q:'«Nous mangeons à la cantine à midi.» — CCL هو:',o:['mangeons','à la cantine','à midi','Nous'],a:1,
   why:'اسأل «où ?»: أين نأكل؟ في المقصف، فهو متمم المكان (CCL).',
   h:'اسأل «où ?».'},
- {q:'«Nous mangeons à la cantine à midi.» — CCT هو:',o:['à midi','à la cantine','Nous','mangeons'],a:0,
+ {q:'«Nous mangeons à la cantine à midi.» — CCT هو:',o:['à midi','mangeons','à la cantine','Nous'],a:0,
   why:'اسأل «quand ?»: متى نأكل؟ في الظهيرة، فهو متمم الزمان (CCT).',
   h:'اسأل «quand ?».'}
 ];

@@ -132,12 +132,12 @@ const R=[{a:'euse',pre:'الأسماء المنتهية بـ eur تصبح في �
  {a:'trice',pre:'الأسماء المنتهية بـ teur تصبح في المؤنث',post:'(مثل acteur ← actrice)',choices:['trice','euse','e'],h:'الأسماء في teur تصبح trice.'},
  {a:'e فقط',pre:'بعض الأسماء المنتهية بـ eur تضيف في المؤنث',post:'(مثل ingénieur ← ingénieure)',choices:['e فقط','euse','trice'],h:'بعض الأسماء تضيف e فقط في المؤنث.'}];
 const Q=[
- {q:'مؤنث «un chanteur»:',o:['une chanteuse','une chanteure','une chantreuse','une chanteur'],a:0,why:'chanteur ينتهي بـ eur فيصبح euse: une chanteuse.',h:'الأسماء في eur تصبح euse غالبا.'},
- {q:'مؤنث «un acteur»:',o:['une actrice','une acteuse','une actriceuse','une acteur'],a:0,why:'acteur ينتهي بـ teur فيصبح trice: une actrice.',h:'الأسماء في teur تصبح trice.'},
- {q:'مؤنث «un vendeur»:',o:['une vendeuse','une vendeure','une vendrice','une vendeur'],a:0,why:'vendeur ينتهي بـ eur فيصبح euse: une vendeuse.',h:'الأسماء في eur تصبح euse غالبا.'},
- {q:'مؤنث «un directeur»:',o:['une directrice','une directeuse','une directeure','une directeur'],a:0,why:'directeur ينتهي بـ teur فيصبح trice: une directrice.',h:'الأسماء في teur تصبح trice.'},
- {q:'أي جملة صحيحة في درس المؤنث في eur؟',o:['La chanteuse chante bien.','La chanteure chante bien.','La chantrice chante bien.','La chanteur chante bien.'],a:0,why:'chanteur مؤنثها chanteuse، فالجملة الصحيحة هي: La chanteuse chante bien.',h:'chanteur مؤنثها chanteuse.'},
- {q:'مؤنث «un ingénieur»:',o:['une ingénieure','une ingénieuse','une ingénietrice','une ingénieur'],a:0,why:'ingénieur يضيف e فقط في المؤنث: une ingénieure.',h:'ingénieur يضيف e فقط في المؤنث.'}
+ {q:'مؤنث «un chanteur»:',o:['une chanteure','une chanteuse','une chantreuse','une chanteur'],a:1,why:'chanteur ينتهي بـ eur فيصبح euse: une chanteuse.',h:'الأسماء في eur تصبح euse غالبا.'},
+ {q:'مؤنث «un acteur»:',o:['une acteur','une actriceuse','une actrice','une acteuse'],a:2,why:'acteur ينتهي بـ teur فيصبح trice: une actrice.',h:'الأسماء في teur تصبح trice.'},
+ {q:'مؤنث «un vendeur»:',o:['une vendrice','une vendeuse','une vendeur','une vendeure'],a:1,why:'vendeur ينتهي بـ eur فيصبح euse: une vendeuse.',h:'الأسماء في eur تصبح euse غالبا.'},
+ {q:'مؤنث «un directeur»:',o:['une directeur','une directeure','une directeuse','une directrice'],a:3,why:'directeur ينتهي بـ teur فيصبح trice: une directrice.',h:'الأسماء في teur تصبح trice.'},
+ {q:'أي جملة صحيحة في درس المؤنث في eur؟',o:['La chanteuse chante bien.','La chanteur chante bien.','La chanteure chante bien.','La chantrice chante bien.'],a:0,why:'chanteur مؤنثها chanteuse، فالجملة الصحيحة هي: La chanteuse chante bien.',h:'chanteur مؤنثها chanteuse.'},
+ {q:'مؤنث «un ingénieur»:',o:['une ingénietrice','une ingénieur','une ingénieure','une ingénieuse'],a:2,why:'ingénieur يضيف e فقط في المؤنث: une ingénieure.',h:'ingénieur يضيف e فقط في المؤنث.'}
 ];
 
 /* تنقّل */

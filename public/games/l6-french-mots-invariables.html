@@ -133,12 +133,12 @@ const scr=[
 const R=[{a:'e ولا s',pre:'الكلمة الثابتة لا تأخذ',post:'أبدا.',t:'no',k:-8,choices:['e ولا s','e فقط'],h:'الكلمة الثابتة لا تأخذ e ولا s أبدا.'},
  {a:'ثابتة',pre:'الظروف وحروف الجر وأدوات الربط كلمات',post:'لا تتغير.',t:'rock',k:8,choices:['ثابتة','متغيرة'],h:'الظروف وحروف الجر وأدوات الربط ثابتة.'}];
 const Q=[
- {q:'أي كلمة ثابتة (invariable)؟',o:['demain','petit','grand','joli'],a:0,why:'«demain» كلمة ثابتة لا تتغير أبدا.',h:'الكلمة الثابتة لا تأخذ e ولا s أبدا.'},
- {q:'أكمل: «Les enfants jouent ___» (ici)',o:['ici','icis','icie','icies'],a:0,why:'«ici» كلمة ثابتة تبقى كما هي.',h:'الكلمة الثابتة لا تأخذ e ولا s أبدا.'},
- {q:'أي كلمة لا تتغير أبدا؟',o:['beaucoup','beau','belle','beaux'],a:0,why:'«beaucoup» ظرف، والظروف ثابتة.',h:'beaucoup ظرف، والظروف ثابتة.'},
- {q:'أكمل: «Je vais ___ ma grand-mère.» (chez)',o:['chez','cheze','chezs','chezes'],a:0,why:'«chez» حرف جر ثابت.',h:'chez حرف جر ثابت.'},
- {q:'أكمل: «Les garçons sont ___ contents.»',o:['très','trèsse','trèss','trés'],a:0,why:'«très» ظرف ثابت لا يتغير أبدا.',h:'très ظرف ثابت لا يتغير أبدا.'},
- {q:'أي كلمة حرف جر ثابت (préposition invariable)؟',o:['dans','petite','grande','jolie'],a:0,why:'«dans» حرف جر ثابت.',h:'حروف الجر لا تأخذ e ولا s.'}
+ {q:'أي كلمة ثابتة (invariable)؟',o:['petit','grand','demain','joli'],a:2,why:'«demain» كلمة ثابتة لا تتغير أبدا.',h:'الكلمة الثابتة لا تأخذ e ولا s أبدا.'},
+ {q:'أكمل: «Les enfants jouent ___» (ici)',o:['icis','icies','ici','icie'],a:2,why:'«ici» كلمة ثابتة تبقى كما هي.',h:'الكلمة الثابتة لا تأخذ e ولا s أبدا.'},
+ {q:'أي كلمة لا تتغير أبدا؟',o:['beaux','beaucoup','belle','beau'],a:1,why:'«beaucoup» ظرف، والظروف ثابتة.',h:'beaucoup ظرف، والظروف ثابتة.'},
+ {q:'أكمل: «Je vais ___ ma grand-mère.» (chez)',o:['chezs','cheze','chezes','chez'],a:3,why:'«chez» حرف جر ثابت.',h:'chez حرف جر ثابت.'},
+ {q:'أكمل: «Les garçons sont ___ contents.»',o:['trèss','trèsse','très','trés'],a:2,why:'«très» ظرف ثابت لا يتغير أبدا.',h:'très ظرف ثابت لا يتغير أبدا.'},
+ {q:'أي كلمة حرف جر ثابت (préposition invariable)؟',o:['grande','jolie','dans','petite'],a:2,why:'«dans» حرف جر ثابت.',h:'حروف الجر لا تأخذ e ولا s.'}
 ];
 
 function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}

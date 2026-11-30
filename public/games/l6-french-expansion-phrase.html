@@ -141,12 +141,12 @@ const scr=[
 const R=[{a:'صفة أو متمم',pre:'توسيع الجملة يعني إضافة',post:'لتفصيل المعنى.',t:'up',k:-8,choices:['صفة أو متمم','حذف الفعل'],h:'التوسيع يعني إضافة صفة أو متمم.'},
  {a:'الصفات والمتممات',pre:'اختزال الجملة يعني حذف',post:'مع بقاء الفاعل والفعل.',t:'down',k:8,choices:['الصفات والمتممات','الفاعل والفعل'],h:'الاختزال يحذف الصفات والمتممات ويبقي الفاعل والفعل.'}];
 const Q=[
- {q:'«Le chat dort.» — كيف نوسّعها؟',o:['Le petit chat dort dans le jardin.','Le chat.','Dort.','Chat dort.'],a:0,h:'أضف صفة أو متمماً إلى الجملة.',why:'«Le petit chat dort dans le jardin.» جملة موسّعة بالصفة والمتمم.'},
- {q:'ما الذي نضيفه لتوسيع الجملة؟',o:['صفة أو متمم','نحذف الفعل','نحذف الفاعل','نحذف النقطة'],a:0,h:'التوسيع إضافة، لا حذف.',why:'نوسّع الجملة بإضافة صفة أو متمم.'},
- {q:'«Le petit chien blanc aboie dans la cour.» — الجملة المختزلة هي:',o:['Le chien aboie.','Le petit chien blanc aboie dans la cour.','Le chien blanc.','Aboie dans la cour.'],a:0,h:'احتفظ بالفاعل والفعل فقط.',why:'«Le chien aboie.» هي الجملة المختزلة: الفاعل والفعل فقط.'},
- {q:'أي جملة موسّعة؟',o:['Les élèves attentifs écoutent le maître en silence.','Les élèves écoutent.','Les élèves.','Écoutent.'],a:0,h:'الجملة الموسّعة فيها صفات أو متممات.',why:'«Les élèves attentifs écoutent le maître en silence.» جملة موسّعة.'},
- {q:'«Nous allons à la plage.» — وسّعها بمتمم زمان:',o:['Nous allons à la plage demain.','Nous allons.','À la plage.','Nous.'],a:0,h:'«demain» متمم زمان.',why:'«Nous allons à la plage demain.» أضفنا متمم الزمان demain.'},
- {q:'«Le grand arbre vert pousse dans le jardin depuis longtemps.» — ما العنصر الأساسي؟',o:['L’arbre pousse.','Le grand arbre vert.','Dans le jardin.','Depuis longtemps.'],a:0,h:'العنصر الأساسي هو الفاعل والفعل.',why:'العنصر الأساسي هو الفاعل والفعل: «L’arbre pousse.»'}
+ {q:'«Le chat dort.» — كيف نوسّعها؟',o:['Le petit chat dort dans le jardin.','Chat dort.','Le chat.','Dort.'],a:0,h:'أضف صفة أو متمماً إلى الجملة.',why:'«Le petit chat dort dans le jardin.» جملة موسّعة بالصفة والمتمم.'},
+ {q:'ما الذي نضيفه لتوسيع الجملة؟',o:['نحذف الفعل','نحذف الفاعل','نحذف النقطة','صفة أو متمم'],a:3,h:'التوسيع إضافة، لا حذف.',why:'نوسّع الجملة بإضافة صفة أو متمم.'},
+ {q:'«Le petit chien blanc aboie dans la cour.» — الجملة المختزلة هي:',o:['Aboie dans la cour.','Le petit chien blanc aboie dans la cour.','Le chien aboie.','Le chien blanc.'],a:2,h:'احتفظ بالفاعل والفعل فقط.',why:'«Le chien aboie.» هي الجملة المختزلة: الفاعل والفعل فقط.'},
+ {q:'أي جملة موسّعة؟',o:['Les élèves écoutent.','Les élèves attentifs écoutent le maître en silence.','Les élèves.','Écoutent.'],a:1,h:'الجملة الموسّعة فيها صفات أو متممات.',why:'«Les élèves attentifs écoutent le maître en silence.» جملة موسّعة.'},
+ {q:'«Nous allons à la plage.» — وسّعها بمتمم زمان:',o:['Nous allons à la plage demain.','À la plage.','Nous allons.','Nous.'],a:0,h:'«demain» متمم زمان.',why:'«Nous allons à la plage demain.» أضفنا متمم الزمان demain.'},
+ {q:'«Le grand arbre vert pousse dans le jardin depuis longtemps.» — ما العنصر الأساسي؟',o:['Le grand arbre vert.','Depuis longtemps.','L’arbre pousse.','Dans le jardin.'],a:2,h:'العنصر الأساسي هو الفاعل والفعل.',why:'العنصر الأساسي هو الفاعل والفعل: «L’arbre pousse.»'}
 ];
 
 /* تنقّل */

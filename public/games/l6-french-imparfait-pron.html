@@ -153,22 +153,22 @@ const VERBS={
 const R=[{a:'قبل',pre:'في الأفعال الضميرية نضع الضمير',post:'الفعل ونصرّف الفعل في الماضي الناقص.',t:'pron',k:-8,choices:['قبل','بعد'],h:'الضمير يأتي قبل الفعل.'},
  {a:'الماضي',pre:'نستعمل الماضي الناقص الضميري لعادة في',post:'.',t:'habit',k:8,choices:['الماضي','الحاضر'],h:'الماضي الناقص يعبّر عن عادة في الماضي.'}];
 const Q=[
- {q:'«Quand j’étais petit, je ___ tôt.»',o:['me levais','me lève','me lèverai','me suis levé'],a:0,
+ {q:'«Quand j’étais petit, je ___ tôt.»',o:['me suis levé','me lèverai','me levais','me lève'],a:2,
   why:'«me levais» هي صيغة je في الماضي الناقص للفعل se lever.',
   h:'عادة في الماضي: الماضي الناقص.'},
- {q:'«Tous les jours, elle ___ les dents.»',o:['se brossait','se brosse','se brossera','s’est brossée'],a:0,
+ {q:'«Tous les jours, elle ___ les dents.»',o:['se brosse','se brossera','s’est brossée','se brossait'],a:3,
   why:'«se brossait» هي صيغة elle في الماضي الناقص للفعل se brosser.',
   h:'عادة في الماضي: الماضي الناقص.'},
- {q:'«Chaque soir, nous ___ à huit heures.»',o:['nous nous couchions','nous couchons','nous coucherons','nous sommes couchés'],a:0,
+ {q:'«Chaque soir, nous ___ à huit heures.»',o:['nous nous couchions','nous coucherons','nous couchons','nous sommes couchés'],a:0,
   why:'صيغة nous في الماضي الناقص للفعل se coucher.',
   h:'عادة في الماضي: الماضي الناقص مع «nous».'},
- {q:'«Tu ___ vite le matin quand tu étais petit.»',o:['t’habillais','t’habilles','t’habilleras','t’es habillé'],a:0,
+ {q:'«Tu ___ vite le matin quand tu étais petit.»',o:['t’habilles','t’es habillé','t’habilleras','t’habillais'],a:3,
   why:'«t’habillais» هي صيغة tu في الماضي الناقص للفعل s’habiller.',
   h:'الفعل s’habiller في الماضي الناقص مع «tu».'},
- {q:'«Ils ___ après l’école.»',o:['se lavaient','se lavent','se laveront','se sont lavés'],a:0,
+ {q:'«Ils ___ après l’école.»',o:['se lavaient','se sont lavés','se lavent','se laveront'],a:0,
   why:'«se lavaient» هي صيغة ils في الماضي الناقص للفعل se laver.',
   h:'الفعل se laver في الماضي الناقص مع «ils».'},
- {q:'«Vous ___ en pyjama quand vous étiez enfants.»',o:['vous vous couchiez','vous couchez','vous coucherez','vous êtes couchés'],a:0,
+ {q:'«Vous ___ en pyjama quand vous étiez enfants.»',o:['vous êtes couchés','vous coucherez','vous vous couchiez','vous couchez'],a:2,
   why:'صيغة vous في الماضي الناقص للفعل se coucher.',
   h:'الفعل se coucher في الماضي الناقص مع «vous».'}
 ];

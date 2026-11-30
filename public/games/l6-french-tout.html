@@ -151,12 +151,12 @@ const COLS=[
 const R=[{a:'تتفق مع الاسم الذي بعدها',pre:'كلمة tout صفة',post:'.',t:'up',k:-8,choices:['تتفق مع الاسم الذي بعدها','لا تتغير أبدا'],h:'tout صفة تتفق مع الاسم الذي بعدها.'},
  {a:'قبل صفة مؤنثة تبدأ بحرف ساكن',pre:'الظرف tout لا يتغير، إلا',post:'.',t:'down',k:8,choices:['قبل صفة مؤنثة تبدأ بحرف ساكن','قبل صفة مؤنثة تبدأ بحرف متحرك'],h:'الظرف tout يتفق مع الصفة المؤنثة التي تبدأ بحرف ساكن فقط.'}];
 const Q=[
- {q:'أكمل: «___ les élèves sont présents.»',o:['Tous','Tout','Toute','Toutes'],a:0,why:'élèves مذكر جمع، فنقول Tous les élèves.',h:'élèves مذكر جمع.'},
- {q:'أكمل: «___ la classe écoute.»',o:['Toute','Tous','Tout','Toutes'],a:0,why:'classe مؤنث مفرد، فنقول Toute la classe.',h:'classe مؤنث مفرد.'},
- {q:'أكمل: «___ sont venus à la fête.» (الأولاد)',o:['Tous','Toutes','Tout','Toute'],a:0,why:'tous هنا ضمير يعني «الجميع»، والأولاد مذكر جمع.',h:'هنا tout ضمير يعني «الجميع».'},
- {q:'أكمل: «Elle est ___ petite.»',o:['toute','tout','tous','toutes'],a:0,why:'petite صفة مؤنثة تبدأ بحرف ساكن، فيتفق معها الظرف: toute petite.',h:'الظرف tout يتفق مع الصفة المؤنثة التي تبدأ بحرف ساكن.'},
- {q:'أي جملة صحيحة؟',o:['Toutes les filles chantent.','Tous les filles chantent.','Tout les filles chantent.','Toute les filles chantent.'],a:0,why:'filles مؤنث جمع، فنقول Toutes les filles chantent.',h:'filles مؤنث جمع.'},
- {q:'أكمل: «Elle est ___ émue.»',o:['tout','toute','tous','toutes'],a:0,why:'émue تبدأ بحرف متحرك، فيبقى الظرف tout ثابتا.',h:'قبل حرف متحرك يبقى الظرف tout ثابتا.'}
+ {q:'أكمل: «___ les élèves sont présents.»',o:['Toute','Tous','Toutes','Tout'],a:1,why:'élèves مذكر جمع، فنقول Tous les élèves.',h:'élèves مذكر جمع.'},
+ {q:'أكمل: «___ la classe écoute.»',o:['Toutes','Tout','Tous','Toute'],a:3,why:'classe مؤنث مفرد، فنقول Toute la classe.',h:'classe مؤنث مفرد.'},
+ {q:'أكمل: «___ sont venus à la fête.» (الأولاد)',o:['Toutes','Tous','Tout','Toute'],a:1,why:'tous هنا ضمير يعني «الجميع»، والأولاد مذكر جمع.',h:'هنا tout ضمير يعني «الجميع».'},
+ {q:'أكمل: «Elle est ___ petite.»',o:['toutes','toute','tout','tous'],a:1,why:'petite صفة مؤنثة تبدأ بحرف ساكن، فيتفق معها الظرف: toute petite.',h:'الظرف tout يتفق مع الصفة المؤنثة التي تبدأ بحرف ساكن.'},
+ {q:'أي جملة صحيحة؟',o:['Tout les filles chantent.','Toute les filles chantent.','Toutes les filles chantent.','Tous les filles chantent.'],a:2,why:'filles مؤنث جمع، فنقول Toutes les filles chantent.',h:'filles مؤنث جمع.'},
+ {q:'أكمل: «Elle est ___ émue.»',o:['tous','tout','toute','toutes'],a:1,why:'émue تبدأ بحرف متحرك، فيبقى الظرف tout ثابتا.',h:'قبل حرف متحرك يبقى الظرف tout ثابتا.'}
 ];
 
 /* تنقّل */

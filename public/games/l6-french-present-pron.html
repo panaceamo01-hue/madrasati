@@ -147,12 +147,12 @@ const VERBS={
 const R=[{a:'قبل الفعل',pre:'الضمير يأتي',post:'دائماً.',t:'up',k:-8,choices:['قبل الفعل','بعد الفعل'],h:'الضمير الصغير يسبق الفعل أينما ذهب.'},
  {a:'قبل حرف متحرك',pre:'تصير me هي m’',post:'مثل: je m’habille.',t:'mp',k:8,choices:['قبل حرف متحرك','قبل حرف ساكن'],h:'me تصير m’ قبل حرف متحرك.'}];
 const Q=[
- {q:'«Je ___ à sept heures le matin.»',o:['me lève','me lever','se lève','te lèves'],a:0,h:'مع «je» الضمير هو me، والفعل se lever في الحاضر هو «lève».'},
- {q:'«Tu ___ les dents après chaque repas.»',o:['te brosses','me brosse','se brosse','nous brossons'],a:0,h:'مع «tu» الضمير هو te، والفعل se brosser في الحاضر هو «brosses».'},
- {q:'«Elle ___ vite avant l’école.»',o:['s’habille','m’habille','t’habilles','nous habillons'],a:0,h:'مع «elle» الضمير هو se، والفعل s’habiller.'},
- {q:'«Nous ___ à huit heures le soir.»',o:['nous couchons','me couche','se couchent','vous couchez'],a:0,h:'مع «nous» الضمير هو nous، والفعل se coucher.'},
- {q:'«Ils ___ le matin avant le petit-déjeuner.»',o:['se lavent','me lave','te laves','nous lavons'],a:0,h:'مع «ils» الضمير هو se، والفعل se laver.'},
- {q:'«Vous ___ avant d’aller à l’école.»',o:['vous préparez','me prépare','se préparent','te prépares'],a:0,h:'مع «vous» الضمير هو vous، والفعل se préparer.'}
+ {q:'«Je ___ à sept heures le matin.»',o:['se lève','me lève','te lèves','me lever'],a:1,h:'مع «je» الضمير هو me، والفعل se lever في الحاضر هو «lève».'},
+ {q:'«Tu ___ les dents après chaque repas.»',o:['me brosse','se brosse','te brosses','nous brossons'],a:2,h:'مع «tu» الضمير هو te، والفعل se brosser في الحاضر هو «brosses».'},
+ {q:'«Elle ___ vite avant l’école.»',o:['m’habille','s’habille','t’habilles','nous habillons'],a:1,h:'مع «elle» الضمير هو se، والفعل s’habiller.'},
+ {q:'«Nous ___ à huit heures le soir.»',o:['me couche','vous couchez','se couchent','nous couchons'],a:3,h:'مع «nous» الضمير هو nous، والفعل se coucher.'},
+ {q:'«Ils ___ le matin avant le petit-déjeuner.»',o:['nous lavons','te laves','me lave','se lavent'],a:3,h:'مع «ils» الضمير هو se، والفعل se laver.'},
+ {q:'«Vous ___ avant d’aller à l’école.»',o:['me prépare','vous préparez','se préparent','te prépares'],a:1,h:'مع «vous» الضمير هو vous، والفعل se préparer.'}
 ];
 
 /* تنقّل */

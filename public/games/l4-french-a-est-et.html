@@ -134,22 +134,22 @@ const scr=[
 const R=[{a:'avait',pre:'كلمة a فعل avoir، ويمكن تعويضها بـ',post:'إن صحّت الجملة فهي a بلا نبرة.',choices:['avait','était'],h:'عوّض a بـ«avait»: «Il avait un vélo» صحيحة.'},
  {a:'était',pre:'كلمة est فعل être، ويمكن تعويضها بـ',post:'إن صحّت الجملة فهي est.',choices:['était','avait'],h:'عوّض est بـ«était»: «Il était grand» صحيحة.'}];
 const Q=[
- {q:'أكمل: «Il ___ un chien.»',o:['a','à','est','et'],a:0,
+ {q:'أكمل: «Il ___ un chien.»',o:['est','et','a','à'],a:2,
   why:'«a» فعل avoir مع il: «Il a un chien» (عنده كلب)، ويمكن تعويضها بـ«avait».',
   h:'عوّض بـ«avait»: إن صحّت الجملة فهي a بلا نبرة.'},
- {q:'أكمل: «Je vais ___ la maison.»',o:['à','a','est','et'],a:0,
+ {q:'أكمل: «Je vais ___ la maison.»',o:['est','et','à','a'],a:2,
   why:'«à» حرف جر يعني «إلى»: «Je vais à la maison» (أذهب إلى البيت).',
   h:'بعد الفعل vais يأتي حرف الجر à الذي يعني «إلى».'},
- {q:'أكمل: «Elle ___ gentille.»',o:['est','et','a','à'],a:0,
+ {q:'أكمل: «Elle ___ gentille.»',o:['à','est','a','et'],a:1,
   why:'«est» فعل être مع elle: «Elle est gentille» (هي لطيفة).',
   h:'عوّض بـ«était»: «Elle était gentille» صحيحة.'},
- {q:'أكمل: «Un chat ___ un chien jouent.»',o:['et','est','a','à'],a:0,
+ {q:'أكمل: «Un chat ___ un chien jouent.»',o:['est','à','a','et'],a:3,
   why:'«et» أداة ربط تربط كلمتين، وتُنطق [e]: «Un chat et un chien jouent».',
   h:'هنا أداة ربط بين كلمتين، وتُنطق [e].'},
- {q:'أي جملة صحيحة في درس a وà وest وet؟',o:['Il a un livre et il est content.','Il à un livre et il est content.','Il a un livre est il est content.','Il à un livre est il est content.'],a:0,
+ {q:'أي جملة صحيحة في درس a وà وest وet؟',o:['Il a un livre et il est content.','Il à un livre est il est content.','Il à un livre et il est content.','Il a un livre est il est content.'],a:0,
   why:'«a» فعل، و«et» أداة ربط، و«est» فعل: «Il a un livre et il est content».',
   h:'«a» فعل، و«et» أداة ربط، و«est» فعل.'},
- {q:'أكمل: «Sara va ___ l’école ___ elle est contente.»',o:['à / et','a / est','à / est','a / et'],a:0,
+ {q:'أكمل: «Sara va ___ l’école ___ elle est contente.»',o:['à / est','a / et','à / et','a / est'],a:2,
   why:'«à» حرف جر بعد الفعل va، و«et» تربط الجملتين.',
   h:'«à» حرف جر بعد الفعل va، و«et» تربط الجملتين.'}
 ];

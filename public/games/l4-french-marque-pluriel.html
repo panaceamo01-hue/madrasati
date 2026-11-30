@@ -141,22 +141,22 @@ const R=[
  {a:'لا تتغير',pre:'الأسماء المنتهية بـ s أو x أو z',post:'في الجمع.',t:'same',k:-8,choices:['لا تتغير','تأخذ s'],h:'الأسماء المنتهية بـ s أو x أو z لا تتغير.'}
 ];
 const Q=[
- {q:'أكمل: «un livre → des ___»',o:['livres','livre','livrex','livresx'],a:0,
+ {q:'أكمل: «un livre → des ___»',o:['livresx','livres','livrex','livre'],a:1,
   why:'في الجمع نضيف حرف s: un livre → des livres.',
   h:'في الجمع نضيف غالباً حرف s.'},
- {q:'أكمل: «un bateau → des ___»',o:['bateaux','bateaus','bateau','bateauss'],a:0,
+ {q:'أكمل: «un bateau → des ___»',o:['bateaus','bateau','bateaux','bateauss'],a:2,
   why:'الأسماء المنتهية بـ eau تأخذ x: un bateau → des bateaux.',
   h:'الأسماء المنتهية بـ eau تأخذ x.'},
- {q:'أكمل: «un nez → des ___»',o:['nez','nezs','nex','nezes'],a:0,
+ {q:'أكمل: «un nez → des ___»',o:['nezs','nex','nez','nezes'],a:2,
   why:'الاسم المنتهي بـ z لا يتغير في الجمع: un nez → des nez.',
   h:'الاسم المنتهي بـ z لا يتغير في الجمع.'},
- {q:'أكمل: «un jeu → des ___»',o:['jeux','jeus','jeu','jeuxs'],a:0,
+ {q:'أكمل: «un jeu → des ___»',o:['jeux','jeu','jeus','jeuxs'],a:0,
   why:'الأسماء المنتهية بـ eu تأخذ x: un jeu → des jeux.',
   h:'الأسماء المنتهية بـ eu تأخذ x.'},
- {q:'أي جملة صحيحة في درس الجمع؟',o:['Les fleurs sont belles.','Les fleur sont belles.','Les fleurs sont belle.','Les fleures sont belles.'],a:0,
+ {q:'أي جملة صحيحة في درس الجمع؟',o:['Les fleures sont belles.','Les fleurs sont belle.','Les fleur sont belles.','Les fleurs sont belles.'],a:3,
   why:'fleurs جمع، فتأخذ s: Les fleurs sont belles.',
   h:'fleurs جمع، فتأخذ s.'},
- {q:'أكمل: «Les ___ sont dans le jardin.» (tuyau)',o:['tuyaux','tuyaus','tuyau','tuyauxs'],a:0,
+ {q:'أكمل: «Les ___ sont dans le jardin.» (tuyau)',o:['tuyauxs','tuyaux','tuyaus','tuyau'],a:1,
   why:'الأسماء المنتهية بـ au تأخذ x: Les tuyaux sont dans le jardin.',
   h:'الأسماء المنتهية بـ au تأخذ x.'}
 ];

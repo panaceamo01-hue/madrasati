@@ -138,12 +138,12 @@ const W=[
 const R=[{a:'مؤنثة غالباً',pre:'الأسماء المنتهية بـ ie',post:'ونكتب قبلها une أو la',choices:['مؤنثة غالباً','مذكرة غالباً'],h:'النهاية ie تدل على المؤنث غالباً.'},
  {a:'مذكرة',pre:'الكلمات incendie وgénie وsosie',post:'رغم أنها تنتهي بـ ie',choices:['مذكرة','مؤنثة'],h:'هذه الكلمات الثلاث استثناءات مذكرة.'}];
 const Q=[
- {q:'أي كلمة مؤنثة؟',o:['une vie','un incendie','un génie','un sosie'],a:0,why:'vie مؤنثة وتنتهي بـ ie، أما incendie وgénie وsosie فمذكرة رغم النهاية.',h:'ابحث عن الكلمة التي نكتب قبلها une.'},
- {q:'أكمل: «___ pluie tombe.»',o:['La','Le','Un','Des'],a:0,why:'pluie مؤنثة، فنكتب قبلها La.',h:'pluie مؤنثة، فأي أداة تناسبها؟'},
- {q:'أكمل: «une ___» (صديقة)',o:['amie','ami','amies','amiee'],a:0,why:'الصديقة مؤنثة، وتنتهي بـ ie.',h:'الصديقة مؤنثة، وتنتهي بـ ie.'},
- {q:'أي كلمة مذكرة رغم أنها تنتهي بـ ie؟',o:['un incendie','une histoire','une famille','une sortie'],a:0,why:'الحريق مذكر رغم النهاية ie.',h:'الحريق مذكر رغم النهاية ie.'},
- {q:'أي جملة صحيحة في درس الأسماء في ie؟',o:['Une belle histoire.','Un beau histoire.','Une bel histoire.','Un belle histoire.'],a:0,why:'histoire مؤنثة، فالصفة تتفق معها.',h:'histoire مؤنثة، فالصفة تتفق معها.'},
- {q:'أكمل: «La ___ est fermée le dimanche.» (boulangerie)',o:['boulangerie','boulangeri','boulanger','boulangeries'],a:0,why:'المخبز مؤنث وينتهي بـ ie.',h:'المخبز مؤنث وينتهي بـ ie.'}
+ {q:'أي كلمة مؤنثة؟',o:['un incendie','une vie','un génie','un sosie'],a:1,why:'vie مؤنثة وتنتهي بـ ie، أما incendie وgénie وsosie فمذكرة رغم النهاية.',h:'ابحث عن الكلمة التي نكتب قبلها une.'},
+ {q:'أكمل: «___ pluie tombe.»',o:['Des','Le','La','Un'],a:2,why:'pluie مؤنثة، فنكتب قبلها La.',h:'pluie مؤنثة، فأي أداة تناسبها؟'},
+ {q:'أكمل: «une ___» (صديقة)',o:['ami','amiee','amies','amie'],a:3,why:'الصديقة مؤنثة، وتنتهي بـ ie.',h:'الصديقة مؤنثة، وتنتهي بـ ie.'},
+ {q:'أي كلمة مذكرة رغم أنها تنتهي بـ ie؟',o:['une famille','une histoire','une sortie','un incendie'],a:3,why:'الحريق مذكر رغم النهاية ie.',h:'الحريق مذكر رغم النهاية ie.'},
+ {q:'أي جملة صحيحة في درس الأسماء في ie؟',o:['Une bel histoire.','Une belle histoire.','Un beau histoire.','Un belle histoire.'],a:1,why:'histoire مؤنثة، فالصفة تتفق معها.',h:'histoire مؤنثة، فالصفة تتفق معها.'},
+ {q:'أكمل: «La ___ est fermée le dimanche.» (boulangerie)',o:['boulangeries','boulangerie','boulangeri','boulanger'],a:1,why:'المخبز مؤنث وينتهي بـ ie.',h:'المخبز مؤنث وينتهي بـ ie.'}
 ];
 
 /* تنقّل */

@@ -142,22 +142,22 @@ const scr=[
 const R=[{a:'«comment ?»',pre:'متمم الكيفية (CCM) يجيب عن سؤال',post:'(كيف؟).',t:'how',k:-8,choices:['«comment ?»','«où ?»'],h:'CCM يجيب عن «comment ?» (كيف؟).'},
  {a:'لا يتغير أبدا',pre:'الظرف المنتهي بـ -ment',post:'',t:'down',k:8,choices:['لا يتغير أبدا','يتغير مع الفاعل'],h:'الظرف لا يتغير: لا نضيف له e ولا s أبدا.'}];
 const Q=[
- {q:'«Il marche lentement.» — CCM هو:',o:['lentement','Il','marche','le'],a:0,
+ {q:'«Il marche lentement.» — CCM هو:',o:['lentement','marche','le','Il'],a:0,
   why:'«lentement» يجيب عن سؤال «comment ?»: كيف يمشي؟ ببطء، فهو متمم الكيفية.',
   h:'CCM يجيب عن «comment ?» (كيف؟).'},
- {q:'«Elle parle doucement.» — CCM هو:',o:['doucement','Elle','parle','la'],a:0,
+ {q:'«Elle parle doucement.» — CCM هو:',o:['la','doucement','Elle','parle'],a:1,
   why:'«doucement» يجيب عن سؤال «comment ?»: كيف تتكلم؟ بهدوء، فهو متمم الكيفية.',
   h:'CCM يجيب عن «comment ?» (كيف؟).'},
- {q:'«Il travaille ___ soin.» (بعناية)',o:['avec','dans','à','pour'],a:0,
+ {q:'«Il travaille ___ soin.» (بعناية)',o:['à','dans','avec','pour'],a:2,
   why:'متمم الكيفية قد يكون مجموعة تبدأ بحرف الجر avec: «Il travaille avec soin.» أي بعناية.',
   h:'متمم الكيفية قد يبدأ بحرف الجر avec.'},
- {q:'«Elle court ___ .» (بسرعة)',o:['rapidement','rapide','rapidité','rapides'],a:0,
+ {q:'«Elle court ___ .» (بسرعة)',o:['rapidement','rapidité','rapide','rapides'],a:0,
   why:'الظرف من الصفة rapide هو rapidement، وينتهي بـ -ment ولا يتغير.',
   h:'الظرف ينتهي بـ -ment ولا يتغير.'},
- {q:'«Il lit ___ .» (بهدوء)',o:['calmement','calme','calmer','calmés'],a:0,
+ {q:'«Il lit ___ .» (بهدوء)',o:['calme','calmement','calmés','calmer'],a:1,
   why:'الظرف من الصفة calme هو calmement.',
   h:'الظرف من الصفة calme هو calmement.'},
- {q:'أي جملة فيها CCM؟',o:['Le bébé dort paisiblement.','Le bébé dort dans son lit.','Le bébé dort à midi.','Le bébé dort.'],a:0,
+ {q:'أي جملة فيها CCM؟',o:['Le bébé dort dans son lit.','Le bébé dort à midi.','Le bébé dort.','Le bébé dort paisiblement.'],a:3,
   why:'«paisiblement» يجيب عن «comment ?»: كيف ينام الطفل؟ بسلام، فهو متمم الكيفية.',
   h:'«paisiblement» يجيب عن «comment ?».'}
 ];

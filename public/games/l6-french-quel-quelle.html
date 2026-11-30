@@ -142,22 +142,22 @@ const scr=[
 const R=[{a:'اسم',pre:'بعد quel وquelle وquels وquelles يأتي',post:'دائماً.',t:'up',k:-8,choices:['اسم','فعل'],h:'الصفة الاستفهامية يتبعها اسم: Quelle heure est-il ؟'},
  {a:'فعل',pre:'بعد qu’elle وqu’elles يأتي',post:'دائماً.',t:'down',k:8,choices:['فعل','اسم'],h:'qu’elle هي que + elle، وبعدها فعل: Je sais qu’elle dort.'}];
 const Q=[
- {q:'أكمل: «___ livre lis-tu ?»',o:['Quel','Quelle','Qu’elle','Quels'],a:0,
+ {q:'أكمل: «___ livre lis-tu ?»',o:['Quels','Quelle','Quel','Qu’elle'],a:2,
   why:'livre اسم مذكر مفرد، فالصفة الاستفهامية هي Quel.',
   h:'livre اسم مذكر مفرد.'},
- {q:'أكمل: «___ robe est belle !»',o:['Quelle','Quel','Qu’elle','Quels'],a:0,
+ {q:'أكمل: «___ robe est belle !»',o:['Quels','Qu’elle','Quel','Quelle'],a:3,
   why:'robe اسم مؤنث مفرد، فالصفة الاستفهامية هي Quelle.',
   h:'robe اسم مؤنث مفرد.'},
- {q:'أكمل: «Je pense ___ est gentille.»',o:['qu’elle','quelle','quel','quelles'],a:0,
+ {q:'أكمل: «Je pense ___ est gentille.»',o:['quelle','quel','quelles','qu’elle'],a:3,
   why:'بعد الكلمة فعل (est)، فهي que + elle.',
   h:'بعد الكلمة فعل (est)، فهي que + elle.'},
- {q:'أكمل: «___ fleurs préfères-tu ?»',o:['Quelles','Quels','Qu’elles','Quelle'],a:0,
+ {q:'أكمل: «___ fleurs préfères-tu ?»',o:['Quelle','Quels','Qu’elles','Quelles'],a:3,
   why:'fleurs مؤنث جمع.',
   h:'fleurs مؤنث جمع.'},
- {q:'أي جملة صحيحة؟',o:['Je crois qu’elles sont arrivées.','Je crois quelles sont arrivées.','Je crois qu’elle sont arrivées.','Je crois quel sont arrivées.'],a:0,
+ {q:'أي جملة صحيحة؟',o:['Je crois qu’elle sont arrivées.','Je crois quel sont arrivées.','Je crois quelles sont arrivées.','Je crois qu’elles sont arrivées.'],a:3,
   why:'«elles» جمع، فهي qu’elles.',
   h:'«elles» جمع، فهي qu’elles.'},
- {q:'أكمل: «___ heure est-il ?»',o:['Quelle','Qu’elle','Quel','Quels'],a:0,
+ {q:'أكمل: «___ heure est-il ?»',o:['Quels','Quel','Qu’elle','Quelle'],a:3,
   why:'بعد الكلمة اسم (heure)، فهي صفة استفهامية.',
   h:'بعد الكلمة اسم (heure)، فهي صفة استفهامية.'}
 ];
