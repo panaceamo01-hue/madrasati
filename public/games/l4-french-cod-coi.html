@@ -142,12 +142,12 @@ const scr=[
 const R=[{a:'يأتي بلا',pre:'المفعول به المباشر (COD) يجيب عن سؤال «Quoi ؟» أو «Qui ؟» و',post:'حرف جر',t:'cod',k:-8,choices:['يأتي بلا','يأتي بعد'],h:'COD يكمل الفعل مباشرة دون حرف جر.'},
  {a:'بعد',pre:'المفعول به غير المباشر (COI) يجيب عن سؤال «À qui ؟» ويأتي',post:'حرف الجر à',t:'coi',k:8,choices:['بعد','قبل'],h:'COI يأتي بعد حرف الجر à.'}];
 const Q=[
- {q:'في جملة «Sara mange une pomme.» — COD هو:',o:['une pomme','Sara','mange','une'],a:0,why:'ماذا تأكل سارة؟ Une pomme، فهي COD.',h:'اسأل: ماذا تأكل سارة؟'},
- {q:'في جملة «Je parle à mon ami.» — COI هو:',o:['à mon ami','Je','parle','mon ami sans à'],a:0,why:'إلى من أتكلم؟ À mon ami، فهو COI.',h:'اسأل: إلى من أتكلم؟'},
- {q:'بأي سؤال نجد COD؟',o:['À qui ?','Quoi ?','Où ?','Quand ?'],a:1,why:'COD يجيب عن «ماذا؟» بلا حرف جر.',h:'COD يجيب عن «ماذا؟» بلا حرف جر.'},
- {q:'في جملة «Il donne un cadeau à Sara.» — COI هو:',o:['un cadeau','à Sara','Il','donne'],a:1,why:'لمن يعطي؟ À Sara، فهي COI.',h:'اسأل: لمن يعطي؟'},
- {q:'في جملة «Il offre des fleurs à sa mère.» — COD هو:',o:['à sa mère','des fleurs','Il','offre'],a:1,why:'ماذا يقدّم؟ Des fleurs (هي COD).',h:'اسأل: ماذا يقدّم؟'},
- {q:'أي جملة فيها COI؟',o:['Je mange une pomme.','Je téléphone à mon frère.','Je lis un livre.','Je bois du lait.'],a:1,why:'«à mon frère» بعد حرف الجر à، فهو COI.',h:'«à mon frère» بعد حرف الجر à.'}
+ {q:'في جملة «Sara mange une pomme.» — COD هو:',o:['mange','une pomme','une','Sara'],a:1,why:'ماذا تأكل سارة؟ Une pomme، فهي COD.',h:'اسأل: ماذا تأكل سارة؟'},
+ {q:'في جملة «Je parle à mon ami.» — COI هو:',o:['à mon ami','mon ami sans à','parle','Je'],a:0,why:'إلى من أتكلم؟ À mon ami، فهو COI.',h:'اسأل: إلى من أتكلم؟'},
+ {q:'بأي سؤال نجد COD؟',o:['À qui ?','Où ?','Quand ?','Quoi ?'],a:3,why:'COD يجيب عن «ماذا؟» بلا حرف جر.',h:'COD يجيب عن «ماذا؟» بلا حرف جر.'},
+ {q:'في جملة «Il donne un cadeau à Sara.» — COI هو:',o:['Il','donne','à Sara','un cadeau'],a:2,why:'لمن يعطي؟ À Sara، فهي COI.',h:'اسأل: لمن يعطي؟'},
+ {q:'في جملة «Il offre des fleurs à sa mère.» — COD هو:',o:['des fleurs','à sa mère','Il','offre'],a:0,why:'ماذا يقدّم؟ Des fleurs (هي COD).',h:'اسأل: ماذا يقدّم؟'},
+ {q:'أي جملة فيها COI؟',o:['Je téléphone à mon frère.','Je mange une pomme.','Je bois du lait.','Je lis un livre.'],a:0,why:'«à mon frère» بعد حرف الجر à، فهو COI.',h:'«à mon frère» بعد حرف الجر à.'}
 ];
 
 /* تنقّل */

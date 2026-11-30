@@ -146,12 +146,12 @@ const scr=[
 const R=[{a:'«Qui ?»',pre:'لنجد GNS نسأل',post:'(من؟)',t:'gns',k:-8,choices:['«Qui ?»','«Où ?»'],h:'GNS هو من يقوم بالفعل، فنسأل: من؟'},
  {a:'الفعل وما يتبعه',pre:'GV هو',post:'',t:'gv',k:8,choices:['الفعل وما يتبعه','الفاعل وحده'],h:'المجموعة الفعلية تبدأ بالفعل.'}];
 const Q=[
- {q:'في جملة «Le chat dort.» — GNS هو:',o:['Le chat','dort','Le','chat dort'],a:0,why:'«Le chat» هو من ينام، فهو GNS.'},
- {q:'في جملة «Sara mange une pomme.» — GV هو:',o:['Sara','mange une pomme','une pomme','Sara mange'],a:1,why:'«mange une pomme» تبدأ بالفعل «mange» وتتبعها «une pomme»، فهي GV.'},
- {q:'بأي سؤال نجد GNS؟',o:['Qui ?','Où ?','Quand ?','Comment ?'],a:0,why:'نسأل «Qui ?» (من؟) لنجد من يقوم بالفعل.',h:'GNS هو من يقوم بالفعل، فنسأل: من؟'},
- {q:'في جملة «Les oiseaux chantent.» — GV هو:',o:['chantent','Les oiseaux','Les','oiseaux chantent'],a:0,why:'«chantent» هو الفعل، والمجموعة الفعلية تبدأ بالفعل.',h:'المجموعة الفعلية تبدأ بالفعل.'},
- {q:'قسّم الجملة: «Mon ami lit un livre.» — GNS هو:',o:['Mon ami','lit un livre','un livre','lit'],a:0,why:'«Mon ami» هو من يقرأ، فهو GNS.'},
- {q:'في جملة «La pluie tombe sur la maison.» — GV هو:',o:['tombe sur la maison','La pluie','La maison','sur la maison'],a:0,why:'كل ما بعد الفاعل، بدءا بالفعل «tombe»، هو المجموعة الفعلية.',h:'كل ما بعد الفاعل، بدءا بالفعل، هو المجموعة الفعلية.'}
+ {q:'في جملة «Le chat dort.» — GNS هو:',o:['chat dort','Le chat','Le','dort'],a:1,why:'«Le chat» هو من ينام، فهو GNS.'},
+ {q:'في جملة «Sara mange une pomme.» — GV هو:',o:['Sara mange','une pomme','mange une pomme','Sara'],a:2,why:'«mange une pomme» تبدأ بالفعل «mange» وتتبعها «une pomme»، فهي GV.'},
+ {q:'بأي سؤال نجد GNS؟',o:['Où ?','Comment ?','Qui ?','Quand ?'],a:2,why:'نسأل «Qui ?» (من؟) لنجد من يقوم بالفعل.',h:'GNS هو من يقوم بالفعل، فنسأل: من؟'},
+ {q:'في جملة «Les oiseaux chantent.» — GV هو:',o:['Les','chantent','Les oiseaux','oiseaux chantent'],a:1,why:'«chantent» هو الفعل، والمجموعة الفعلية تبدأ بالفعل.',h:'المجموعة الفعلية تبدأ بالفعل.'},
+ {q:'قسّم الجملة: «Mon ami lit un livre.» — GNS هو:',o:['un livre','Mon ami','lit un livre','lit'],a:1,why:'«Mon ami» هو من يقرأ، فهو GNS.'},
+ {q:'في جملة «La pluie tombe sur la maison.» — GV هو:',o:['La maison','La pluie','sur la maison','tombe sur la maison'],a:3,why:'كل ما بعد الفاعل، بدءا بالفعل «tombe»، هو المجموعة الفعلية.',h:'كل ما بعد الفاعل، بدءا بالفعل، هو المجموعة الفعلية.'}
 ];
 
 /* تنقّل */
