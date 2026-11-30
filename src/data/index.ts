@@ -47,6 +47,30 @@ import { l3MathGaps } from './l3-math-gaps';
 import { l3ScienceA } from './l3-science-a';
 import { l3ScienceB } from './l3-science-b';
 import { l3IslamicValues } from './l3-islamic-values';
+import { l4ArabicTarkib } from './l4-arabic-tarkib';
+import { l4ArabicSarf } from './l4-arabic-sarf';
+import { l4ArabicImla } from './l4-arabic-imla';
+import { l4FrenchGrammaire } from './l4-french-grammaire';
+import { l4FrenchConjugaison } from './l4-french-conjugaison';
+import { l4FrenchOrthographe } from './l4-french-orthographe';
+import { l4FrenchGraphemes } from './l4-french-graphemes';
+import { l4MathGaps } from './l4-math-gaps';
+import { l4ScienceGaps } from './l4-science-gaps';
+import { l4IslamicGaps } from './l4-islamic-gaps';
+import { l4IslamicSurahs } from './l4-islamic-surahs';
+import { l4SocialGaps } from './l4-social-gaps';
+import { l5ArabicTarkib } from './l5-arabic-tarkib';
+import { l5ArabicSarf } from './l5-arabic-sarf';
+import { l5ArabicImla } from './l5-arabic-imla';
+import { l5FrenchGrammaire } from './l5-french-grammaire';
+import { l5FrenchConjugaison } from './l5-french-conjugaison';
+import { l5FrenchOrthographe } from './l5-french-orthographe';
+import { l5FrenchLexique } from './l5-french-lexique';
+import { l5MathGaps } from './l5-math-gaps';
+import { l5ScienceGaps } from './l5-science-gaps';
+import { l5IslamicGaps } from './l5-islamic-gaps';
+import { l5IslamicSurahs } from './l5-islamic-surahs';
+import { l5SocialGaps } from './l5-social-gaps';
 
 export const LESSONS: Lesson[] = [
   // دروس المستوى الأول حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى.
@@ -67,7 +91,7 @@ export const LESSONS: Lesson[] = [
   ...l2IslamicGaps,
   ...level2,
   ...extras[2],
-  // دروس المستوى الثالث حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى (بلا الظواهر اللغوية، قرارها معلق).
+  // دروس المستوى الثالث حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى (الظواهر الـ43 مدمجة غير ظاهرة داخل الدروس).
   ...l3FrenchGraphemes,
   ...l3MathGaps,
   ...l3ScienceA,
@@ -75,8 +99,34 @@ export const LESSONS: Lesson[] = [
   ...l3IslamicValues,
   ...level3,
   ...extras[3],
+  // دروس المستوى الرابع حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى (الظواهر الـ32 دروس مستقلة).
+  ...l4ArabicTarkib,
+  ...l4ArabicSarf,
+  ...l4ArabicImla,
+  ...l4FrenchGrammaire,
+  ...l4FrenchConjugaison,
+  ...l4FrenchOrthographe,
+  ...l4FrenchGraphemes,
+  ...l4MathGaps,
+  ...l4ScienceGaps,
+  ...l4IslamicGaps,
+  ...l4IslamicSurahs,
+  ...l4SocialGaps,
   ...level4,
   ...extras[4],
+  // دروس المستوى الخامس حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى (الظواهر الـ30 دروس مستقلة).
+  ...l5ArabicTarkib,
+  ...l5ArabicSarf,
+  ...l5ArabicImla,
+  ...l5FrenchGrammaire,
+  ...l5FrenchConjugaison,
+  ...l5FrenchOrthographe,
+  ...l5FrenchLexique,
+  ...l5MathGaps,
+  ...l5ScienceGaps,
+  ...l5IslamicGaps,
+  ...l5IslamicSurahs,
+  ...l5SocialGaps,
   ...level5,
   ...extras[5],
   // قواعد العربية للسادس حسب التوزيع السنوي الرسمي — أولًا في ترتيب المستوى.
