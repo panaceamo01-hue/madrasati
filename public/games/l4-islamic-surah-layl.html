@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سورة الليل – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#0f766e;--o:#d97706;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #115e59}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #115e59}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.verse{background:#f0fdf4;border:3px solid #bbf7d0;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:21px;font-weight:bold;text-align:center;line-height:2;color:#14532d}
+.verse span{display:block}
+.secbtn{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none}
+.secbtn.sel{border-color:var(--b);background:#ccfbf1}
+.secbtn.done{border-color:var(--g);background:#dcfce7}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.verse{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#059669"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#d1fae5"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#d97706"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#065f46"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='night')s+=`<rect x="6" y="6" width="108" height="88" rx="10" fill="#1e3a5f"/><path d="M78 18a20 20 0 1 0 6 38 16 16 0 0 1-6-38z" fill="#facc15"/><circle cx="26" cy="24" r="3" fill="#fff"/><circle cx="40" cy="16" r="2" fill="#fff"/><circle cx="20" cy="44" r="2" fill="#fff"/><circle cx="96" cy="62" r="3" fill="#fff"/><circle cx="60" cy="72" r="2" fill="#fff"/><path d="M14 82h92" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>`;
+ if(t=='road')s+=`<path d="M60 88V52" stroke="#64748b" stroke-width="6" stroke-linecap="round"/><path d="M60 52L28 18M60 52l32-34" stroke="#64748b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M28 18l-6 2 4 6z" fill="#16a34a"/><path d="M92 18l6 2-4 6z" fill="#dc2626"/><text x="22" y="92" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">اليسرى</text><text x="98" y="92" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">العسرى</text>`;
+ if(t=='heart')s+=`<path d="M60 84C30 62 18 46 18 32a17 17 0 0 1 30-10L60 34l12-12a17 17 0 0 1 30 10c0 14-12 30-42 52z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><path d="M60 44v22M49 55h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+ if(t=='book')s+=`<path d="M60 20C50 12 34 12 24 16v62c10-4 26-4 36 4 10-8 26-8 36-4V16c-10-4-26-4-36 4z" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M60 20v62" stroke="#0f766e" stroke-width="2"/><path d="M32 32h20M32 44h20M68 32h20M68 44h20" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>`;
+ if(t=='star')s+=`<path d="M60 12l8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="20" cy="22" r="3" fill="#facc15"/><circle cx="102" cy="26" r="3" fill="#facc15"/><circle cx="96" cy="76" r="3" fill="#facc15"/><circle cx="24" cy="74" r="3" fill="#facc15"/>`;
+ if(t=='up')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#16a34a" text-anchor="middle">↑</text><text x="60" y="70" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">اليسرى</text>`;
+ if(t=='down')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#d97706" text-anchor="middle">↓</text><text x="60" y="70" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">يتزكى</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* أقسام السورة الثلاثة — نص الآيات منقول حرفياً من src/data/quran-l456.ts */
+const SECS=[
+ {t:'القسم بالليل والنهار وسعي الناس',n:'الآيات 1 – 7',v:["وَٱلَّيْلِ إِذَا يَغْشَىٰ","وَٱلنَّهَارِ إِذَا تَجَلَّىٰ","وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ","إِنَّ سَعْيَكُمْ لَشَتَّىٰ","فَأَمَّا مَنْ أَعْطَىٰ وَٱتَّقَىٰ","وَصَدَّقَ بِٱلْحُسْنَىٰ","فَسَنُيَسِّرُهُۥ لِلْيُسْرَىٰ"],m:'يقسم الله بالليل إذا يغشى، أي يغطي الدنيا بظلامه، وبالنهار إذا تجلى، أي ظهر بنوره، وبما خلق الذكر والأنثى. ثم يقول الله: «إِنَّ سَعْيَكُمْ لَشَتَّىٰ»، أي أن أعمال الناس مختلفة، فمنهم من يعمل الخير ومنهم من يعمل الشر. وأما من أعطى واتقى وصدق بالحسنى، فإن الله ييسره لليسرى.'},
+ {t:'طريق العسر والإنذار بالنار',n:'الآيات 8 – 14',v:["وَأَمَّا مَنۢ بَخِلَ وَٱسْتَغْنَىٰ","وَكَذَّبَ بِٱلْحُسْنَىٰ","فَسَنُيَسِّرُهُۥ لِلْعُسْرَىٰ","وَمَا يُغْنِى عَنْهُ مَالُهُۥٓ إِذَا تَرَدَّىٰٓ","إِنَّ عَلَيْنَا لَلْهُدَىٰ","وَإِنَّ لَنَا لَلْءَاخِرَةَ وَٱلْأُولَىٰ","فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ"],m:'وأما من بخل واستغنى وكذب بالحسنى، فإن الله ييسره للعسرى، أي لطريق الشر والمشقة، وما يغني عنه ماله إذا هلك. ثم يقول الله: فأنذرتكم نارا تلظى، أي أن النار لا يدخلها إلا الأشقى الذي كذب وأعرض.'},
+ {t:'الأشقى والأتقى',n:'الآيات 15 – 21',v:["لَا يَصْلَىٰهَآ إِلَّا ٱلْأَشْقَى","ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ","وَسَيُجَنَّبُهَا ٱلْأَتْقَى","ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ","وَمَا لِأَحَدٍ عِندَهُۥ مِن نِّعْمَةٍۢ تُجْزَىٰٓ","إِلَّا ٱبْتِغَآءَ وَجْهِ رَبِّهِ ٱلْأَعْلَىٰ","وَلَسَوْفَ يَرْضَىٰ"],m:'لا يصلاها إلا الأشقى الذي كذب وتولى، أي أن النار لا يدخلها إلا الأشقى الذي كذب وأعرض. وأما الأتقى، وهو الذي يؤتي ماله يتزكى، أي يعطيه ليطهر نفسه، ابتغاء وجه ربه الأعلى، فإن الله يجنبه النار، ولسوف يرضى، أي يرضيه الله بثوابه وجنته.'}
+];
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف «سورة الليل» معاً!');
+ return `<div class="card c"><h1>🌃 سورة الليل</h1><p>أتعرّف على معنى سورة الليل، وأن العطاء والتقوى طريق اليسر والجنة.</p><div class="row">${pic('night',-12)}${pic('book',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أن الليل يغطي الدنيا بظلامه، ثم يأتي النهار بنوره، فهل يعمل الناس كلهم العمل نفسه؟');
+ const o=[['الليل يغطي الدنيا بظلامه',1],['النهار يغطي الدنيا بظلامه',0],['أعمال الناس مختلفة، فمنهم من يعمل الخير ومنهم من يعمل الشر',1],['أعمال الناس كلها واحدة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>انظر إلى الليل والنهار: الليل يغطي الدنيا بظلامه، والنهار يأتي بنوره. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('night')}الليل والنهار</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.seen=s.seen||{};s.cur=s.cur==null?0:s.cur;say('اضغط على كل قسم من أقسام السورة لتقرأ آياته وتتعرف على معناه.');
+ const sec=SECS[s.cur];
+ return `<div class="card"><h2>نستكشف</h2><p>سورة الليل سورة مكية، عدد آياتها إحدى وعشرون آية، وهي في ثلاثة أقسام، كل قسم سبع آيات. اضغط على كل قسم.</p><div class="opts">${SECS.map((x,k)=>`<button class="opt secbtn${s.cur==k?' sel':''}${s.seen[k]?' done':''}" onclick="sec(${k})">${x.t} — ${x.n}</button>`).join('')}</div><div class="verse">${sec.v.map(v=>`<span>${v}</span>`).join('')}</div><p>${sec.m}</p><div class="chips">${SECS.map((x,k)=>`<span class="chip${s.seen[k]?' on':''}">${x.t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معنى سورة الليل.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('night',-12)}<p><b class="b">الليل والنهار وسعي الناس</b><br>تخيّل أن الليل يغطي الدنيا بظلامه، ثم يأتي النهار بنوره، فهل يعمل الناس كلهم العمل نفسه؟<br>سورة الليل سورة مكية، عدد آياتها إحدى وعشرون آية. تبدأ بقسم الله بالليل إذا يغشى، أي يغطي الدنيا بظلامه، وبالنهار إذا تجلى، أي ظهر بنوره، وبما خلق الذكر والأنثى. ثم يقول الله: «إِنَّ سَعْيَكُمْ لَشَتَّىٰ»، أي أن أعمال الناس مختلفة، فمنهم من يعمل الخير ومنهم من يعمل الشر.</p></div><div>${pic('road',14)}<p><b class="o">طريق اليسر وطريق العسر</b><br>تخيّل أن أمامك طريقان: طريق سهل ميسر وطريق صعب شاق، فأي طريق تختار؟<br>يقول الله تعالى: «فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ، وَصَدَّقَ بِالْحُسْنَىٰ، فَسَنُيَسِّرُهُ لِلْيُسْرَىٰ». أي من أعطى ماله في الخير، واتقى الله، وصدق بوعد الله بالجنة والثواب الحسن، فإن الله ييسر له طريق الخير واليسر. وأما من بخل واستغنى وكذب بالحسنى، فإن الله ييسره للعسرى، أي لطريق الشر والمشقة، وما يغني عنه ماله إذا هلك.</p></div><div>${pic('heart',-8)}<p><b class="r">الأتقى يرضى</b><br>تخيّل أن رجلا يعطي ماله للفقراء ولا يريد منهم جزاء، بل يريد وجه الله فقط، فماذا يعطيه الله؟<br>يقول الله تعالى: «فَأَنذَرْتُكُمْ نَارًا تَلَظَّىٰ، لَا يَصْلَاهَا إِلَّا الْأَشْقَى، الَّذِي كَذَّبَ وَتَوَلَّىٰ». أي أن النار لا يدخلها إلا الأشقى الذي كذب وأعرض. وأما الأتقى، وهو الذي يؤتي ماله يتزكى، أي يعطيه ليطهر نفسه، ابتغاء وجه ربه الأعلى، فإن الله يجنبه النار، ولسوف يرضى، أي يرضيه الله بثوابه وجنته.</p></div></div><p class="tip">احفظ السورة في ثلاثة أجزاء، كل جزء سبع آيات، ولاحظ أن كلمة «فَسَنُيَسِّرُهُ» تتكرر مرتين: مرة لليسرى ومرة للعسرى.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">احفظ السورة في ثلاثة أجزاء، كل جزء سبع آيات، ولاحظ أن كلمة «فَسَنُيَسِّرُهُ» تتكرر مرتين: مرة لليسرى ومرة للعسرى.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل سورة الليل.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">من أعطى واتقى وصدق بالحسنى، ييسره الله لليسرى.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'لليسرى',pre:'من أعطى واتقى وصدق بالحسنى ييسره الله',post:'.',t:'up',k:-8,choices:['لليسرى','للعسرى'],h:'من أعطى واتقى وصدق بالحسنى، ييسره الله لليسرى.'},
+ {a:'يتزكى',pre:'الأتقى هو الذي يؤتي ماله',post:'ابتغاء وجه ربه الأعلى، فيجنبه الله النار.',t:'down',k:8,choices:['يتزكى','يبخل'],h:'الأتقى هو الذي يؤتي ماله يتزكى ابتغاء وجه ربه الأعلى.'}];
+const Q=[
+ {q:'كم عدد آيات سورة الليل؟',
+  o:['إحدى وعشرون آية','تسع عشرة آية','خمس عشرة آية','عشرون آية'],a:0,
+  why:'سورة الليل سورة مكية، عدد آياتها إحدى وعشرون آية.',
+  h:'سورة الليل سورة مكية، عدد آياتها إحدى وعشرون آية.'},
+ {q:'ما معنى «إِنَّ سَعْيَكُمْ لَشَتَّىٰ»؟',
+  o:['الناس نائمون دائما','أعمال الناس مختلفة','الناس لا يعملون','أعمال الناس كلها واحدة'],a:1,
+  why:'«إِنَّ سَعْيَكُمْ لَشَتَّىٰ»، أي أن أعمال الناس مختلفة، فمنهم من يعمل الخير ومنهم من يعمل الشر.',
+  h:'«إِنَّ سَعْيَكُمْ لَشَتَّىٰ»، أي أن أعمال الناس مختلفة، فمنهم من يعمل الخير ومنهم من يعمل الشر.'},
+ {q:'من الذي ييسره الله لليسرى؟',
+  o:['من أعطى واتقى وصدق بالحسنى','من منع ماله','من بخل واستغنى','من كذب وتولى'],a:0,
+  why:'من أعطى ماله في الخير، واتقى الله، وصدق بوعد الله بالجنة والثواب الحسن، فإن الله ييسر له طريق الخير واليسر.',
+  h:'العطاء والتقوى وتصديق وعد الله طريق اليسر.'},
+ {q:'ما معنى «الْحُسْنَىٰ» في سورة الليل؟',
+  o:['البيت الكبير','السيارة الجميلة','المال الكثير','وعد الله بالجنة والثواب الحسن'],a:3,
+  why:'الحسنى هي وعد الله بالجنة والثواب الحسن.',
+  h:'الحسنى هي وعد الله الحسن بالجنة والثواب.'},
+ {q:'من الأتقى الذي يجنبه الله النار؟',
+  o:['الذي يمنع الزكاة','الذي يبخل بماله','الذي يؤتي ماله يتزكى ابتغاء وجه ربه الأعلى','الذي يكذب ويتولى'],a:2,
+  why:'الأتقى هو الذي يؤتي ماله يتزكى، أي يعطيه ليطهر نفسه، ابتغاء وجه ربه الأعلى، فإن الله يجنبه النار.',
+  h:'الأتقى يعطي ماله ليطهر نفسه ويريد وجه الله.'},
+ {q:'ماذا يفعل الله بالأشقى الذي كذب وتولى؟',
+  o:['يجعله ملكا','يعطيه مالا كثيرا','يدخله الجنة','يدخله نارا تلظى'],a:3,
+  why:'لا يصلاها إلا الأشقى الذي كذب وتولى، أي أن النار لا يدخلها إلا الأشقى الذي كذب وأعرض.',
+  h:'السورة تقول: لا يصلاها إلا الأشقى الذي كذب وتولى.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن الليل يغطي الدنيا بظلامه، وأن أعمال الناس مختلفة. هيا نستكشف السورة.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى الليل والنهار.',false)}}
+
+/* 2: الاستكشاف */
+function sec(k){const s=S[2];s.cur=k;s.seen[k]=1;
+ if(Object.keys(s.seen).length==3){s.done=1;nav();say('أحسنت! قرأت أقسام السورة الثلاثة. هيا نفسّرها.')}
+ render()}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

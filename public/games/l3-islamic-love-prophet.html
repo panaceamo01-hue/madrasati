@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أحب الرسول: أتحلى بأخلاقه – المستوى الثالث ابتدائي</title>
+<style>
+:root{--b:#15803d;--o:#d97706;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #166534}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #166534}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dcfce7}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bbf7d0;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px solid #bbf7d0;border-radius:14px;padding:10px;margin:8px 0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <path d="M50 2a13 13 0 1 0 5 25 10.5 10.5 0 1 1-5-25z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+   <ellipse cx="50" cy="62" rx="36" ry="32" fill="#16a34a"/><ellipse cx="50" cy="74" rx="22" ry="17" fill="#dcfce7"/>
+   <circle cx="36" cy="52" r="10" fill="#fff"/><circle cx="64" cy="52" r="10" fill="#fff"/>
+   <circle cx="37" cy="53" r="5" fill="#1e293b"/><circle cx="63" cy="53" r="5" fill="#1e293b"/>
+   <path d="M45 60h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 74q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 80q10-8 20 0':'M40 74q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='heart')s+=`<text x="60" y="66" font-size="46" text-anchor="middle">💛</text>`;
+ if(t=='star')s+=`<text x="60" y="66" font-size="46" text-anchor="middle">⭐</text>`;
+ if(t=='hands')s+=`<text x="60" y="66" font-size="46" text-anchor="middle">🤲</text>`;
+ if(t=='smile')s+=`<text x="60" y="66" font-size="46" text-anchor="middle">😊</text>`;
+ if(t=='love')s+=`<text x="60" y="48" font-size="17" font-weight="bold" fill="#15803d" text-anchor="middle">أحب الرسول</text><text x="60" y="74" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">أتحلى بأخلاقه</text>`;
+ if(t=='morals')s+=`<text x="60" y="32" font-size="14" font-weight="bold" fill="#15803d" text-anchor="middle">الصدق · الأمانة</text><text x="60" y="56" font-size="14" font-weight="bold" fill="#d97706" text-anchor="middle">الرحمة · الكرم</text><text x="60" y="80" font-size="14" font-weight="bold" fill="#16a34a" text-anchor="middle">الحلم · التواضع</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نتعلم كيف نحب الرسول صلى الله عليه وسلم بأخلاقنا!');
+ return `<div class="card c"><h1>💛 أحب الرسول: أتحلى بأخلاقه</h1><p>أتعلم أن حب الرسول صلى الله عليه وسلم يظهر في التحلي بأخلاقه، فأقتدي به في حياتي.</p><div class="row">${pic('heart',-15)}${pic('morals',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تحب شخصا كثيرا، ماذا تفعل؟ اضغط على كل ملاحظة صحيحة.');
+ const o=[['من يحب شخصا يفعل ما يحبه ويقتدي به',1],['حب الرسول يكون بالكلام فقط',0],['حب الرسول يظهر في التحلي بأخلاقه واتباع سنته',1],['من يحب الرسول لا يهتم بأخلاقه',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أنك تحب شخصا كثيرا، ماذا تفعل؟ تفعل ما يحبه، وتقتدي به، هكذا نحب الرسول صلى الله عليه وسلم. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('heart')}من تحب؟</figure><figure>${pic('smile')}ماذا تفعل؟</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.open=s.open||{};say('اضغط على كل خلق لتتعرف عليه. كان الرسول صلى الله عليه وسلم على خلق عظيم!');
+ return `<div class="card"><h2>نستكشف أخلاق الرسول</h2><p>كان الرسول صلى الله عليه وسلم على خلق عظيم. اضغط على كل خلق لتتعرف عليه.</p><div class="grid3">${MORALS.map((m,k)=>`<button class="pc${s.open[k]?' ok':''}" onclick="mor(${k})" style="font-size:20px;font-weight:bold">${m[0]}</button>`).join('')}</div><div id="msg" class="msg">${s.last||'اضغط على خلق من أخلاق الرسول صلى الله عليه وسلم.'}</div><div class="chips">${MORALS.map((m,k)=>`<span class="chip${s.open[k]?' on':''}">${m[0]}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معنى حب الرسول صلى الله عليه وسلم.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('heart',-12)}<p><b class="b">أحب الرسول</b><br>أحب الرسول محمدا صلى الله عليه وسلم لأنه علمنا الإيمان والأخلاق، ودعانا إلى الله، وكان رحيما بنا، فحبه من الإيمان، ومن أحبه أحبه الله.</p></div><div>${pic('star',14)}<p><b class="o">أخلاق الرسول</b><br>كان الرسول صلى الله عليه وسلم على خلق عظيم: صادقا أمينا، رحيما بالصغير والكبير، كريما مع الضيف، حليما عند الغضب، متواضعا مع الناس، فأخلاقه كلها جميلة.</p></div><div>${pic('hands',-8)}<p><b class="r">أتحلى بأخلاقه</b><br>أتحلى بأخلاق الرسول صلى الله عليه وسلم: أصدق في قولي، وأرحم الصغير، وأحترم الكبير، وأبتسم للناس، وأساعد المحتاج، فمن تحلى بأخلاقه، كان قريبا منه يوم القيامة.</p></div></div><p class="tip">اختر خلقا من أخلاق الرسول صلى الله عليه وسلم كل أسبوع، وطبقه في حياتك.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: حب الرسول يظهر في التحلي بأخلاقه واتباع سنته.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «أحب الرسول: أتحلى بأخلاقه».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">اختر خلقا من أخلاق الرسول صلى الله عليه وسلم كل أسبوع، وطبقه في حياتك.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const MORALS=[['الصدق','الصدق: أصدق في قولي، كما كان الرسول صلى الله عليه وسلم صادقا.'],['الأمانة','الأمانة: كان الرسول صلى الله عليه وسلم أمينا.'],['الرحمة','الرحمة: كان الرسول صلى الله عليه وسلم رحيما بالصغير والكبير.'],['الكرم','الكرم: كان الرسول صلى الله عليه وسلم كريما مع الضيف.'],['الحلم','الحلم: كان الرسول صلى الله عليه وسلم حليما عند الغضب.'],['التواضع','التواضع: كان الرسول صلى الله عليه وسلم متواضعا مع الناس.']];
+const R=[{a:'التحلي بأخلاقه',pre:'حب الرسول يظهر في',post:'واتباع سنته.',t:'heart',k:-8,choices:['التحلي بأخلاقه','الكلام فقط'],h:'الحب يظهر في العمل والاقتداء.'},
+ {a:'قريبا',pre:'من تحلى بأخلاق الرسول كان',post:'منه يوم القيامة.',t:'smile',k:8,choices:['قريبا','بعيدا'],h:'من تحلى بأخلاقه، كان قريبا منه يوم القيامة.'}];
+const Q=[
+ {q:'لماذا أحب الرسول صلى الله عليه وسلم؟',
+  o:['لأنه بنى بيتا كبيرا','لأنه سافر كثيرا','لأنه علمنا الإيمان والأخلاق ودعانا إلى الله','لأنه كان غنيا'],a:2,
+  why:'أحب الرسول محمدا صلى الله عليه وسلم لأنه علمنا الإيمان والأخلاق، ودعانا إلى الله، وكان رحيما بنا.',
+  h:'فكّر: ماذا علمنا الرسول صلى الله عليه وسلم؟'},
+ {q:'بماذا وصف الله خلق الرسول صلى الله عليه وسلم؟',
+  o:['بأنه على خلق عظيم','لم يصفه','بأنه خلق عادي','بأنه خلق ضعيف'],a:0,
+  why:'وصف الله الرسول صلى الله عليه وسلم بأنه على خلق عظيم.',
+  h:'تذكّر: وصف الله خلقه بأنه عظيم.'},
+ {q:'كيف يظهر حبي للرسول صلى الله عليه وسلم؟',
+  o:['بالكلام فقط','باللعب فقط','بالتحلي بأخلاقه واتباع سنته','بالنوم كثيرا'],a:2,
+  why:'حبي للرسول صلى الله عليه وسلم يظهر في التحلي بأخلاقه واتباع سنته.',
+  h:'الحب يظهر في العمل والاقتداء.'},
+ {q:'ما بعض أخلاق الرسول صلى الله عليه وسلم؟',
+  o:['الكذب والغضب','البخل والقسوة','الكبر والغرور','الصدق والأمانة والرحمة والتواضع'],a:3,
+  why:'كان الرسول صلى الله عليه وسلم صادقا أمينا، رحيما بالصغير والكبير، كريما مع الضيف، حليما عند الغضب، متواضعا مع الناس.',
+  h:'تذكّر أخلاقه: الصدق والأمانة والرحمة والتواضع.'},
+ {q:'من الذي يكون قريبا من الرسول صلى الله عليه وسلم يوم القيامة؟',
+  o:['من نسي سنته','من تحلى بأخلاقه واتبع سنته','من لا يعرفه','من خالف أخلاقه'],a:1,
+  why:'من تحلى بأخلاق الرسول صلى الله عليه وسلم، كان قريبا منه يوم القيامة.',
+  h:'القريب منه هو من تحلى بأخلاقه.'},
+ {q:'كيف أقتدي بالرسول صلى الله عليه وسلم اليوم؟',
+  o:['أغضب بسرعة','أكذب على أصدقائي','أبتسم للناس وأساعد المحتاج وأصدق في قولي','أتجاهل المحتاج'],a:2,
+  why:'أقتدي بالرسول صلى الله عليه وسلم اليوم: أبتسم للناس، وأساعد المحتاج، وأصدق في قولي.',
+  h:'الاقتداء يكون بالابتسامة والمساعدة والصدق.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن حب الرسول يظهر في الاقتداء به. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: هل الحب كلام فقط؟',false)}}
+
+/* 2: الاستكشاف */
+function mor(k){const s=st();s.open[k]=1;s.last=MORALS[k][1];render();
+ if(Object.keys(s.open).length==6){s.done=1;nav();say('أحسنت! تعرفت على أخلاق الرسول صلى الله عليه وسلم كلها. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
