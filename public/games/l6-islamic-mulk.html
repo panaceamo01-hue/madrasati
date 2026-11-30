@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سورة الملك – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#15803d;--o:#b45309;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#facc15);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#b45309}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #14532d}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #14532d}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dcfce7}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bbf7d0;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#f0fdf4;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#f0fdf4;border:3px solid #bbf7d0;border-radius:14px;padding:10px;margin:8px 0}
+.verse{font-size:22px;font-weight:bold;text-align:center;background:#f0fdf4;border:3px solid #bbf7d0;border-radius:14px;padding:10px;margin:8px 0;color:#14532d;line-height:2}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}.verse{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#16a34a"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#dcfce7"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f59e0b"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M78 12a14 14 0 1 0 6 26 11 11 0 1 1-6-26z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+   <circle cx="84" cy="44" r="2.5" fill="#facc15"/><circle cx="90" cy="34" r="2" fill="#facc15"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='crown')s+=`<path d="M25 70l-6-34 18 12 23-20 23 20 18-12-6 34z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="60" cy="28" r="5" fill="#dc2626"/><circle cx="37" cy="38" r="4" fill="#2563eb"/><circle cx="83" cy="38" r="4" fill="#16a34a"/><text x="60" y="92" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">الملك لله وحده</text>`;
+ if(t=='sky')s+=`<circle cx="88" cy="24" r="12" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="30" cy="22" r="2.5" fill="#facc15"/><circle cx="50" cy="14" r="2" fill="#facc15"/><circle cx="70" cy="34" r="2" fill="#facc15"/><circle cx="20" cy="48" r="2" fill="#facc15"/><path d="M20 78q20-16 40 0t40 0" fill="none" stroke="#16a34a" stroke-width="3"/><text x="60" y="96" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">سبع سماوات بلا عيب</text>`;
+ if(t=='heart')s+=`<path d="M60 82C30 60 22 40 32 30c8-8 20-4 28 6 8-10 20-14 28-6 10 10 2 30-28 52z" fill="#dc2626"/><text x="60" y="56" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">الله يرانا</text>`;
+ if(t=='book')s+=`<path d="M60 22C48 12 30 14 22 20v56c8-6 26-8 38 2 12-10 30-8 38-2V20c-8-6-26-8-38 2z" fill="#16a34a" stroke="#14532d" stroke-width="2"/><path d="M60 22v56" stroke="#14532d" stroke-width="2"/><text x="60" y="52" font-size="20" font-weight="bold" fill="#facc15" text-anchor="middle">٣٠</text><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">ثلاثون آية</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف سورة الملك معاً!');
+ return `<div class="card c"><h1>👑 سورة الملك</h1><p>أتعرّف سورة الملك وموضوعها، وأحفظها وأعمل بما فيها من عبر.</p><div class="row">${pic('crown',-12)}${pic('book',12)}</div><p class="tip">من السنة قراءة سورة الملك كل ليلة قبل النوم.</p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تقرأ كل ليلة سورة قصيرة تشفع لك عند الله وتدافع عنك.');
+ const o=[['سورة الملك سورة مكية',1],['عدد آيات سورة الملك ثلاثون',1],['سورة الملك سورة مدنية',0],['عدد آيات سورة الملك خمسون',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أنك تقرأ كل ليلة سورة قصيرة تشفع لك عند الله وتدافع عنك. ما الذي تعرفه عن سورة الملك؟ اضغط على كل معلومة صحيحة.</p><div class="row"><figure>${pic('crown')}سورة الملك</figure><figure>${pic('book')}ثلاثون آية</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.c=s.c||{};say('اضغط على كل بطاقة لتتعرف على موضوع السورة، ثم اضغط على كل كلمة لتعرف معناها.');
+ const cards=[
+  {k:'mulk',t:'الملك',v:'﴿تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ﴾',d:'سورة مكية، عدد آياتها ثلاثون، وهي أول سورة في الجزء التاسع والعشرين.'},
+  {k:'life',t:'الموت والحياة',v:'﴿مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ﴾',d:'خلق الموت والحياة ليختبرنا أينا أحسن عملا، وخلق سبع سماوات طباقا بلا عيب ولا خلل.'},
+  {k:'secret',t:'السر والعلن',v:'﴿وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ﴾',d:'الله يعلم ما نخفي وما نعلن.'}];
+ const words=[{k:'tafawut',w:'تفاوت',m:'اختلاف واضطراب'},{k:'futur',w:'فطور',m:'شقوق'}];
+ const done=Object.keys(s.c).length>=5;
+ return `<div class="card"><h2>نستكشف</h2><p>لسورة الملك ثلاثة مواضيع كبيرة. اضغط على كل بطاقة:</p><div class="grid3">${cards.map(c=>`<button class="pc${s.c[c.k]?' ok':''}" onclick="ex(${c.k})" style="font-size:20px;font-weight:bold">${c.t}</button>`).join('')}</div><div class="msg">${cards.filter(c=>s.c[c.k]).map(c=>`<div><b>${c.t}:</b> ${c.v}<br>${c.d}</div>`).join('')||'اضغط على بطاقة لترى الآية ومعناها.'}</div><p>معاني الكلمات:</p><div class="row">${words.map(w=>`<button class="opt${s.c[w.k]?' ok':''}" onclick="ex(${w.k})" style="min-width:120px">${w.w}${s.c[w.k]?' = '+w.m:''}</button>`).join('')}</div><div class="chips">${[['mulk','عرفت سورة الملك'],['life','عرفت الموت والحياة'],['secret','عرفت السر والعلن'],['tafawut','عرفت معنى تفاوت'],['futur','عرفت معنى فطور']].map(([k,t])=>`<span class="chip${s.c[k]?' on':''}">${t}</span>`).join('')}</div>${done?'<p class="tip">أحسنت! اكتشفت مواضيع السورة. هيا نفسّرها.</p>':''}</div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معاني سورة الملك.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('crown',-12)}<p><b class="b">سورة الملك</b><br>سورة الملك سورة مكية، عدد آياتها ثلاثون، وهي أول سورة في الجزء التاسع والعشرين. سميت بالملك لأنها تبدأ بقوله تعالى: ﴿تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ﴾. وقال النبي صلى الله عليه وسلم عنها إنها سورة شفعت لرجل حتى غُفر له، فهي تنجي صاحبها بإذن الله.</p></div><div>${pic('sky',14)}<p><b class="o">الله مالك كل شيء</b><br>تتحدث السورة عن ملك الله وقدرته: خلق الموت والحياة ليختبرنا أينا أحسن عملا، وخلق سبع سماوات طباقا بلا عيب ولا خلل. قال تعالى: ﴿مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ﴾. أي: لا ترى في خلق الله اختلافا ولا شقوقا.</p></div><div>${pic('heart',-8)}<p><b class="r">الله يعلم السر والعلن</b><br>تختم السورة بتذكيرنا أن الله يعلم ما نخفي وما نعلن، وأنه سخر لنا الأرض نمشي فيها ونأكل من رزقها. قال تعالى: ﴿وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ﴾. فالمؤمن يتقي الله في السر والعلن، ويعمل صالحا لينجو يوم القيامة.</p></div></div><p class="tip">«تفاوت» أي اختلاف واضطراب، و«فطور» أي شقوق.</p><p class="tip">من يعلم أن الله يراه، لا يفعل إلا الخير.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل القواعد باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">من السنة قراءة سورة الملك كل ليلة قبل النوم.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل سورة الملك.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">من السنة قراءة سورة الملك كل ليلة قبل النوم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'مكية',pre:'سورة الملك سورة',post:'، وعدد آياتها ثلاثون.',t:'book',k:-8,choices:['مكية','مدنية'],h:'سورة الملك سورة مكية.'},
+ {a:'ليختبرنا أينا أحسن عملا',pre:'خلق الله الموت والحياة',post:'.',t:'sky',k:8,choices:['ليختبرنا أينا أحسن عملا','ليكثر الناس'],h:'قال تعالى: ﴿لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا﴾.'},
+ {a:'السر والعلن',pre:'الله يعلم',post:'.',t:'heart',k:-8,choices:['السر والعلن','العلن فقط'],h:'الله يعلم ما في القلوب، سواء أخفيناه أو أعلناه.'}];
+const Q=[
+ {t:'ch',q:'عدد آيات سورة الملك:',
+  o:['28 آية','30 آية','52 آية'],a:1,
+  why:'عدد آيات سورة الملك ثلاثون آية.',
+  h:'سورة الملك أول سورة في الجزء التاسع والعشرين.'},
+ {t:'ch',q:'سورة الملك سورة:',
+  o:['مكية','مكية ومدنية','مدنية'],a:0,
+  why:'سورة الملك سورة مكية.',
+  h:'نزلت سورة الملك بمكة.'},
+ {t:'ch',q:'«مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ» تعني:',
+  o:['ترى خلق الله ناقصا','لا ترى السماء','لا ترى في خلق الله اختلافا ولا اضطرابا'],a:2,
+  why:'«تفاوت» أي اختلاف واضطراب، فلا ترى في خلق الله اختلافا ولا اضطرابا.',
+  h:'«تفاوت» أي اختلاف واضطراب.'},
+ {t:'ch',q:'لماذا خلق الله الموت والحياة؟',
+  o:['ليكثر الناس','ليختبرنا أينا أحسن عملا','ليطول العمر'],a:1,
+  why:'خلق الله الموت والحياة ليختبرنا أينا أحسن عملا.',
+  h:'قال تعالى: ﴿لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا﴾.'},
+ {t:'ch',q:'«وَأَسِرُّوا قَوْلَكُمْ أَوِ اجْهَرُوا بِهِ ۖ إِنَّهُ عَلِيمٌ بِذَاتِ الصُّدُورِ» تدل على:',
+  o:['أن الصدور لا تخفي شيئا عن الناس','أن الناس يسمعون كل شيء','أن الله يعلم السر والعلن'],a:2,
+  why:'الآية تدل على أن الله يعلم السر والعلن.',
+  h:'الله يعلم ما في القلوب، سواء أخفيناه أو أعلناه.'},
+ {t:'ord',q:'رتّب معاني هذه العبارات من سورة الملك بالترتيب الصحيح',
+  items:['تبارك الذي بيده الملك','خلق الموت والحياة ليختبرنا','خلق سبع سماوات بلا عيب','الله يعلم السر والعلن'],
+  disp:['خلق سبع سماوات بلا عيب','الله يعلم السر والعلن','تبارك الذي بيده الملك','خلق الموت والحياة ليختبرنا'],
+  why:'الترتيب الصحيح: ملك الله، ثم الموت والحياة، ثم السماوات، ثم علم الله.',
+  h:'ابدأ بملك الله، ثم بالموت والحياة، ثم بالسماوات، ثم بعلم الله.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! عرفت سورة الملك. هيا نستكشف مواضيعها.')}else say('معلومة صحيحة! هل من معلومة أخرى؟')}
+ else{s.w.push(k);render();say('ليست هذه المعلومة صحيحة. فكّر مرة أخرى.',false)}}
+
+/* 2: الاستكشاف */
+function ex(k){const s=S[2];s.c[k]=1;
+ if(Object.keys(s.c).length>=5){s.done=1}
+ render();
+ if(s.done)nav(),say('أحسنت! اكتشفت مواضيع السورة ومعاني كلماتها. هيا نفسّرها.')}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا قواعد السورة. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='ord'){s.pl=s.pl||[];s.seq=s.seq||0;
+  b=`<div class="sent">${q.items.map(w=>`<span>${s.pl.includes(w)?w:'؟؟؟'}</span>`).join(' ')}</div><div class="opts">${q.disp.map((w,k)=>`<button class="opt${s.pl.includes(w)?' ok':''}" ${s.d||s.pl.includes(w)?'disabled':''} onclick="ord(${k})">${w}</button>`).join('')}</div><p class="tip">اضغط على العبارات بالترتيب الصحيح.</p>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function ord(k){const q=Q[5],s=st();if(s.d)return;
+ const w=q.disp[k],want=q.items[s.seq];
+ if(w==want){s.pl.push(w);s.seq++;s.fb=null;if(s.seq==4)fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليس هذا الترتيب. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

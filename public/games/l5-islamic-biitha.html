@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بعثة الرسول (ص) – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#15803d;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #166534}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #166534}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dcfce7}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bbf7d0;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.wordbig{font-size:34px;font-weight:bold;text-align:center;background:#f0fdf4;border:3px solid #bbf7d0;border-radius:14px;padding:10px;margin:8px 0}
+.wordbig .mid{color:#f97316}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.wordbig{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#22c55e"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#dcfce7"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#14532d"/><path d="M72 12a8 8 0 1 0 4 15 6.5 6.5 0 1 1-4-15z" fill="#facc15"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='cave')s+=`<circle cx="94" cy="22" r="10" fill="#facc15"/><path d="M8 90L46 26l20 28 12-14 34 50z" fill="#86efac" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/><path d="M48 90a14 14 0 0 1 28 0z" fill="#1e293b"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">غار حراء</text>`;
+ if(t=='read')s+=`<text x="60" y="40" font-size="24" font-weight="bold" fill="#15803d" text-anchor="middle">اقرأ</text><text x="60" y="66" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">باسم ربك الذي خلق</text><text x="60" y="86" font-size="11" font-weight="bold" fill="#f97316" text-anchor="middle">أول كلمة نزلت من القرآن</text>`;
+ if(t=='heart')s+=`<path d="M60 84C30 62 18 44 26 30c6-10 20-10 26 0 2-3 5-5 8-5s6 2 8 5c6-10 20-10 26 0 8 14-4 32-34 54z" fill="#f87171" stroke="#dc2626" stroke-width="2" transform="translate(-14 0) scale(0.85)"/><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">خديجة تطمئن الرسول</text>`;
+ if(t=='forty')s+=`<text x="60" y="52" font-size="34" font-weight="bold" fill="#15803d" text-anchor="middle">40</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">أربعون سنة</text>`;
+ if(t=='moon')s+=`<path d="M70 15a32 32 0 1 0 6 62 26 26 0 1 1-6-62z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="88" cy="26" r="4" fill="#facc15"/><circle cx="98" cy="48" r="3" fill="#facc15"/><circle cx="84" cy="70" r="3" fill="#facc15"/><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">شهر رمضان</text>`;
+ if(t=='star')s+=`<path d="M60 12l10 22 24 3-17 16 5 24-22-12-22 12 5-24-17-16 24-3z" fill="#facc15" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">بعثة الرسول (ص)</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف «بعثة الرسول (ص)» معاً!');
+ return `<div class="card c"><h1>🌟 بعثة الرسول (ص)</h1><p>أتعرّف قصة بعثة الرسول صلى الله عليه وسلم ونزول الوحي.</p><div class="row">${pic('cave',-12)}${pic('read',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('فكّر جيداً: ماذا حدث في غار حراء؟');
+ const o=[['كان الرسول صلى الله عليه وسلم يتعبد في غار حراء قبل البعثة',1],['كان الرسول يعبد الأصنام مع قومه',0],['جاءه جبريل عليه السلام في الغار وقال له: اقرأ',1],['نزل الوحي على الرسول وعمره عشرون سنة',0],['رجع الرسول إلى خديجة رضي الله عنها فطمأنته وساندته',1]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أنك تجلس وحدك في غار هادئ فوق جبل، تتأمل السماء والنجوم، ماذا تشعر؟ اضغط على كل جملة صحيحة عن قصة البعثة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};say('اضغط على كل بطاقة لتكتشف قصة البعثة.');
+ const W=[['غار حراء','مكان تعبد الرسول صلى الله عليه وسلم قبل البعثة، في جبل النور قرب مكة'],['جبريل عليه السلام','الملك الذي نزل بالوحي على الرسول في الغار'],['اقرأ','أول كلمة نزلت من القرآن']];
+ return `<div class="card"><h2>نستكشف</h2><p>قصة البعثة فيها ثلاث كلمات مهمة: الغار، والملك، وأول كلمة نزلت. اضغط على كل بطاقة لتعرف ما هي.</p><div class="grid3">${W.map((w,k)=>`<div><button class="pc${s.clicked[k]?' ok':''}" onclick="wd(${k})" style="font-size:22px;font-weight:bold">${w[0]}</button><div class="cap">${s.clicked[k]?w[1]:'؟'}</div></div>`).join('')}</div><div id="msg" class="msg">${Object.keys(s.clicked).length==3?'أحسنت! عرفت الغار والملك وأول كلمة نزلت.':'اضغط على البطاقات الثلاث لتكتشف قصة البعثة.'}</div><div class="chips"><span class="chip${Object.keys(s.clicked).length==3?' on':''}">عرفت عناصر قصة البعثة الثلاثة</span></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها قصة بعثة الرسول صلى الله عليه وسلم.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('cave',-12)}<p><b class="b">غار حراء</b><br>تخيّل أنك تجلس وحدك في غار هادئ فوق جبل، تتأمل السماء والنجوم، ماذا تشعر؟ كان محمد صلى الله عليه وسلم قبل البعثة يذهب إلى غار حراء في جبل النور قرب مكة، فيتعبد الله وحده ويتأمل في خلق السماوات والأرض. وكان لا يعبد الأصنام التي يعبدها قومه، بل يبحث عن الحق.</p></div><div>${pic('read',12)}<p><b class="o">نزول الوحي</b><br>تخيّل أن ملكا يظهر أمامك فجأة ويقول لك: اقرأ، ماذا تفعل؟ في شهر رمضان، وكان عمر الرسول صلى الله عليه وسلم أربعين سنة، جاءه جبريل عليه السلام في الغار وقال له: «اقرأ». فقال: «ما أنا بقارئ». فضمه جبريل ثم قال: «اقرأ باسم ربك الذي خلق، خلق الإنسان من علق، اقرأ وربك الأكرم». فكانت هذه أول آيات القرآن نزولا.</p></div><div>${pic('heart',-8)}<p><b class="r">العودة إلى خديجة</b><br>تخيّل أنك خفت فجأة، إلى من تجري أولا؟ رجع الرسول صلى الله عليه وسلم إلى بيته خائفا يرتجف، وقال لخديجة رضي الله عنها: «زملوني، زملوني». فغطته وطمأنته وقالت له: «كلا والله، ما يخزيك الله أبدا، إنك لتصل الرحم، وتحمل الكل، وتكسب المعدوم، وتقري الضيف». فكانت أول من آمن به وساندته.</p></div></div><p class="tip">أول كلمة نزلت من القرآن هي «اقرأ»، لأن العلم والقراءة طريق الهداية.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: أول كلمة نزلت من القرآن هي «اقرأ»، لأن العلم والقراءة طريق الهداية.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «بعثة الرسول (ص)».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">أول كلمة نزلت من القرآن هي «اقرأ»، لأن العلم والقراءة طريق الهداية.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'اقرأ',pre:'أول كلمة نزلت من القرآن هي',post:'، لأن العلم والقراءة طريق الهداية.',t:'read',k:-8,choices:['اقرأ','اكتب'],h:'أول كلمة نزلت من القرآن هي «اقرأ».'},
+ {a:'أربعون',pre:'كان عمر الرسول صلى الله عليه وسلم عندما نزل عليه الوحي',post:'سنة، وكان ذلك في شهر رمضان.',t:'forty',k:8,choices:['أربعون','عشرون'],h:'نزل الوحي عليه وهو في الأربعين من عمره.'}];
+const Q=[
+ {q:'أين كان الرسول صلى الله عليه وسلم يتعبد قبل البعثة؟',
+  o:['في الكعبة','في غار حراء','في المسجد النبوي','في السوق'],a:1,
+  why:'كان الرسول صلى الله عليه وسلم يتعبد في غار حراء في جبل النور قرب مكة.',
+  h:'تذكر أين كان يتعبد الرسول قبل البعثة.'},
+ {q:'من الملك الذي نزل بالوحي على الرسول صلى الله عليه وسلم؟',
+  o:['ميكائيل عليه السلام','إسرافيل عليه السلام','جبريل عليه السلام','مالك عليه السلام'],a:2,
+  why:'جاءه جبريل عليه السلام في الغار وقال له: «اقرأ».',
+  h:'الملك الذي ينزل بالوحي هو جبريل عليه السلام.'},
+ {q:'كم كان عمر الرسول صلى الله عليه وسلم عندما نزل عليه الوحي؟',
+  o:['خمس وعشرون سنة','ثلاثون سنة','أربعون سنة','خمسون سنة'],a:2,
+  why:'كان عمر الرسول صلى الله عليه وسلم أربعين سنة عندما نزل عليه الوحي.',
+  h:'نزل الوحي عليه وهو في الأربعين من عمره.'},
+ {q:'أول سورة نزلت من القرآن هي:',
+  o:['سورة الفاتحة','سورة العلق','سورة الإخلاص','سورة الناس'],a:1,
+  why:'أول ما نزل: «اقرأ باسم ربك الذي خلق»، وهي بداية سورة العلق.',
+  h:'أول ما نزل: «اقرأ باسم ربك الذي خلق».'},
+ {q:'ماذا قالت خديجة رضي الله عنها للرسول صلى الله عليه وسلم عندما خاف؟',
+  o:['اذهب إلى قومك','كلا والله، ما يخزيك الله أبدا','لا تخف من الغار','انتظر حتى الصباح'],a:1,
+  why:'قالت له: «كلا والله، ما يخزيك الله أبدا، إنك لتصل الرحم، وتحمل الكل، وتكسب المعدوم، وتقري الضيف».',
+  h:'طمأنته بذكر أخلاقه الحسنة، مثل صلة الرحم وإكرام الضيف.'},
+ {q:'في أي شهر نزل الوحي أول مرة على الرسول صلى الله عليه وسلم؟',
+  o:['شهر شعبان','شهر رمضان','شهر شوال','شهر ذي الحجة'],a:1,
+  why:'نزل الوحي أول مرة في شهر رمضان، وكان عمر الرسول صلى الله عليه وسلم أربعين سنة.',
+  h:'شهر الصيام هو الشهر الذي نزل فيه القرآن أول مرة.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('رائع! عرفت قصة البعثة: الغار، والوحي، وخديجة.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى في قصة الغار.',false)}}
+
+/* 2: الاستكشاف */
+function wd(k){const s=S[2];s.clicked[k]=1;render();
+ if(Object.keys(s.clicked).length==3){s.done=1;nav();say('أحسنت! اكتشفت عناصر قصة البعثة الثلاثة.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

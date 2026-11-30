@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مفسدات الصيام – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px solid #bfdbfe;border-radius:14px;padding:10px;margin:8px 0}
+.sent .w1{color:#2563eb}.sent .w2{color:#16a34a}.sent .w3{color:#f97316}
+.sisrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.sis{padding:6px 16px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:18px;font-weight:bold}
+.sis.sel{border-color:var(--b);background:#dbeafe}
+.sis.done{border-color:var(--g);background:#dcfce7}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='moon')s+=`<path d="M70 15a32 32 0 1 0 6 62 26 26 0 1 1-6-62z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="88" cy="26" r="4" fill="#facc15"/><circle cx="98" cy="48" r="3" fill="#facc15"/><circle cx="84" cy="70" r="3" fill="#facc15"/>`;
+ if(t=='eat')s+=`<text x="60" y="40" font-size="26" font-weight="bold" fill="#dc2626" text-anchor="middle">🚫</text><text x="60" y="66" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">الأكل والشرب عمدًا</text><text x="60" y="86" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">يفسدان الصوم</text>`;
+ if(t=='kaffara')s+=`<text x="60" y="34" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">القضاء والكفارة</text><text x="60" y="56" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">عتق رقبة</text><text x="60" y="76" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">أو صيام شهرين</text><text x="60" y="94" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">أو إطعام ستين مسكينًا</text>`;
+ if(t=='hayd')s+=`<text x="60" y="40" font-size="26" font-weight="bold" fill="#16a34a" text-anchor="middle">🌙</text><text x="60" y="66" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">الحيض والنفاس</text><text x="60" y="86" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">تقضي المرأة الأيام</text>`;
+ if(t=='qada')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#16a34a" text-anchor="middle">✓</text><text x="60" y="70" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">القضاء</text>`;
+ if(t=='both')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#f97316" text-anchor="middle">⚖</text><text x="60" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">القضاء والكفارة</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف «مفسدات الصيام» معاً!');
+ return `<div class="card c"><h1>🚫 مفسدات الصيام</h1><p>أتعرّف مفسدات الصيام وما يترتب عليها من قضاء أو كفارة.</p><div class="row">${pic('moon',-15)}${pic('eat',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل الموقف جيداً، ثم اضغط على كل ملاحظة صحيحة.');
+ const o=[['صومه فسد',1],['صومه صحيح',0],['عليه قضاء اليوم بعد رمضان',1],['لا شيء عليه',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أن صائمًا أكل متعمدًا في نهار رمضان: ماذا يحدث لصومه؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('eat')}صائم أكل متعمدًا في نهار رمضان</figure><figure>${pic('moon')}نهار رمضان</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.seen=s.seen||{};s.g=s.g||{};say('اضغط على كل بطاقة لتعرف: هل تفسد الصوم أم لا؟');
+ const seenN=Object.keys(s.seen).length;
+ return `<div class="card"><h2>نستكشف</h2><p>هذه أفعال مختلفة. اضغط على كل بطاقة لتعرف هل تفسد الصوم أم لا. الأحمر يفسد الصوم، والأخضر لا يفسده.</p><div class="grid3">${ITEMS.map((x,k)=>{const v=s.seen[k];return `<button class="pc${v?(x[1]?' no':' ok'):''}" onclick="ex(${k})" style="font-size:18px;font-weight:bold">${x[0]}${v?`<br><span style="font-size:15px">${x[1]?'🚫 تفسد الصوم':'✅ لا تفسد الصوم'}</span>`:''}</button>`}).join('')}</div><div class="msg">${s.last?ITEMS[s.last][2]:'اضغط على كل بطاقة لتعرف حكمها.'}</div><div class="chips">${[['m','عرفت المفسدات السبعة'],['n','عرفت ما لا يفسد الصوم']].map(([c2,t])=>`<span class="chip${s.g[c2]?' on':''}">${t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها أحكام مفسدات الصيام.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('eat',-12)}<p><b class="r">الأكل والشرب عمدًا</b><br>من أكل أو شرب متعمدًا في نهار رمضان فقد فسد صومه، وعليه قضاء ذلك اليوم بعد رمضان، والتوبة إلى الله. أما من أكل أو شرب ناسيًا فصومه صحيح كما سبق.</p></div><div>${pic('kaffara',14)}<p><b class="b">الجماع والقيء عمدًا</b><br>الجماع في نهار رمضان من مفسدات الصيام، وعلى فاعله القضاء والكفارة: عتق رقبة، فإن لم يجد صيام شهرين متتابعين، فإن لم يستطع إطعام ستين مسكينًا. وكذلك القيء عمدًا يفسد الصوم ويوجب القضاء، أما من غلبه القيء فصومه صحيح.</p></div><div>${pic('hayd',-8)}<p><b class="o">الحيض والنفاس والردة</b><br>الحيض والنفاس يفسدان الصوم، وعلى المرأة قضاء الأيام التي أفطرتها بعد رمضان. وكذلك الردة عن الإسلام تفسد الصوم. وهذه الأحكام من رحمة الله وتيسيره على عباده.</p></div></div><p class="tip">الأكل والشرب عمدًا يفسدان الصوم</p><p class="tip">الجماع يوجب القضاء والكفارة · القيء عمدًا يفسد الصوم</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: من أكل أو شرب متعمدًا فسد صومه وعليه قضاء اليوم.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «مفسدات الصيام».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">من أكل أو شرب متعمدًا فسد صومه وعليه قضاء اليوم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const ITEMS=[
+ ['الأكل عمدًا',1,'من أكل متعمدًا في نهار رمضان فقد فسد صومه، وعليه قضاء ذلك اليوم بعد رمضان.'],
+ ['الشرب عمدًا',1,'من شرب متعمدًا في نهار رمضان فقد فسد صومه، وعليه قضاء ذلك اليوم بعد رمضان.'],
+ ['الجماع',1,'الجماع في نهار رمضان من مفسدات الصيام، وعلى فاعله القضاء والكفارة.'],
+ ['القيء عمدًا',1,'القيء عمدًا يفسد الصوم ويوجب القضاء.'],
+ ['الحيض',1,'الحيض يفسد الصوم، وعلى المرأة قضاء الأيام التي أفطرتها بعد رمضان.'],
+ ['النفاس',1,'النفاس يفسد الصوم، وعلى المرأة قضاء الأيام التي أفطرتها بعد رمضان.'],
+ ['الردة',1,'الردة عن الإسلام تفسد الصوم.'],
+ ['الأكل ناسيًا',0,'من أكل أو شرب ناسيًا فصومه صحيح.'],
+ ['من غلبه القيء',0,'من غلبه القيء فصومه صحيح.']
+];
+const R=[{a:'قضاء',pre:'من أكل أو شرب عمدًا فسد صومه وعليه',post:'ذلك اليوم بعد رمضان.',t:'qada',k:-8,choices:['قضاء','لا شيء'],h:'من أكل متعمدًا عليه قضاء اليوم.'},
+ {a:'القضاء والكفارة',pre:'الجماع في نهار رمضان يوجب',post:'معًا.',t:'both',k:8,choices:['القضاء والكفارة','الصدقة فقط'],h:'الجماع يوجب القضاء والكفارة.'}];
+const Q=[
+ {t:'ch',q:'من مفسدات الصيام:',
+  o:['النوم','الأكل عمدًا','المشي','الأكل ناسيًا'],a:1,
+  why:'من أكل أو شرب متعمدًا في نهار رمضان فقد فسد صومه.',
+  h:'الأكل عمدًا يفسد الصوم، أما الأكل ناسيًا فلا.'},
+ {t:'ch',q:'من أكل متعمدًا في رمضان عليه:',
+  o:['لا شيء','الصدقة فقط','صيام سنة','قضاء اليوم'],a:3,
+  why:'من أكل متعمدًا فسد صومه، وعليه قضاء ذلك اليوم بعد رمضان.',
+  h:'عليه قضاء ذلك اليوم بعد رمضان.'},
+ {t:'ch',q:'الجماع في نهار رمضان يوجب:',
+  o:['القضاء والكفارة','النوم','لا شيء','الصدقة فقط'],a:0,
+  why:'الجماع في نهار رمضان يوجب القضاء والكفارة.',
+  h:'الكفارة: عتق رقبة، أو صيام شهرين، أو إطعام ستين مسكينًا.'},
+ {t:'ch',q:'كفارة الجماع في رمضان هي:',
+  o:['صلاة ركعتين','صيام يوم واحد','إطعام مسكين واحد','عتق رقبة أو صيام شهرين أو إطعام ستين مسكينًا'],a:3,
+  why:'الكفارة: عتق رقبة، فإن لم يجد صيام شهرين متتابعين، فإن لم يستطع إطعام ستين مسكينًا.',
+  h:'الكفارة مرتبة: العتق، ثم الصيام، ثم الإطعام.'},
+ {t:'ch',q:'من غلبه القيء وهو صائم:',
+  o:['عليه الكفارة','صومه صحيح','بطل صومه','يجب أن يفطر'],a:1,
+  why:'من غلبه القيء فصومه صحيح.',
+  h:'القيء عمدًا يفسد الصوم، أما من غلبه فلا.'},
+ {t:'ch',q:'الحائض في رمضان:',
+  o:['لا تقضي أبدًا','تصوم وتقضي','تفطر وتقضي الأيام بعد رمضان','تصوم وهي حائض'],a:2,
+  why:'الحيض يفسد الصوم، وعلى المرأة قضاء الأيام التي أفطرتها بعد رمضان.',
+  h:'الحيض يفسد الصوم، والقضاء واجب.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن الأكل عمدًا يفسد الصوم. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: ماذا يحدث لصوم من أكل متعمدًا؟',false)}}
+
+/* 2: الاستكشاف */
+function ex(k){const s=S[2];s.seen[k]=1;s.last=k;
+ if(ITEMS.every((x,j)=>s.seen[j])){s.done=1;nav();say('أحسنت! عرفت المفسدات وما لا يفسد الصوم. هيا نفسّرها.')}
+ else{const m=ITEMS.filter((x,j)=>x[1]==1&&s.seen[j]).length,n=ITEMS.filter((x,j)=>x[1]==0&&s.seen[j]).length;
+  if(m==7)s.g.m=1;if(n==2)s.g.n=1;say(ITEMS[k][1]?'هذا الفعل يفسد الصوم.':'هذا الفعل لا يفسد الصوم.')}
+ render()}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

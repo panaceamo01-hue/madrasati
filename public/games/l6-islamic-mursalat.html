@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سورة المرسلات – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#15803d;--o:#b45309;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #14532d}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #14532d}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px solid #bfdbfe;border-radius:14px;padding:10px;margin:8px 0}
+.ayah{font-size:24px;font-weight:bold;text-align:center;background:#f0fdf4;border:3px solid #bbf7d0;border-radius:14px;padding:10px;margin:8px 0;color:#14532d}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}.ayah{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#16a34a"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#dcfce7"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f59e0b"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#14532d"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='wind')s+=`<path d="M20 40h50a12 12 0 1 0-12-12" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round"/><path d="M20 58h70a12 12 0 1 1-12 12" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/><path d="M20 76h40a10 10 0 1 1-10 10" fill="none" stroke="#84cc16" stroke-width="5" stroke-linecap="round"/>`;
+ if(t=='scale')s+=`<path d="M60 18v56M30 26h60" stroke="#14532d" stroke-width="4" stroke-linecap="round"/><path d="M30 26l-14 26a15 15 0 0 0 28 0z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><path d="M90 26l-14 26a15 15 0 0 0 28 0z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><rect x="52" y="74" width="16" height="8" rx="3" fill="#14532d"/>`;
+ if(t=='mount')s+=`<path d="M10 88L45 30l18 26 12-16 35 48z" fill="#16a34a"/><path d="M45 30l8 12-8 4-6-8z" fill="#fff"/><circle cx="96" cy="22" r="10" fill="#facc15"/><path d="M20 88h80" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>`;
+ if(t=='num50')s+=`<text x="60" y="62" font-size="42" font-weight="bold" fill="#15803d" text-anchor="middle">50</text><text x="60" y="84" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">آية</text>`;
+ if(t=='num10')s+=`<text x="60" y="62" font-size="42" font-weight="bold" fill="#b45309" text-anchor="middle">10</text><text x="60" y="84" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">مرات</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف سورة المرسلات معاً!');
+ return `<div class="card c"><h1>🌬️ سورة المرسلات</h1><p>أتعرّف سورة المرسلات ووعيد المكذبين بيوم الفصل، وأؤمن بالبعث.</p><div class="row">${pic('wind',-12)}${pic('num50',12)}</div><p class="ayah">﴿وَالْمُرْسَلَاتِ عُرْفًا﴾</p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل الرياح القوية تهب وتفرق الغيوم: من يرسلها؟ ومن يفصل بين الناس يوم القيامة؟');
+ const o=[['سورة المرسلات سورة مكية',1],['عدد آيات سورة المرسلات خمسون',1],['سورة المرسلات سورة مدنية',0],['تكررت عبارة «وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ» ثلاث مرات',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل الرياح القوية تهب وتفرق الغيوم: من يرسلها؟ ومن يفصل بين الناس يوم القيامة؟ اضغط على كل ملاحظة صحيحة عن سورة المرسلات.</p><div class="row"><figure>${pic('wind')}الرياح المرسلة</figure><figure>${pic('scale')}يوم الفصل</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};say('اضغط على كل آية لتتعرف على معناها.');
+ const cards=[
+  {k:'a',v:'﴿وَالْمُرْسَلَاتِ عُرْفًا﴾',m:'«المرسلات عرفا» أي الرياح المتتابعة التي يرسلها الله.'},
+  {k:'b',v:'﴿وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ﴾',m:'«ويل» كلمة وعيد وتهديد، وتكررت هذه العبارة في السورة عشر مرات تحذيرا للمكذبين.'},
+  {k:'c',v:'﴿وَجَعَلْنَا فِيهَا رَوَاسِيَ شَامِخَاتٍ﴾',m:'«رواسي» أي جبال ثابتة، و«شامخات» أي عالية.'}];
+ return `<div class="card"><h2>نستكشف</h2><p>ثلاث آيات من سورة المرسلات. اضغط على كل آية لتتعرف على معناها.</p><div class="opts">${cards.map(c=>`<button class="opt${s.clicked[c.k]?' ok':''}" onclick="ex(${c.k})">${c.v}</button>${s.clicked[c.k]?`<div class="msg">${c.m}</div>`:''}`).join('')}</div><div class="chips">${cards.map(c=>`<span class="chip${s.clicked[c.k]?' on':''}">${c.k=='a'?'معنى المرسلات':c.k=='b'?'معنى ويل':'معنى رواسي'}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معاني سورة المرسلات.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('wind',-12)}<p><b class="b">سورة المرسلات</b><br>سورة المرسلات سورة مكية، عدد آياتها خمسون، وسميت بالمرسلات لأنها تبدأ بقوله تعالى: ﴿وَالْمُرْسَلَاتِ عُرْفًا﴾، وهي الرياح التي يرسلها الله متتابعة. وتقسم السورة بالرياح والملائكة على أن يوم القيامة آت لا محالة، وتكرر فيها عبارة: ﴿وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ﴾ عشر مرات تحذيرا للمكذبين.</p></div><div>${pic('scale',14)}<p><b class="o">يوم الفصل</b><br>يوم القيامة هو يوم الفصل، يفصل الله فيه بين الناس بالعدل: المؤمنون إلى الجنة، والمكذبون إلى النار. قال تعالى: ﴿هَٰذَا يَوْمُ الْفَصْلِ ۖ جَمَعْنَاكُمْ وَالْأَوَّلِينَ﴾. فمن كذب بالبعث والحساب كان مصيره الويل والخسارة، ومن آمن وعمل صالحا نجا.</p></div><div>${pic('mount',-8)}<p><b class="r">آيات قدرة الله</b><br>تذكر السورة آيات قدرة الله: خلقنا من ماء مهين، وجعل الأرض تجمع الأحياء والأموات، وثبت فيها جبالا عالية شامخة، وأنزل ماء عذبا. قال تعالى: ﴿وَجَعَلْنَا فِيهَا رَوَاسِيَ شَامِخَاتٍ وَأَسْقَيْنَاكُم مَّاءً فُرَاتًا﴾. فمن قدر على هذا الخلق، يقدر على البعث وإحياء الموتى.</p></div></div><p class="tip">«المرسلات عرفا» أي الرياح المتتابعة، و«ويل» كلمة وعيد وتهديد.</p><p class="tip">يوم الفصل: يوم يفصل الله بين الخلق بالعدل.</p><p class="tip">«رواسي» أي جبال ثابتة، و«شامخات» أي عالية، و«فرات» أي عذب.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: سورة المرسلات سورة مكية، عدد آياتها خمسون.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل سورة المرسلات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">«المرسلات عرفا» أي الرياح المتتابعة، و«ويل» كلمة وعيد وتهديد.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'خمسون آية',pre:'عدد آيات سورة المرسلات',post:'',t:'num50',k:-8,choices:['خمسون آية','ثمان وعشرون آية'],h:'عدد آيات سورة المرسلات خمسون.'},
+ {a:'عشر مرات',pre:'تكررت عبارة «وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ» في السورة',post:'',t:'num10',k:8,choices:['عشر مرات','خمس مرات'],h:'تكررت العبارة عشر مرات.'}];
+const Q=[
+ {t:'ch',q:'عدد آيات سورة المرسلات:',
+  o:['28 آية','50 آية','30 آية'],a:1,
+  why:'عدد آيات سورة المرسلات خمسون.',
+  h:'سورة المرسلات سورة مكية، عدد آياتها خمسون.'},
+ {t:'ch',q:'كم مرة تكررت عبارة «وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ» في السورة؟',
+  o:['خمس مرات','عشر مرات','ثلاث مرات'],a:1,
+  why:'تكررت العبارة عشر مرات تحذيرا للمكذبين.',
+  h:'تكررت العبارة في السورة عشر مرات.'},
+ {t:'ch',q:'«يوم الفصل» هو:',
+  o:['يوم القيامة الذي يفصل الله فيه بين الناس','يوم الجمعة','يوم العيد'],a:0,
+  why:'يوم القيامة هو يوم الفصل، يفصل الله فيه بين الناس بالعدل.',
+  h:'قال تعالى: ﴿هَٰذَا يَوْمُ الْفَصْلِ ۖ جَمَعْنَاكُمْ وَالْأَوَّلِينَ﴾.'},
+ {t:'ch',q:'«وَجَعَلْنَا فِيهَا رَوَاسِيَ شَامِخَاتٍ» — «رواسي» تعني:',
+  o:['جبالا ثابتة','أنهارا جارية','غيوما'],a:0,
+  why:'«رواسي» أي جبال ثابتة.',
+  h:'الرواسي هي الجبال التي تثبت الأرض.'},
+ {t:'ch',q:'ما الحكمة من ذكر خلق الإنسان والجبال والماء في السورة؟',
+  o:['لأن من قدر على الخلق يقدر على البعث','لأنها أشياء جميلة فقط','لأن الإنسان يحبها'],a:0,
+  why:'من قدر على هذا الخلق، يقدر على البعث وإحياء الموتى.',
+  h:'الذي خلقنا أول مرة قادر على إحيائنا بعد الموت.'},
+ {t:'ord',q:'رتّب معاني هذه العبارات من سورة المرسلات بالترتيب الصحيح',
+  items:['أقسم الله بالرياح المرسلة','يوم الفصل يجمع الله الأولين والآخرين','ويل يومئذ للمكذبين','جعل الله في الأرض جبالا رواسي'],disp:['جعل الله في الأرض جبالا رواسي','ويل يومئذ للمكذبين','أقسم الله بالرياح المرسلة','يوم الفصل يجمع الله الأولين والآخرين'],
+  why:'الترتيب الصحيح: القسم بالرياح، ثم يوم الفصل، ثم الوعيد، ثم آيات القدرة.',
+  h:'ابدأ بالقسم بالرياح، ثم يوم الفصل، ثم الوعيد، ثم آيات القدرة.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت حقائق سورة المرسلات. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى ما تعلمناه عن السورة.',false)}}
+
+/* 2: الاستكشاف */
+function ex(k){const s=S[2];s.clicked[k]=1;render();
+ if(Object.keys(s.clicked).length==3){s.done=1;nav();say('أحسنت! تعرفت على معاني الآيات. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا حقائق السورة. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='ord'){s.pl=s.pl||[];s.seq=s.seq||0;
+  b=`<div class="sent">${q.items.map(w=>`<span>${s.pl.includes(w)?w:'؟؟؟'}</span>`).join(' ')}</div><div class="opts">${q.disp.map((w,k)=>`<button class="opt${s.pl.includes(w)?' ok':''}" ${s.d||s.pl.includes(w)?'disabled':''} onclick="ord(${k})">${w}</button>`).join('')}</div><p class="tip">اضغط على الكلمات بالترتيب الصحيح.</p>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function ord(k){const q=Q[5],s=st();if(s.d)return;
+ const w=q.disp[k],want=q.items[s.seq];
+ if(w==want){s.pl.push(w);s.seq++;s.fb=null;if(s.seq==4)fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليس هذا الترتيب. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
