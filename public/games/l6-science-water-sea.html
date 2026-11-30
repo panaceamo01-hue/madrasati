@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الماء والتنوع البحري – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#0d9488;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#ecfdf5;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0d9488,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #a7f3d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#047857}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #0f766e}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #0f766e}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#f0fdfa;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.seqbox{background:#f0fdfa;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3em;text-align:center}
+.stepbtn{font-size:20px;padding:12px 8px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#14b8a6"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#ccfbf1"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#065f46"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const sea=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#bae6fd"/><circle cx="96" cy="18" r="12" fill="#facc15"/><circle cx="96" cy="18" r="18" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="4 4"/><path d="M0 62q15-10 30 0t30 0 30 0 30 0v38H0z" fill="#0284c7"/><path d="M0 74q15-8 30 0t30 0 30 0 30 0v26H0z" fill="#0369a1"/><g><ellipse cx="42" cy="70" rx="12" ry="6" fill="#f97316"/><path d="M54 70l8-6v12z" fill="#ea580c"/><circle cx="34" cy="69" r="1.6" fill="#1e293b"/></g><g><ellipse cx="82" cy="86" rx="10" ry="7" fill="#16a34a"/><circle cx="74" cy="82" r="4" fill="#15803d"/><circle cx="72" cy="81" r="1" fill="#fff"/><path d="M88 80q8-4 10 2M88 90q8 4 10-2" stroke="#15803d" stroke-width="2" fill="none"/></g><text x="60" y="98" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">البحر</text></svg>`;
+const cycle=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f0fdfa"/><circle cx="96" cy="16" r="11" fill="#facc15"/><ellipse cx="38" cy="26" rx="20" ry="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/><ellipse cx="52" cy="20" rx="14" ry="9" fill="#fff" stroke="#94a3b8" stroke-width="2"/><circle cx="30" cy="42" r="2" fill="#38bdf8"/><circle cx="42" cy="46" r="2" fill="#38bdf8"/><circle cx="54" cy="42" r="2" fill="#38bdf8"/><path d="M0 78q15-8 30 0t30 0 30 0 30 0v22H0z" fill="#0284c7"/><text x="60" y="70" font-size="11" font-weight="bold" fill="#0d9488" text-anchor="middle">تبخر ← تكاثف ← تساقط</text></svg>`;
+const sardine=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><ellipse cx="56" cy="52" rx="30" ry="14" fill="#94a3b8"/><path d="M86 52l18-12v24z" fill="#64748b"/><circle cx="34" cy="49" r="3" fill="#1e293b"/><path d="M44 40q12 12 0 24M56 38q12 14 0 28" stroke="#64748b" stroke-width="2" fill="none"/><text x="60" y="90" font-size="13" font-weight="bold" fill="#0d9488" text-anchor="middle">السردين</text></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف الماء والتنوع البحري معاً!');
+ return `<div class="card c"><h1>الماء والتنوع البحري 💧</h1><p>أتعرف دورة الماء وأهمية التنوع البحري وحمايته.</p><div class="row">${cycle}${sea}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أين يذهب ماء البحر عندما تشرق الشمس الحارة؟ اضغط على كل ملاحظة صحيحة.');
+ const o=[['الشمس تبخّر ماء البحر فيصعد بخاراً إلى السماء',1],['البخار يتكاثف فيصير سحاباً ثم ينزل مطراً',1],['ماء البحر يختفي نهائياً ولا يعود أبداً',0],['الشمس تجمّد ماء البحر فيصير ثلجاً',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>أين يذهب ماء البحر عندما تشرق الشمس الحارة؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${cycle}دورة الماء</figure><figure>${sea}البحر</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.step=s.step||0;
+ say('رتّب مراحل دورة الماء بالترتيب الصحيح: اضغط على المرحلة الأولى، ثم التي بعدها، وهكذا.');
+ const order=[2,0,3,1];
+ const labels=['التبخر','التكاثف','التساقط','العودة إلى البحر'];
+ const doneNames=labels.slice(0,s.step);
+ return `<div class="card"><h2>نستكشف</h2><p>رتّب مراحل دورة الماء بالترتيب الصحيح: اضغط على المرحلة الأولى، ثم التي بعدها، وهكذا.</p><div class="row">${cycle}</div><div class="opts">${order.map(k=>`<button class="opt stepbtn${k<s.step?' ok':''}" ${k<s.step?'disabled':''} onclick="cyc(${k})">${labels[k]}</button>`).join('')}</div><div class="seqbox">${s.step?('الخطوات حتى الآن: '+doneNames.join('، ')):'لم تختر أي خطوة بعد. بماذا تبدأ الدورة؟'}</div><div class="chips">${labels.map((t,k)=>`<span class="chip${k<s.step?' on':''}">${t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات الثلاث، ثم انظر كيف نحمي البحار.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div><h3>دورة الماء في الطبيعة</h3><p><b>هل تعرف؟</b> أين يذهب ماء البحر عندما تشرق الشمس الحارة؟</p><p>الماء يسافر في دورة لا تتوقف: تبخر الشمس ماء البحار والأنهار فيصعد بخارا إلى السماء، ثم يتكاثف البخار فيصير سحابا، ثم يتساقط مطرا أو ثلجا على الجبال والأرض، فيجري في الأنهار أو يتسرب في التربة، ثم يعود إلى البحر. هكذا يتجدد الماء في الطبيعة.</p><p>☀️ تبخر → ☁️ تكاثف → 🌧️ تساقط</p><p class="tip">دورة الماء: تبخر، ثم تكاثف، ثم تساقط.</p></div><div><h3>واجهتان بحريتان وثروة سمكية</h3><p><b>هل تعرف؟</b> هل تعرف أن المغرب يطل على بحرين كبيرين في نفس الوقت؟</p><p>يطل المغرب على المحيط الأطلسي من الغرب وعلى البحر الأبيض المتوسط من الشمال، وهذه الواجهتان البحريتان تجعلان مياهه غنية بالأسماك، مثل السردين الذي يصطاده الصيادون في موانئ أكادير والدار البيضاء وطنجة. ويعيش في هذه المياه أيضا الدلافين والسلاحف البحرية وأنواع كثيرة من الأسماك.</p><p>🌊 أطلسي · 🌊 متوسط · 🐟 سردين</p></div><div><h3>لنحمِ البحار من التلوث</h3><p><b>هل تعرف؟</b> ماذا يحدث لسلحفاة البحر إذا ابتلعت كيسا بلاستيكيا ظنته طعاما؟</p><p>التلوث يهدد الحياة البحرية: النفايات البلاستيكية التي نرميها في البحر تبتلعها السلاحف والأسماك فتمرض وتموت، والزيوت والنفايات الكيميائية تسمم الماء. لحماية البحار، لا نرمي النفايات في الشاطئ، ونعيد تدوير البلاستيك، ونحافظ على نظافة الأنهار لأنها تصب في البحر.</p><p>🐢 سلحفاة · 🚫 بلاستيك · ♻️ تدوير</p><p class="tip">نظافة الشاطئ تبدأ منا نحن.</p></div></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: دورة الماء: تبخر، ثم تكاثف، ثم تساقط. ونظافة الشاطئ تبدأ منا نحن.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الماء والتنوع البحري.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">دورة الماء: تبخر، ثم تكاثف، ثم تساقط. ونظافة الشاطئ تبدأ منا نحن.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'التبخر',pre:'دورة الماء تبدأ بـ',post:'، ثم التكاثف، ثم التساقط.',choices:['التبخر','التساقط'],h:'دورة الماء: تبخر، ثم تكاثف، ثم تساقط.'},
+ {a:'لا نرمي النفايات في الشاطئ، ونعيد تدوير البلاستيك',pre:'لحماية البحار،',post:'',choices:['لا نرمي النفايات في الشاطئ، ونعيد تدوير البلاستيك','نرمي النفايات البلاستيكية في البحر'],h:'لحماية البحار، لا نرمي النفايات في الشاطئ، ونعيد تدوير البلاستيك، ونحافظ على نظافة الأنهار لأنها تصب في البحر.'}];
+const Q=[
+ {t:'ch',q:'ما أول مرحلة في دورة الماء؟',o:['التكاثف','الجريان','التساقط','التبخر'],a:3,why:'دورة الماء: تبخر، ثم تكاثف، ثم تساقط.'},
+ {t:'ch',q:'على أي واجهتين بحريتين يطل المغرب؟',o:['الهادئ والهندي','الأطلسي والمتوسط','الأحمر والأسود','الأطلسي والهادئ'],a:1,why:'يطل المغرب على المحيط الأطلسي من الغرب وعلى البحر الأبيض المتوسط من الشمال.'},
+ {t:'ch',q:'ماذا يحدث لبخار الماء في السماء؟',o:['يختفي نهائيا','يصير ترابا','يتكاثف فيصير سحابا','يعود إلى البحر مباشرة'],a:2,why:'يتكاثف البخار فيصير سحابا، ثم يتساقط مطرا أو ثلجا.',h:'البخار البارد يجتمع في سحاب.'},
+ {t:'ch',q:'أي سمك يشتهر به المغرب ويصطاده الصيادون بكثرة؟',o:['السردين','التمساح','القرش','الحوت الأزرق'],a:0,why:'السردين يصطاده الصيادون في موانئ أكادير والدار البيضاء وطنجة.',h:'سمك صغير يعيش في المحيط الأطلسي.'},
+ {t:'ch',q:'أي عمل يحمي الحياة البحرية؟',o:['سكب الزيوت في النهر','تنظيف الشاطئ وإعادة تدوير البلاستيك','صيد كل الأسماك دفعة واحدة','رمي البلاستيك في البحر'],a:1,why:'لحماية البحار، لا نرمي النفايات في الشاطئ، ونعيد تدوير البلاستيك.',h:'البلاستيك يضر السلاحف والأسماك.'},
+ {t:'ch',q:'رتّب مراحل دورة الماء بالترتيب الصحيح: ما الذي يأتي بعد التبخر؟',o:['الجريان ثم التبخر','التكاثف ثم التبخر','التساقط ثم التكاثف','التكاثف ثم التساقط'],a:3,why:'البخار يصير سحابا، ثم ينزل مطرا.',h:'البخار يصير سحابا، ثم ينزل مطرا.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن ماء البحر يسافر في دورة لا تتوقف. هيا نرتّب مراحلها بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل يختفي ماء البحر نهائياً؟',false)}}
+
+/* 2: الاستكشاف */
+function cyc(k){const s=S[2];
+ if(k==s.step){s.step++;
+  if(s.step==4){s.done=1;say('أحسنت! رتّبت دورة الماء: تبخر، ثم تكاثف، ثم تساقط، ثم العودة إلى البحر. هيا نفسّرها.')}
+  else say('صحيح! ما الخطوة التالية؟');
+  render();nav()}
+ else say('ليست هذه الخطوة التالية. فكّر: بماذا تبدأ الدورة؟',false)}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="row">${sardine}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة.'+(q.h?' تلميح: '+q.h:' فكّر مرة أخرى.')}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

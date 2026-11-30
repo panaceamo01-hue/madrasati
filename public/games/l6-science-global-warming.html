@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاحتباس الحراري – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#0f766e;--o:#b45309;--g:#059669;--r:#dc2626;--bg:#ecfdf5;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#059669,#facc15);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #a7f3d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#b45309}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #115e59}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #115e59}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #065f46;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#d1fae5}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#d1fae5;color:#065f46}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#ecfdf5;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#ecfdf5;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#d1fae5;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#059669"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#d1fae5"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f59e0b"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="50" cy="14" r="7" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+   <path d="M50 2v4M50 22v4M38 14H34M66 14h-4M42 6l-3-3M58 6l3-3" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='factory')s+=`<rect x="18" y="52" width="52" height="34" fill="#94a3b8" stroke="#475569" stroke-width="2"/><rect x="74" y="30" width="14" height="56" fill="#94a3b8" stroke="#475569" stroke-width="2"/><circle cx="81" cy="18" r="6" fill="#cbd5e1"/><circle cx="88" cy="10" r="5" fill="#e2e8f0"/><rect x="26" y="60" width="10" height="10" fill="#fef9c3"/><rect x="42" y="60" width="10" height="10" fill="#fef9c3"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">دخان المصانع والسيارات</text>`;
+ if(t=='earth')s+=`<circle cx="60" cy="48" r="26" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><path d="M42 40q10-8 20-2-4 10-12 10-8-2-8-8z" fill="#16a34a"/><path d="M52 58q12-4 18 4-6 8-14 4-6-4-4-8z" fill="#16a34a"/><path d="M60 14v-6M60 88v-6" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الأرض ترتدي معطفا سميكا</text>`;
+ if(t=='ice')s+=`<path d="M30 30h24l-6 26H36z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><path d="M66 34h22l-5 22H71z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><path d="M36 66q4 8 0 12M52 66q4 8 0 12M68 66q4 8 0 12" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">جليد القطبين يذوب</text>`;
+ if(t=='tree')s+=`<rect x="56" y="58" width="8" height="24" fill="#92400e"/><circle cx="60" cy="44" r="20" fill="#16a34a"/><circle cx="44" cy="52" r="12" fill="#22c55e"/><circle cx="76" cy="52" r="12" fill="#22c55e"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">نغرس الأشجار</text>`;
+ if(t=='sun')s+=`<circle cx="60" cy="46" r="20" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><path d="M60 16v-8M60 84v-8M30 46H22M98 46h-8M39 25l-6-6M81 25l6-6M39 67l-6 6M81 67l6 6" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">نستعمل الطاقة الشمسية</text>`;
+ if(t=='box')s+=`<rect x="18" y="30" width="46" height="52" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><rect x="18" y="30" width="46" height="8" fill="#bae6fd" fill-opacity="0.6" stroke="#0284c7" stroke-width="2"/><rect x="30" y="58" width="12" height="18" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><rect x="76" y="58" width="12" height="18" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><circle cx="82" cy="18" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">كأس داخل العلبة وكأس خارجها</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف الاحتباس الحراري معاً!');
+ return `<div class="card c"><h1>🌡️ الاحتباس الحراري</h1><p>أتعرف الاحتباس الحراري وأسبابه وكيف نخفف منه.</p><div class="row">${pic('factory',-8)}${pic('tree',8)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أن الأرض ترتدي معطفا سميكا جدا، ماذا يحدث لها؟');
+ const o=[['الدخان يحبس الحرارة حول الأرض',1],['الأرض تبرد',0],['جليد القطبين يذوب',1],['جليد القطبين يزداد',0],['مستوى البحر يرتفع',1],['المناخ لا يتغير',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أن الأرض ترتدي معطفا سميكا جدا، ماذا يحدث لها؟ اضغط على الملاحظات الصحيحة الثلاث.</p><div class="row"><figure>${pic('earth')}الأرض ومعطفها السميك</figure><figure>${pic('ice')}جليد القطبين</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.t=s.t??0;s.g=s.g||{};say('حرّك المنزلق حتى 30 دقيقة، ولاحظ درجة حرارة الماء في الكأسين.');
+ return `<div class="card"><h2>نستكشف</h2><p>يضعون كأسا داخل العلبة وأخرى خارجها، ثم يشعلون المصباح على العلبة لمدة 30 دقيقة، وبواسطة محرار يقيسون درجة حرارة الماء في كل من الكأسين.</p><div class="row"><figure>${pic('box')}تجربة العلبة المغطاة</figure></div><p>المدة: <b id="tlab">${s.t} دقيقة</b></p><input id="rg" type="range" min="0" max="30" step="5" value="${s.t}" dir="ltr" aria-label="مدة إضاءة المصباح"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجده حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('factory',-8)}<p><b class="b">ما الاحتباس الحراري؟</b><br>تخيّل أن الأرض ترتدي معطفا سميكا جدا، ماذا يحدث لها؟<br>الغلاف الجوي يحبس جزءًا من حرارة الشمس حول الأرض، وهذا طبيعي ومفيد؛ لكن دخان المصانع والسيارات يزيد الغازات التي تحبس الحرارة، فيشتد الاحتباس الحراري مثل معطف سميك جدًا. فترتفع حرارة الأرض، ويذوب جليد القطبين، ويرتفع مستوى البحر، ويتغير المناخ.</p><p class="tip">المناخ هو حالة الطقس في مكان ما خلال مدة طويلة.</p></div><div>${pic('sun',8)}<p><b class="o">كيف نخفف منه؟</b><br>هل تستطيع أنت، وأنت طفل، أن تساعد كوكبنا؟<br>نعم! نغرس الأشجار لأنها تنظف الهواء، ونستعمل الطاقة الشمسية، ونمشي أو نركب الدراجة بدل السيارة عندما نستطيع، ونوفر الكهرباء والماء. كل عمل صغير يساعد الأرض.</p><p class="tip">شجرة واحدة تنظف الهواء وتعطي الظل.</p></div><div>${pic('box',-8)}<p><b class="r">تجربة العلبة المغطاة</b><br>درجة حرارة الماء الموجودة داخل العلبة أكبر من درجة الحرارة الموجود خارج العلبة، لأن الغطاء البلاستيكي ساهم في حبس جزء من الطاقة الحرارية داخل العلبة.</p></div></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">المناخ هو حالة الطقس في مكان ما خلال مدة طويلة.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الاحتباس الحراري.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">دخان المصانع والسيارات يزيد الغازات التي تحبس الحرارة حول الأرض، ونغرس الأشجار ونستعمل الطاقة الشمسية لنخفف من الاحتباس الحراري.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم — أسئلة التقويم مطابقة حرفياً لبيانات الدرس */
+const R=[{a:'يزيد الغازات التي تحبس',pre:'دخان المصانع والسيارات',post:'الحرارة حول الأرض، فترتفع حرارة الأرض.',t:'factory',k:-8,choices:['يزيد الغازات التي تحبس','يبرّد'],h:'دخان المصانع والسيارات يزيد الغازات التي تحبس الحرارة حول الأرض.'},
+ {a:'نغرس',pre:'لنخفف من الاحتباس الحراري',post:'الأشجار ونستعمل الطاقة الشمسية.',t:'tree',k:8,choices:['نغرس','نقطع'],h:'نغرس الأشجار لأنها تنظف الهواء، ونستعمل الطاقة الشمسية.'}];
+const Q=[
+ {t:'ch',q:'ما سبب الاحتباس الحراري؟',o:['غرس الأشجار','المطر','الدخان والغازات'],a:2,why:'«دخان المصانع والسيارات يزيد الغازات التي تحبس الحرارة حول الأرض».'},
+ {t:'ch',q:'ماذا يحدث لجليد القطبين؟',o:['يذوب','لا يتغير','يزداد'],a:0,why:'«فترتفع حرارة الأرض، ويذوب جليد القطبين، ويرتفع مستوى البحر، ويتغير المناخ».'},
+ {t:'ch',q:'كيف نخفف من الاحتباس الحراري؟',o:['نقطع الأشجار','نزيد الدخان','نغرس الأشجار ونستعمل الطاقة الشمسية'],a:2,why:'«نغرس الأشجار لأنها تنظف الهواء، ونستعمل الطاقة الشمسية».',h:'الأشجار تنظف الهواء.'},
+ {t:'ch',q:'أي عمل يزيد الاحتباس الحراري؟',o:['استعمال السيارة كثيرا','ركوب الدراجة','إطفاء الأنوار'],a:0,why:'«دخان المصانع والسيارات يزيد الغازات التي تحبس الحرارة حول الأرض».',h:'السيارات تخرج الدخان.'},
+ {t:'ch',q:'ارتفع مستوى البحر في مدينة ساحلية، ما السبب المحتمل؟',o:['نزول المطر يوما واحدا','ذوبان جليد القطبين','غرس الأشجار'],a:1,why:'«يذوب جليد القطبين، ويرتفع مستوى البحر».',h:'ماذا يحدث للجليد عندما ترتفع الحرارة؟'},
+ {t:'bld',q:'اكتب كلمة «مناخ»',word:'مناخ',shuf:['خ','م','ا','ن'],why:'كلمة «مناخ» تُكتب: م + ن + ا + خ.',h:'م + ن + ا + خ'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('رائع! لاحظت ما يحدث للأرض. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة فعلاً؟',false)}}
+
+/* 2: الاستكشاف */
+function exDraw(){const s=S[2],tin=20+s.t/2,tout=20+s.t/10;
+ $('#msg').textContent=`بعد ${s.t} دقيقة: حرارة الماء داخل العلبة ${fmt(tin)} درجة، وخارج العلبة ${fmt(tout)} درجة.`;
+ if(s.t>=10)s.g.a=1;
+ if(s.t>=20)s.g.b=1;
+ if(s.t>=30)s.g.c=1;
+ $('#chips').innerHTML=[['a','داخل العلبة أسخن من خارجها'],['b','الغطاء يحبس الحرارة داخل العلبة'],['c','بعد 30 دقيقة صار الفرق كبيرا']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.a&&s.g.b&&s.g.c){s.done=1;nav();say('أحسنت! اكتشفت أن الغطاء يحبس الحرارة. هيا نفسّر ما اكتشفناه.')}}
+hooks[2]=()=>{const s=S[2];exDraw();
+ $('#rg').oninput=e=>{s.t=+e.target.value;$('#tlab').textContent=s.t+' دقيقة';exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='bld'){s.seq=s.seq||[];b=`<div class="msg"><span style="font-size:34px">${s.seq.join('')||'؟؟؟'}</span></div><div class="row">${q.shuf.map((o,k)=>`<button class="opt${s.seq.includes(o)?' ok':''}" ${s.d||s.seq.includes(o)?'disabled':''} onclick="bld(${k})" style="font-size:30px;padding:10px 26px">${o}</button>`).join('')}</div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة.'+(q.h?' تلميح: '+q.h:'')}}
+ render()}
+function bld(k){const q=Q[5],s=st();if(s.d)return;
+ const o=q.shuf[k],want=q.word[s.seq.length];
+ if(o==want){s.seq.push(o);if(s.seq.join('')==q.word)fin(s,q);else{s.fb=null}}
+ else{s.bad=1;s.fb={ok:0,t:'ليس هذا الحرف. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

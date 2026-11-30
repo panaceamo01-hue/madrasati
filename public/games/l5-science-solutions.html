@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحاليل – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#0e7490;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#ecfeff;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #a5f3fc}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #155e75}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #155e75}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.glass{width:100%;max-width:260px;height:auto;display:block;margin:6px auto}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#0e7490"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function pic(t){const ls=t.split('|');
+ const tx=ls.map((l,k)=>`<text x="60" y="${ls.length>1?48+k*26:56}" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">${l}</text>`).join('');
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/>${tx}</svg>`}
+
+/* رسم الكأس */
+function glass(kind){
+ let inner='';
+ if(kind==='sugar')inner=`<rect x="42" y="42" width="76" height="40" fill="#bae6fd"/><text x="80" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#0c4a6e">ذاب السكر</text>`;
+ else if(kind==='salt')inner=`<rect x="42" y="42" width="76" height="40" fill="#bae6fd"/><text x="80" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#0c4a6e">ذاب الملح</text>`;
+ else if(kind==='sand')inner=`<rect x="42" y="42" width="76" height="40" fill="#bae6fd"/><rect x="42" y="72" width="76" height="10" fill="#d6a35c"/><text x="80" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">الرمل في القاع</text>`;
+ else if(kind==='oil')inner=`<rect x="42" y="42" width="76" height="40" fill="#bae6fd"/><rect x="42" y="42" width="76" height="12" fill="#facc15"/><text x="80" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">الزيت يطفو</text>`;
+ else inner=`<rect x="42" y="42" width="76" height="40" fill="#bae6fd"/>`;
+ return `<svg viewBox="0 0 160 110" class="glass" role="img"><path d="M40 20h80l-6 78a8 8 0 0 1-8 7H54a8 8 0 0 1-8-7z" fill="#fff" stroke="#0e7490" stroke-width="3"/>${inner}</svg>`;
+}
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف المحاليل معاً!');
+ return `<div class="card c"><h1>🥤 المحاليل</h1><p>أصف المحلول وأميّز المذيب من المذاب.</p><div class="row">${glass('')}${pic('💧 + 🍬 = 🥤')}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الكأسين. ماذا تلاحظ؟');
+ const o=[['السكر اختفى في الماء بعد التحريك',1],['الرمل بقي في قاع الكأس',1],['الزيت ذاب واختفى في الماء',0],['الماء والسكر خليط نرى أجزاءه منفصلة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>وضعنا سكراً في كأس ماء وحركّناه، ووضعنا رملاً في كأس ماء أخرى وحركّناه. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${glass('sugar')}كأس فيها سكر</figure><figure>${glass('sand')}كأس فيها رمل</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.g=s.g||{};s.m=s.m||'';say('اضغط على مادة، ضعها في كأس الماء وحرّكها، ولاحظ ماذا يحدث.');
+ return `<div class="card"><h2>نستكشف</h2><p>جرّب المواد الأربع في كأس الماء، واكتشف 3 حالات: مادة تذوب، ومادة تترسب، ومادة تطفو.</p><div class="row">${glass(s.m)}<div><div class="opts">${[['sugar','🍬 سكر'],['salt','🧂 ملح'],['sand','🏖️ رمل'],['oil','🫗 زيت']].map(([k,t])=>`<button class="opt" onclick="tryMat('${k}')">${t}</button>`).join('')}</div></div></div><div id="msg" class="msg">${s.msg||'اختر مادة لتجربتها في الماء.'}</div><div class="chips">${[['a','السكر يذوب في الماء'],['b','الرمل لا يذوب ويترسب في القاع'],['c','الزيت يطفو فوق الماء ولا يذوب فيه'],['d','الملح يذوب في الماء']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجد المحاليل حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2>
+ <h3>ما المحلول؟</h3><p><b>تخيّل أنك وضعت ملعقة سكر في كأس ماء وحركتها، أين ذهب السكر؟</b></p><p>ذاب السكر في الماء، فتكون محلول. والمحلول خليط متجانس: لا نرى فيه أجزاءه منفصلة. فماء البحر محلول، لأن الملح ذائب فيه، وعصير الليمون المحلى محلول أيضا.</p>
+ <h3>المذيب والمذاب</h3><p><b>تخيّل أن الماء مضيف كريم، والسكر ضيف، من منهما المذيب؟</b></p><p>المذيب هو السائل الذي يذيب، مثل الماء. والمذاب هو المادة التي تذوب، مثل السكر أو الملح. وفي محلول الماء والسكر: الماء مذيب، والسكر مذاب.</p><p class="tip">الماء أشهر مذيب، فهو يذيب السكر والملح وكثيرا من المواد.</p>
+ <h3>هل تذوب كل المواد؟</h3><p><b>تخيّل أنك وضعت رملا في كأس ماء وحركته، هل يذوب مثل السكر؟</b></p><p>لا، فالرمل لا يذوب في الماء، بل يترسب في القاع. وكذلك الزيت لا يذوب في الماء، بل يطفو فوقه. فبعض المواد تذوب في الماء، وبعضها لا يذوب.</p>
+ <h3>أين نجده حولنا؟</h3><div class="exp"><figure>${pic('ماء البحر|🌊')}<figcaption>ماء البحر محلول، لأن الملح ذائب فيه</figcaption></figure><figure>${pic('عصير الليمون|🍋')}<figcaption>عصير الليمون المحلى محلول أيضا</figcaption></figure><figure>${pic('الماء والسكر|🥤')}<figcaption>الماء مذيب، والسكر مذاب</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p><b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p><span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${RW.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: المحلول خليط متجانس، والماء مذيب، والسكر مذاب.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المحاليل.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المحلول خليط متجانس لا نرى أجزاءه منفصلة. والمذيب هو السائل الذي يذيب، مثل الماء، والمذاب هو المادة التي تذوب، مثل السكر أو الملح.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const RW=['خليط متجانس لا نرى أجزاءه منفصلة','الماء','السكر','خليط نرى أجزاءه منفصلة'];
+const R=[{a:'خليط متجانس لا نرى أجزاءه منفصلة',post:'هو المحلول.',h:'المحلول خليط متجانس: لا نرى فيه أجزاءه منفصلة.'},
+ {a:'الماء',post:'هو المذيب، والسكر هو المذاب في محلول الماء والسكر.',h:'المذيب هو السائل الذي يذيب، مثل الماء.'}];
+const Q=[
+ {q:'المحلول هو:',o:['مادة صلبة فقط','خليط نرى أجزاءه منفصلة','خليط متجانس لا نرى أجزاءه منفصلة','غاز فقط'],a:2,why:'المحلول خليط متجانس: لا نرى فيه أجزاءه منفصلة.',h:'تذكّر تعريف المحلول.'},
+ {q:'في محلول الماء والسكر، المذيب هو:',o:['الماء','الكأس','السكر','الملعقة'],a:0,why:'المذيب هو السائل الذي يذيب، مثل الماء.',h:'المذيب هو السائل الذي يذيب.'},
+ {q:'في محلول الماء والملح، المذاب هو:',o:['الملح','الهواء','الماء','الكأس'],a:0,why:'المذاب هو المادة التي تذوب، مثل السكر أو الملح.',h:'المذاب هو المادة التي تذوب في السائل.'},
+ {q:'أي مادة لا تذوب في الماء؟',o:['عصير الليمون','الرمل','الملح','السكر'],a:1,why:'الرمل لا يذوب في الماء، بل يترسب في القاع.',h:'تبقى في قاع الكأس ولا تختفي.'},
+ {q:'ماء البحر محلول لأن:',o:['لونه أزرق','الملح ذائب فيه','فيه رمل كثير','فيه أسماك'],a:1,why:'ماء البحر محلول، لأن الملح ذائب فيه.',h:'ماء البحر مالح، والملح ذائب فيه ولا نراه منفصلا.'},
+ {q:'وضعنا زيتا في الماء، ماذا نلاحظ؟',o:['الزيت يطفو فوق الماء ولا يذوب فيه','الماء يختفي','الزيت يذوب ويختفي','يتكون محلول متجانس'],a:0,why:'الزيت لا يذوب في الماء، بل يطفو فوقه.',h:'الزيت والماء لا يمتزجان.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الكأسين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة فعلاً؟',false)}}
+
+/* 2: الاستكشاف */
+function tryMat(k){const s=S[2];s.m=k;
+ if(k==='sugar'){s.g.a=1;s.msg='ذاب السكر في الماء، فتكون محلول.'}
+ if(k==='salt'){s.g.d=1;s.msg='ذاب الملح في الماء، فتكون محلول.'}
+ if(k==='sand'){s.g.b=1;s.msg='الرمل لا يذوب في الماء، بل يترسب في القاع.'}
+ if(k==='oil'){s.g.c=1;s.msg='الزيت لا يذوب في الماء، بل يطفو فوقه.'}
+ render();
+ if(!s.done&&s.g.a&&s.g.b&&s.g.c){s.done=1;nav();say('أحسنت! اكتشفت أن بعض المواد تذوب وبعضها لا يذوب. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

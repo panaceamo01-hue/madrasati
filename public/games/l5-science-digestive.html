@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجهاز الهضمي والقلب – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.letters{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.letters button{font-size:30px;padding:10px 22px}
+.wordbox{text-align:center;font-size:34px;font-weight:bold;letter-spacing:6px;min-height:1.6em;color:var(--b)}
+.journey{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.station{border:3px solid #cbd5e1;border-radius:14px;background:#fff;padding:8px 14px;font-weight:bold}
+.station.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.station.next{border-color:var(--o)}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+const heart=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M60 84C30 62 18 44 26 30c5-9 18-10 26-2 3 3 5 6 8 6s5-3 8-6c8-8 21-7 26 2 8 14-4 32-34 54z" fill="#dc2626"/><text x="60" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">القلب</text></svg>`;
+const journey=`<svg viewBox="0 0 340 120" class="st" role="img"><rect width="340" height="120" rx="10" fill="#f8fafc"/><circle cx="40" cy="34" r="22" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/><text x="40" y="40" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">الفم</text><line x1="62" y1="34" x2="102" y2="34" stroke="#2563eb" stroke-width="4"/><rect x="102" y="20" width="56" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><text x="130" y="39" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">المريء</text><line x1="158" y1="34" x2="198" y2="34" stroke="#2563eb" stroke-width="4"/><ellipse cx="222" cy="38" rx="26" ry="22" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><text x="222" y="43" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">المعدة</text><line x1="248" y1="38" x2="282" y2="38" stroke="#2563eb" stroke-width="4"/><path d="M282 22q22 0 22 16t-22 16q-22 0-22 16t22 16" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><text x="316" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">الأمعاء</text></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف رحلة الطعام في جسمك وقلبك معاً!');
+ return `<div class="card c"><h1>الجهاز الهضمي والقلب</h1><p>أتعرف أعضاء الجهاز الهضمي ووظيفة القلب والدورة الدموية.</p><div class="row"><figure>${journey}رحلة الطعام في الجسم</figure><figure>${heart}القلب يضخ الدم</figure></div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['الطعام يمر من الفم إلى المعدة ثم إلى الأمعاء',1],['القلب هو الذي يهضم الطعام',0],['القلب ينبض ويضخ الدم في الجسم كله',1],['الطعام يتحول إلى دم في الفم',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>بعد أن تأكل، يبدأ الطعام رحلة داخل جسمك، وقلبك ينبض دون توقف. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${journey}رحلة الطعام</figure><figure>${heart}القلب</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.found=s.found||[];say('اضغط على محطات رحلة الطعام بالترتيب الصحيح، من الفم حتى الأمعاء.');
+ const order=['الفم','المريء','المعدة','الأمعاء'];
+ const shown=['المعدة','الفم','الأمعاء','المريء'];
+ return `<div class="card"><h2>نستكشف</h2><p>تخيّل أنك قطعة خبز صغيرة في رحلة داخل جسمك: اضغط على المحطات بالترتيب الذي تمر به.</p><div class="journey">${order.map((o,k)=>`<span class="station${s.found.includes(k)?' on':s.found.length===k?' next':''}">${s.found.includes(k)?o:'؟'}</span>`).join('<span>←</span>')}</div><div class="opts">${shown.map(o=>{const k=order.indexOf(o);const done=s.found.includes(k);return `<button class="opt${done?' ok':''}" ${done?'disabled':''} onclick="stn(${k})">${o}</button>`}).join('')}</div><div class="chips">${order.map((o,k)=>`<span class="chip${s.found.includes(k)?' on':''}">${o}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجده حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2>
+ <h3>رحلة الطعام في الجسم</h3>
+ <p><b class="b">تخيّل أنك قطعة خبز صغيرة في رحلة داخل جسمك: أين تمر أولا؟</b></p>
+ <p>يمضغ الفم الطعام ويخلطه باللعاب، فينزل عبر المريء إلى المعدة، ثم إلى الأمعاء حيث يمتص الجسم الغذاء منه. إنها رحلة طويلة داخل جسمك كلما أكلت.</p>
+ <div class="row"><figure>${journey}👄 ← المريء ← المعدة ← الأمعاء</figure></div>
+ <p class="tip">امضغ طعامك جيدا، فالمضغ الجيد أول خطوة في الهضم.</p>
+ <h3>القلب يضخ الدم</h3>
+ <p><b class="b">تخيّل أن قلبك مضخة صغيرة تعمل ليلا ونهارا دون توقف: ماذا تنقل؟</b></p>
+ <p>القلب يضخ الدم في الجسم كله، والدم ينقل الغذاء والأكسجين إلى كل الأعضاء، وينقل الفضلات للتخلص منها. ضع يدك على صدرك وستشعر بنبضه.</p>
+ <div class="row"><figure>${heart}❤️ ← الدم ← كل الجسم</figure></div>
+ <p class="tip">الرياضة تقوي قلبك، فالعب وتحرك كل يوم.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre?`<b>${r.pre}</b> `:''}<b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre?`<b>${r.pre}</b> `:''}<span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${RW.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: امضغ طعامك جيدا، والعب وتحرك كل يوم ليقوى قلبك.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الجهاز الهضمي والقلب.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الطعام يهضم في المعدة والأمعاء، والقلب يضخ الدم لينقل الغذاء والأكسجين إلى كل الجسم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const RW=['المعدة والأمعاء','يضخ الدم','يهضم الطعام','ينقي الهواء'];
+const R=[{pre:'',a:'المعدة والأمعاء',post:'هي التي يهضم فيها الطعام أساسا.',h:'أين يهضم الطعام أساسًا؟ تذكر رحلة الطعام.'},
+ {pre:'القلب',a:'يضخ الدم',post:'في الجسم كله.',h:'ما وظيفة القلب؟ تذكر المضخة الصغيرة.'}];
+const Q=[
+ {t:'ch',q:'أين يهضم الطعام أساسًا؟',o:['الرئة','المعدة والأمعاء','القلب'],a:1,why:'يهضم الطعام أساسا في المعدة والأمعاء.',h:'تذكر رحلة الطعام: الفم، ثم المريء، ثم المعدة، ثم الأمعاء.'},
+ {t:'ch',q:'ما وظيفة القلب؟',o:['يهضم الطعام','يضخ الدم في الجسم','ينقي الهواء'],a:1,why:'القلب يضخ الدم في الجسم كله.',h:'القلب مضخة صغيرة تعمل ليلا ونهارا.'},
+ {t:'ch',q:'ماذا يحدث للطعام في الفم؟',o:['يمضغ ويخلط باللعاب','يمتصه الجسم','يتحول إلى دم'],a:0,why:'في الفم يمضغ الطعام ويخلط باللعاب.',h:'الأسنان تمضغ، واللعاب يبلل الطعام.'},
+ {t:'ch',q:'ماذا ينقل الدم إلى أعضاء الجسم؟',o:['الطعام الكامل','الغذاء والأكسجين','الهواء فقط'],a:1,why:'الدم ينقل الغذاء والأكسجين إلى كل الأعضاء.',h:'الدم ساعي بريد الجسم.'},
+ {t:'bd',q:'اكتب كلمة «قلب»',word:'قلب',letters:['ب','ق','ل'],why:'أحسنت! كتبت كلمة «قلب».',h:'ق + ل + ب'},
+ {t:'ch',q:'بعد أن تأكل، أين يذهب الغذاء الذي امتصته الأمعاء؟',o:['إلى الدم لينقله إلى كل الجسم','يبقى في المعدة','إلى الرئة'],a:0,why:'الغذاء الذي امتصته الأمعاء يذهب إلى الدم لينقله إلى كل الجسم.',h:'الغذاء يسافر في الدم إلى كل الجسم.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الصورتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة فعلاً؟',false)}}
+
+/* 2: الاستكشاف */
+function stn(k){const s=st();
+ if(k===s.found.length){s.found.push(k);render();if(s.found.length==4){s.done=1;nav();say('أحسنت! تتبعت رحلة الطعام كاملة. هيا نفسّرها.')}else say('صحيح! ما المحطة التالية؟')}
+ else{say('ليست هذه المحطة التالية في الرحلة. فكّر: أين يمر الطعام أولا؟',false)}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='bd'){s.built=s.built||'';s.used=s.used||[];
+  b=`<div class="wordbox">${s.built||'؟؟؟'}</div><p class="c">اضغط على الحروف بالترتيب الصحيح لتكتب الكلمة.</p><div class="letters">${q.letters.map((L,k)=>`<button ${s.used.includes(k)||s.d?'disabled':''} onclick="bld(${k})">${L}</button>`).join('')}</div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function bld(k){const q=Q[i-5],s=st();if(s.d)return;
+ const next=q.word[s.built.length];
+ if(q.letters[k]===next){s.built+=q.letters[k];s.used.push(k);
+  if(s.built===q.word)fin(s,q);else say('حرف صحيح! أكمل الكلمة.');
+ }else{s.bad=1;s.fb={ok:0,t:'ليس هذا الحرف التالي. تلميح: '+q.h};say('ليس هذا الحرف التالي. تلميح: '+q.h,false)}
+ render()}
+
+render();
+</script>
+</body>
+</html>

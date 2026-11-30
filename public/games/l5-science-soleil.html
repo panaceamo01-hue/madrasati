@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الشمس – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#ea580c;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#f97316);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #9a3412}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #9a3412}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #fed7aa;border-radius:14px;touch-action:none;background:#fef3c7}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const sun=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#fef3c7"/><g stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><line x1="60" y1="8" x2="60" y2="20"/><line x1="60" y1="80" x2="60" y2="92"/><line x1="18" y1="50" x2="30" y2="50"/><line x1="90" y1="50" x2="102" y2="50"/><line x1="30" y1="20" x2="39" y2="29"/><line x1="81" y1="71" x2="90" y2="80"/><line x1="90" y1="20" x2="81" y2="29"/><line x1="39" y1="71" x2="30" y2="80"/></g><circle cx="60" cy="50" r="22" fill="#facc15" stroke="#f59e0b" stroke-width="3"/></svg>`;
+const plant=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f0fdf4"/><path d="M60 88V50" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/><path d="M60 62C40 62 32 46 34 34c16 0 26 10 26 28z" fill="#22c55e"/><path d="M60 56c20 0 28-14 26-26-16 0-26 10-26 26z" fill="#4ade80"/><path d="M30 88h60" stroke="#92400e" stroke-width="5" stroke-linecap="round"/></svg>`;
+const panel=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#eff6ff"/><rect x="22" y="28" width="76" height="46" rx="6" fill="#1e3a8a" stroke="#0f172a" stroke-width="3"/><line x1="47" y1="28" x2="47" y2="74" stroke="#93c5fd" stroke-width="3"/><line x1="72" y1="28" x2="72" y2="74" stroke="#93c5fd" stroke-width="3"/><line x1="22" y1="51" x2="98" y2="51" stroke="#93c5fd" stroke-width="3"/><line x1="60" y1="74" x2="60" y2="88" stroke="#475569" stroke-width="4"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف الشمس ودورها في الحياة معاً!');
+ return `<div class="card c"><h1>الشمس</h1><p>أصف الشمس ودورها في الحياة على الأرض.</p><div class="row">${sun}${plant}${panel}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصور. ماذا تلاحظ عن الشمس؟');
+ const o=[['الشمس تضيء النهار',1],['الشمس تعطينا الضوء والحرارة',1],['الشمس قمر صغير يدور حول الأرض',0],['الشمس لا تفيد النباتات في شيء',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>في يوم صاف، تشرق الشمس في السماء فتضيء الدنيا وتدفئها. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${sun}الشمس في السماء</figure><figure>${plant}نبتة تنمو في ضوء الشمس</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.h=s.h??12;s.g=s.g||{};say('حرّك المنزلق لتغيّر وقت النهار، ولاحظ أين تكون الشمس وكيف تكون حرارتها.');
+ return `<div class="card"><h2>نستكشف</h2><p>حرّك المنزلق من الصباح إلى المساء حتى تكتشف 3 حالات مختلفة للشمس خلال النهار.</p><p>وقت النهار: <b id="hlab">الساعة ${s.h}</b></p><input id="rg1" type="range" min="6" max="18" step="1" value="${s.h}" dir="ltr" aria-label="وقت النهار"><svg id="sky" viewBox="0 0 520 180" class="board" role="img"><rect width="520" height="180" fill="#bae6fd"/><path d="M0 160 Q260 40 520 160" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/><g id="sunG"></g><rect y="160" width="520" height="20" fill="#86efac"/></svg><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجد الشمس حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${sun}<h3>ما الشمس؟</h3><p>تخيّل أنك تنظر إلى السماء في يوم صاف، ما أكبر جسم تراه؟</p><p>الشمس نجم كبير مضيء، وهي أقرب نجم إلى الأرض. تبدو صغيرة لأنها بعيدة جدا عنا، لكنها في الحقيقة أكبر من الأرض بكثير، وتضيء المجموعة الشمسية من حولها.</p></div><div>${panel}<h3>ضوء الشمس وحرارتها</h3><p>تخيّل أنك وقفت في الشمس ثم دخلت الظل، ماذا تشعر؟</p><p>تعطي الشمس الأرض الضوء والحرارة. فضوءها ينير النهار، وحرارتها تدفئ الأرض، وتبخر ماء البحار فيتكون السحاب وينزل المطر. وبدون الشمس يكون العالم مظلما وباردا.</p><p class="tip">لا تنظر إلى الشمس مباشرة أبدا، فأشعتها تؤذي العينين.</p></div><div>${plant}<h3>الشمس والحياة</h3><p>تخيّل أن الشمس غابت أسبوعا كاملا، ماذا يحدث للنباتات؟</p><p>تعتمد الحياة على الشمس: فالنباتات تستعمل ضوءها لصنع غذائها، والحيوانات والإنسان يأكلون النباتات أو يأكلون من يأكلها. كما نستعمل الطاقة الشمسية لتوليد الكهرباء وتسخين الماء.</p></div></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p><b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p><span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${RW.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: لا تنظر إلى الشمس مباشرة أبدا، فأشعتها تؤذي العينين.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الشمس.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الشمس نجم مضيء تعطي الأرض الضوء والحرارة، والحياة على الأرض تعتمد عليها.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const RW=['نجم مضيء','تعتمد على الشمس'];
+const R=[{a:'نجم مضيء',post:'تعطي الأرض الضوء والحرارة.',h:'تذكّر: الشمس نجم كبير مضيء، وهي أقرب نجم إلى الأرض.'},
+ {a:'تعتمد على الشمس',post:'فالنباتات تصنع غذاءها بضوئها، ونستعمل طاقتها لتوليد الكهرباء وتسخين الماء.',h:'تذكّر: الحياة على الأرض تعتمد على الشمس.'}];
+const Q=[
+ {q:'الشمس هي:',o:['نجم مضيء','كوكب','قمر','سحابة'],a:0,why:'الشمس نجم كبير مضيء، وهي أقرب نجم إلى الأرض.',h:'الشمس نجم كبير مضيء.'},
+ {q:'ماذا تعطي الشمس للأرض؟',o:['الظلام','الثلج فقط','الضوء والحرارة','المطر فقط'],a:2,why:'تعطي الشمس الأرض الضوء والحرارة.',h:'تعطي الشمس الأرض الضوء والحرارة.'},
+ {q:'كيف تساعد الشمس في نزول المطر؟',o:['بتبخير ماء البحار فيتكون السحاب','بتجميد الماء','بإخفاء السحاب','بإيقاف الرياح'],a:0,why:'حرارة الشمس تبخر ماء البحار فيتكون السحاب وينزل المطر.',h:'حرارة الشمس تحول ماء البحر إلى بخار يصعد إلى السماء.'},
+ {q:'لماذا تبدو الشمس صغيرة في السماء؟',o:['لأن السحاب يغطيها','لأنها بعيدة جدا عن الأرض','لأنها صغيرة فعلا','لأنها قمر'],a:1,why:'تبدو صغيرة لأنها بعيدة جدا عنا.',h:'الأشياء البعيدة تبدو أصغر مما هي عليه.'},
+ {q:'كيف تستعمل النباتات ضوء الشمس؟',o:['للطيران','للنوم','لصنع غذائها بالتمثيل الضوئي','لشرب الماء'],a:2,why:'النباتات تستعمل ضوء الشمس لصنع غذائها.',h:'الأوراق الخضراء تصنع الغذاء بضوء الشمس.'},
+ {q:'أي استعمال من استعمالات الطاقة الشمسية؟',o:['توليد الكهرباء بالألواح الشمسية','تجميد الماء','توليد الكهرباء بالفحم','صنع البلاستيك'],a:0,why:'نستعمل الطاقة الشمسية لتوليد الكهرباء وتسخين الماء.',h:'الألواح الشمسية تحول ضوء الشمس إلى كهرباء.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت دور الشمس. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة فعلاً؟',false)}}
+
+/* 2: الاستكشاف */
+function exDraw(){const s=S[2],t=(s.h-6)/12,x=30+t*460,y=150-Math.sin(Math.PI*t)*110;
+ const g=$('#sunG');
+ if(g)g.innerHTML=`<g stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><line x1="${x}" y1="${y-38}" x2="${x}" y2="${y-26}"/><line x1="${x}" y1="${y+26}" x2="${x}" y2="${y+38}"/><line x1="${x-38}" y1="${y}" x2="${x-26}" y2="${y}"/><line x1="${x+26}" y1="${y}" x2="${x+38}" y2="${y}"/></g><circle cx="${x}" cy="${y}" r="24" fill="#facc15" stroke="#f59e0b" stroke-width="3"/>`;
+ let msg='';
+ if(s.h<=9){msg=`الساعة ${s.h} صباحاً: الشمس منخفضة في الشرق، وضوءها لطيف وحرارتها معتدلة.`;s.g.a=1}
+ else if(s.h<=14){msg=`الساعة ${s.h}: الشمس عالية في وسط السماء، وحرارتها شديدة.`;s.g.b=1}
+ else{msg=`الساعة ${s.h}: الشمس منخفضة في الغرب، وضوءها لطيف وحرارتها معتدلة.`;s.g.c=1}
+ $('#msg').textContent=msg;
+ $('#chips').innerHTML=[['a','الصباح: شمس منخفضة وحرارة معتدلة'],['b','الظهيرة: شمس عالية وحرارة شديدة'],['c','المساء: شمس منخفضة وحرارة معتدلة']].map(([c,t2])=>`<span class="chip${s.g[c]?' on':''}">${t2}</span>`).join('');
+ if(!s.done&&s.g.a&&s.g.b&&s.g.c){s.done=1;nav();say('أحسنت! اكتشفت كيف تتحرك الشمس خلال النهار. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2];exDraw();
+ $('#rg1').oninput=e=>{s.h=+e.target.value;$('#hlab').textContent='الساعة '+s.h;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="row">${sun}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

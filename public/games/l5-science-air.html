@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الهواء – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+const balloon=(rx,ry)=>`<svg viewBox="0 0 120 120" class="pic" role="img"><rect width="120" height="120" rx="10" fill="#f8fafc"/><ellipse cx="60" cy="55" rx="${rx}" ry="${ry}" fill="#f472b6" stroke="#be185d" stroke-width="3"/><path d="M60 ${55+ry}l-5 10h10z" fill="#be185d"/><path d="M60 ${65+ry}q-6 8 0 14" fill="none" stroke="#be185d" stroke-width="2"/></svg>`;
+const wheel=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><circle cx="60" cy="50" r="34" fill="none" stroke="#1e293b" stroke-width="6"/><circle cx="60" cy="50" r="26" fill="none" stroke="#94a3b8" stroke-width="2"/><circle cx="60" cy="50" r="6" fill="#2563eb"/><path d="M60 16v68M26 50h68M36 26l48 48M84 26L36 74" stroke="#94a3b8" stroke-width="2"/></svg>`;
+const air=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><text x="60" y="30" text-anchor="middle" font-size="22">🌬️</text><path d="M20 55q15-10 30 0t30 0 20-4" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><path d="M20 75q15-10 30 0t30 0 20-4" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف الهواء معاً!');
+ return `<div class="card c"><h1>الهواء 🌬️</h1><p>أصف مكونات الهواء وخصائصه ودوره في الحياة.</p><div class="row">${air}${balloon(26,32)}${wheel}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصور. ماذا تلاحظ؟');
+ const o=[['الهواء يدخل البالون رغم أننا لا نراه',1],['للهواء لون أزرق مثل السماء',0],['عجلة الدراجة منفوخة بالهواء المضغوط',1],['البالون الفارغ لا هواء فيه أبداً',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>نفخ أحمد بالوناً حتى كبر، ثم ركب دراجته بعجلات منفوخة. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${balloon(26,32)}البالون المنفوخ</figure><figure>${wheel}عجلة الدراجة</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.p=s.p??0;s.g=s.g||{};s.sq=s.sq||0;s.pressed=s.pressed||0;say('انفخ البالون بالمنزلق، ثم اضغط عليه، ولاحظ ما يحدث للهواء.');
+ return `<div class="card"><h2>نستكشف</h2><p>انفخ البالون حتى يمتلئ، ثم اضغط عليه لتكتشف 3 أشياء عن الهواء.</p><p>عدد النفخات: <b id="plab">${s.p}</b></p><input id="rg1" type="range" min="0" max="5" step="1" value="${s.p}" dir="ltr" aria-label="عدد النفخات"><div id="bal"></div><div class="row"><button id="sqb" onclick="sqz()">${s.sq?'اترك البالون':'اضغط البالون'}</button></div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجده حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${air}<h3>ما الهواء؟</h3><p>تخيّل أنك تنفخ بالونا، ما الذي يدخل فيه وأنت لا تراه؟</p><p>الهواء خليط من الغازات يحيط بالأرض، ولا نراه لكننا نحس به عندما يهب. وأهم غازاته: النيتروجين، والأكسجين الذي نتنفسه، وثاني أكسيد الكربون الذي تحتاجه النباتات.</p></div><div>${balloon(26,32)}<h3>خصائص الهواء</h3><p>تخيّل أنك ضغطت بالونا منفوخا، هل يتغير حجمه؟</p><p>الهواء قابل للانضغاط، أي يمكن ضغطه في حجم أصغر، وقابل للتمدد، أي ينتشر ليملأ المكان. وليس للهواء لون ولا رائحة، وله كتلة ووزن، ويمارس ضغطا على كل شيء حولنا.</p><p class="tip">عجلة الدراجة منفوخة بالهواء المضغوط، فهو الذي يحمل وزنها.</p></div><div>${wheel}<h3>الهواء والحياة</h3><p>تخيّل أنك حبست أنفاسك دقيقة، ماذا تشعر؟</p><p>الهواء ضروري للحياة: فالإنسان والحيوان يتنفسان الأكسجين، والنباتات تمتص ثاني أكسيد الكربون لصنع غذائها، والنار لا تشتعل بلا أكسجين. لذلك يجب أن نحافظ على الهواء نقيا من الدخان والغبار.</p></div></div><h3>أين نجده حولنا؟</h3><div class="exp"><figure>${balloon(26,32)}<figcaption>نفخ البالونات بالهواء</figcaption></figure><figure>${wheel}<figcaption>عجلة الدراجة المنفوخة</figcaption></figure><figure>${air}<figcaption>التنفس والرياح من حولنا</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p><b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p><span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${RW.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الهواء خليط من الغازات، والأكسجين هو الغاز الذي نتنفسه.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الهواء.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الهواء خليط من الغازات: النيتروجين والأكسجين وثاني أكسيد الكربون، وهو ضروري للحياة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const RW=['الهواء','الأكسجين','الماء'];
+const R=[{a:'الهواء',post:'خليط من الغازات يحيط بالأرض.',h:'الماء سائل نشربه، أما ما يحيط بالأرض فهو شيء آخر.'},
+ {a:'الأكسجين',post:'هو الغاز الذي نتنفسه وتحتاجه النار للاشتعال.',h:'النيتروجين غاز في الهواء، لكنه ليس الغاز الذي نتنفسه.'}];
+const Q=[
+ {q:'الهواء هو:',o:['خليط من الغازات','مادة صلبة','غاز واحد فقط','سائل'],a:0,why:'الهواء خليط من الغازات يحيط بالأرض.',h:'تذكّر ما قلناه عن الهواء في التفسير.'},
+ {q:'الغاز الذي نتنفسه هو:',o:['الأكسجين','الهيدروجين','ثاني أكسيد الكربون','النيتروجين'],a:0,why:'الأكسجين هو الغاز الذي نتنفسه.',h:'تذكّر الغاز الذي نتنفسه.'},
+ {q:'أي غاز تحتاجه النباتات لصنع غذائها؟',o:['الأكسجين','الهيدروجين','ثاني أكسيد الكربون','النيتروجين'],a:2,why:'النباتات تمتص ثاني أكسيد الكربون لصنع غذائها.',h:'النبات يمتصه من الهواء في التمثيل الضوئي.'},
+ {q:'الهواء قابل للانضغاط، أي:',o:['يتحول إلى ماء','يمكن ضغطه في حجم أصغر','يختفي عند الضغط','لا يمكن ضغطه أبدا'],a:1,why:'الهواء قابل للانضغاط، أي يمكن ضغطه في حجم أصغر.',h:'عجلة الدراجة منفوخة بالهواء المضغوط.'},
+ {q:'لماذا لا تشتعل النار في مكان بلا هواء؟',o:['لأن النار تخاف الظلام','لأن الاحتراق يحتاج إلى الأكسجين','لأن الهواء يطفئ النار','لأن الحطب يصبح مبللا'],a:1,why:'النار لا تشتعل بلا أكسجين.',h:'الأكسجين هو الغاز الذي يساعد على الاشتعال.'},
+ {q:'كيف نحافظ على الهواء نقيا؟',o:['بزيادة دخان السيارات','بالتقليل من الدخان وزراعة الأشجار','بقطع الأشجار','بحرق القمامة'],a:1,why:'يجب أن نحافظ على الهواء نقيا من الدخان والغبار.',h:'الأشجار تمتص ثاني أكسيد الكربون وتنقي الهواء.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن الهواء موجود رغم أننا لا نراه. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة فعلاً؟',false)}}
+
+/* 2: الاستكشاف */
+function exDraw(){const s=S[2];
+ const rx=s.sq?10:8+s.p*5,ry=s.sq?14:10+s.p*6;
+ $('#bal').innerHTML=balloon(rx,ry);
+ $('#msg').textContent=s.p==0?'البالون فارغ. انفخ فيه ليدخل الهواء.':s.sq?'عند الضغط يصغر حجم البالون، لأن الهواء قابل للانضغاط.':s.p<5?`نفخت ${s.p} ${s.p==1?'نفخة':'نفخات'}، فكبر البالون لأن الهواء ملأه.`:'البالون ممتلئ بالهواء! الهواء ملأه كله رغم أننا لا نراه.';
+ if(s.p>=1)s.g.a=1;
+ if(s.p==5)s.g.b=1;
+ if(s.pressed)s.g.c=1;
+ $('#chips').innerHTML=[['a','نفخة واحدة تكبر البالون قليلاً'],['b','خمس نفخات تملأ البالون'],['c','الضغط يصغّر البالون']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.a&&s.g.b&&s.g.c){s.done=1;nav();say('أحسنت! اكتشفت أن الهواء يملأ البالون وأنه قابل للانضغاط. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2];exDraw();
+ $('#rg1').oninput=e=>{s.p=+e.target.value;$('#plab').textContent=s.p;exDraw()}};
+function sqz(){const s=S[2];s.sq=s.sq?0:1;s.pressed=1;render()}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
