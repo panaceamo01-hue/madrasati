@@ -137,7 +137,7 @@ export const l6FrenchGrammaire: Lesson[] = [
       {
         kind: 'quiz',
         question: '«Je mange des pommes. → J’___ mange.»',
-        options: ['en', 'y', 'les', 'lui'],
+        options: ['en', 'y', 'le', 'lui'],
         answer: 0,
         hint: '«des pommes» كمية بعد de.',
         difficulty: 2,
@@ -839,7 +839,7 @@ export const l6FrenchGrammaire: Lesson[] = [
       },
       {
         kind: 'quiz',
-        question: '«Il dit : « Je viendrai demain. » → Il a dit qu’il viendrait ___.»',
+        question: '«Il a dit : « Je viendrai demain. » → Il a dit qu’il viendrait ___.»',
         options: ['le lendemain', 'demain', 'aujourd’hui', 'hier'],
         answer: 0,
         hint: '«demain» تصبح «le lendemain» في الخطاب غير المباشر.',

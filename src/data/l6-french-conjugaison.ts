@@ -62,9 +62,9 @@ export const l6FrenchConjugaison: Lesson[] = [
       {
         kind: 'quiz',
         question: '«Ils ___ un livre intéressant.»',
-        options: ['lisent', 'lit', 'lisons', 'lis'],
+        options: ['prennent', 'prend', 'prenons', 'prends'],
         answer: 0,
-        hint: 'الفعل lire في الحاضر: je lis, tu lis, il lit, nous lisons, vous lisez, ils lisent.',
+        hint: 'الفعل prendre في الحاضر: je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent.',
         difficulty: 2,
       },
       {
@@ -681,7 +681,7 @@ export const l6FrenchConjugaison: Lesson[] = [
       {
         kind: 'quiz',
         question: '«Chaque soir, nous ___ à huit heures.»',
-        options: ['nous couchions', 'nous couchons', 'nous coucherons', 'nous sommes couchés'],
+        options: ['nous nous couchions', 'nous couchons', 'nous coucherons', 'nous sommes couchés'],
         answer: 0,
         hint: 'عادة في الماضي: الماضي الناقص مع «nous».',
         difficulty: 2,
@@ -705,7 +705,7 @@ export const l6FrenchConjugaison: Lesson[] = [
       {
         kind: 'quiz',
         question: '«Vous ___ en pyjama quand vous étiez enfants.»',
-        options: ['vous couchiez', 'vous couchez', 'vous coucherez', 'vous êtes couchés'],
+        options: ['vous vous couchiez', 'vous couchez', 'vous coucherez', 'vous êtes couchés'],
         answer: 0,
         hint: 'الفعل se coucher في الماضي الناقص مع «vous».',
         difficulty: 3,

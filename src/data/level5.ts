@@ -607,9 +607,9 @@ export const level5: Lesson[] = [
       },
       {
         kind: 'build',
-        question: 'اكتب كلمة «ecole» (المدرسة)',
-        word: 'ecole',
-        hint: 'e c o l e',
+        question: 'اكتب كلمة «école» (المدرسة)',
+        word: 'école',
+        hint: 'é c o l e',
         difficulty: 3,
       },
     ],

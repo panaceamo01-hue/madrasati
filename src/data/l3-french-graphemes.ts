@@ -342,7 +342,7 @@ export const l3FrenchGraphemes: Lesson[] = [
         title: 'أقرأ كلمات بالصوت [e]',
         hook: 'هل تستطيع أن تجد الصوت [e] في خمس كلمات مختلفة؟',
         body: 'كلمة «école» تعني مدرسة، وكلمة «les amis» تعني الأصدقاء، وكلمة «chanter» تعني يغني، وكلمة «chez» تعني عند، وكلمة «et» تعني و. كل هذه الكلمات فيها الصوت [e]، لكنه مكتوب بطرق مختلفة.',
-        visual: 'école · les · chanter · nez',
+        visual: 'école · les · chanter · chez · et',
         tip: 'إذا رأيت «er» في آخر الفعل مثل «chanter»، فانطقها [e] ولا تنطق الحرف r.',
       },
       {
@@ -482,7 +482,7 @@ export const l3FrenchGraphemes: Lesson[] = [
         title: 'الصوت [ɑ̃] والمقاطع an وam وen وem',
         hook: 'تخيّل طفلا يلعب في حقل أخضر، وقد وقع سنّه وهو يضحك!',
         body: 'الصوت [ɑ̃] نكتبه بالمقاطع an وam وen وem. نسمعه في كلمة «enfant» التي تعني طفل، وكلمة «maman» التي تعني أمي، وكلمة «champ» التي تعني حقل، وكلمة «dent» التي تعني سن، وكلمة «temps» التي تعني وقت.',
-        visual: 'enfant · maman · champ · dent',
+        visual: 'enfant · maman · champ · dent · temps',
       },
       {
         kind: 'teach',
@@ -950,8 +950,8 @@ export const l3FrenchGraphemes: Lesson[] = [
         kind: 'teach',
         title: 'المقاطع ill وille وillon',
         hook: 'تخيّل بنتا من عائلة كبيرة، تطارد فراشة جميلة في الحديقة!',
-        body: 'المقطع «ill» ننطقه [j]، مثل كلمة «fille» التي تعني بنت، وكلمة «famille» التي تعني عائلة. والمقطع «ille» ننطقه [j] أيضا، مثل كلمة «fille» نفسها. والمقطع «illon» ننطقه [jɔ̃]، مثل كلمة «papillon» التي تعني فراشة، وكلمة «million» التي تعني مليون.',
-        visual: 'fille · famille · papillon',
+        body: 'المقطع «ill» ننطقه [j]، مثل كلمة «bille» التي تعني كرة زجاجية، وكلمة «village» التي تعني قرية. والمقطع «ille» ننطقه [j] أيضا، مثل كلمة «fille» التي تعني بنت، وكلمة «famille» التي تعني عائلة. والمقطع «illon» ننطقه [jɔ̃]، مثل كلمة «papillon» التي تعني فراشة، وكلمة «million» التي تعني مليون.',
+        visual: 'bille · village · fille · famille · papillon',
       },
       {
         kind: 'teach',
@@ -964,7 +964,7 @@ export const l3FrenchGraphemes: Lesson[] = [
       {
         kind: 'quiz',
         question: 'أي كلمة فيها الصوت [j]، أي المقطع ill؟',
-        options: ['fille', 'chat', 'moto', 'lion'],
+        options: ['bille', 'chat', 'moto', 'pain'],
         answer: 0,
         difficulty: 1,
       },

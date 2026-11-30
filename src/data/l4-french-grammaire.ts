@@ -574,7 +574,7 @@ export const l4FrenchGrammaire: Lesson[] = [
         kind: 'teach',
         title: 'مطابقة الصفة مع الاسم',
         hook: 'تخيّل أن الصفة مرآة تعكس جنس الاسم وعدده!',
-        body: 'الصفة تطابق الاسم في الجنس والعدد: نضيف e للمؤنث وs للجمع. مثال: «un petit chat» تصبح «une petite chatte» للمؤنث، و«des petits chats» للجمع. و«un beau jardin» تصبح «une belle maison»، لأن beau تتغير إلى belle مع المؤنث.',
+        body: 'الصفة تطابق الاسم في الجنس والعدد: نضيف e للمؤنث وs للجمع. مثال: «un petit chat» تصبح «une petite chatte» للمؤنث، و«des petits chats» للجمع. و«un bel ami» تصبح «une belle amie»، لأن beau تتغير إلى belle مع المؤنث.',
         visual: 'petit → petite → petits → petites',
       },
       {
@@ -879,7 +879,7 @@ export const l4FrenchGrammaire: Lesson[] = [
         hook: 'تخيّل أن كلمة ce تلبس حرف t عندما تلتقي بحرف علة!',
         body: 'نستعمل ce قبل اسم مذكر يبدأ بحرف ساكن: «ce garçon» و«ce livre». ونستعمل cet قبل اسم مذكر يبدأ بحرف علة أو h صامتة: «cet élève» و«cet homme» و«cet arbre». فلا نقول «ce élève» بل «cet élève».',
         visual: 'ce garçon · cet élève · cet arbre',
-        tip: 'cet تأتي قبل حرف علة فقط، مثل ce لكن مع t إضافية.',
+        tip: 'cet تأتي قبل اسم مذكر يبدأ بحرف علة أو h صامتة.',
       },
       {
         kind: 'teach',

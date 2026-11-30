@@ -103,8 +103,8 @@ export const l2FrenchLetters: Lesson[] = [
         kind: 'teach',
         title: 'الحرف a في وسط الكلمة وآخرها',
         hook: 'تخيّل أنك تكتب كلمة papa، أين تجد الحرف a فيها؟',
-        body: 'الحرف a يأتي في أول الكلمة مثل ami، وفي وسطها مثل papa التي تعني أبي، وفي آخرها مثل maman التي تعني أمي.',
-        visual: 'ami — papa — maman',
+        body: 'الحرف a يأتي في أول الكلمة مثل ami، وفي وسطها مثل papa التي تعني أبي، وفي آخرها مثل papa أيضا.',
+        visual: 'ami — papa',
         tip: 'صوت الحرف a مثل صوت الألف في العربية، فهو سهل.',
       },
       {
@@ -164,7 +164,7 @@ export const l2FrenchLetters: Lesson[] = [
       {
         kind: 'teach',
         title: 'شكل الحرف i وصوته',
-        hook: 'تخيّل أنك تنام في سرير دافئ، اسمه بالفرنسية يبدأ بالحرف i.',
+        hook: 'تخيّل أنك تنام في سرير دافئ، اسمه بالفرنسية فيه الحرف i في الوسط.',
         body: 'الحرف i صوته [i]، مثل صوت الياء في العربية. نبتسم ونقول: إييي. كلمة lit تعني سرير.',
         visual: 'i',
       },
@@ -712,8 +712,8 @@ export const l2FrenchLetters: Lesson[] = [
         kind: 'teach',
         title: 'الحرف u في أول الكلمة ووسطها وآخرها',
         hook: 'تخيّل أنك تكتب كلمة une، أين تجد الحرف u فيها؟',
-        body: 'الحرف u يأتي في أول الكلمة مثل une التي تعني واحدة، وفي وسطها مثل lune، وفي آخرها مثل tortue.',
-        visual: 'une — lune — tortue',
+        body: 'الحرف u يأتي في أول الكلمة مثل une التي تعني واحدة، وفي وسطها مثل lune، وفي آخرها مثل bijou.',
+        visual: 'une — lune — bijou',
         tip: 'تذكر دائما: الحرف u في الفرنسية صوته [y]، وليس [u].',
       },
       {
@@ -741,7 +741,7 @@ export const l2FrenchLetters: Lesson[] = [
       {
         kind: 'quiz',
         question: 'أي كلمة فيها الحرف u في وسطها؟',
-        options: ['une', 'lune', 'jupe', 'tortue'],
+        options: ['une', 'lune', 'chat', 'tortue'],
         answer: 1,
         hint: 'ابحث عن u بين حرفي l وn.',
         difficulty: 2,
@@ -1617,8 +1617,8 @@ export const l2FrenchLetters: Lesson[] = [
         kind: 'teach',
         title: 'كلمات فيها ge وgi',
         hook: 'هل تعرف طفلا لطيفا في قسمك؟ كلمة «لطيف» بالفرنسية فيها g قبل e.',
-        body: 'كلمة girafe تعني زرافة، وكلمة gentil تعني لطيف، وكلمة gymnase تعني قاعة رياضة. في كل هذه الكلمات الحرف g صوته [ʒ]. قل معي: girafe، gentil، gymnase.',
-        visual: 'girafe — gentil — gymnase',
+        body: 'كلمة girafe تعني زرافة، وكلمة gentil تعني لطيف، وكلمة gilet تعني سترة. في كل هذه الكلمات الحرف g صوته [ʒ]. قل معي: girafe، gentil، gilet.',
+        visual: 'girafe — gentil — gilet',
       },
       {
         kind: 'teach',

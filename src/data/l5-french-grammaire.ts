@@ -722,7 +722,7 @@ export const l5FrenchGrammaire: Lesson[] = [
         kind: 'teach',
         title: 'لكل أداة معنى خاص',
         hook: 'تخيّل أن كل أداة ربط لها وظيفة مختلفة في الفريق، هل تعرف وظيفة كل واحدة؟',
-        body: '«et» تفيد الإضافة، مثل: «Sara et Lina jouent.» و«ou» تفيد التخيير، مثل: «Je veux du thé ou du café.» و«mais» تفيد المخالفة، مثل: «Il est petit mais fort.» و«car» تفيد التعليل، مثل: «Il est fatigué car il a beaucoup marché.» و«donc» تفيد النتيجة، مثل: «Il pleut, donc je reste à la maison.» و«ni» تفيد النفي، مثل: «Je n’aime ni le thé ni le café.»',
+        body: '«et» تفيد الإضافة، مثل: «Sara et Lina jouent.» و«ou» تفيد التخيير، مثل: «Je veux du thé ou du café.» و«mais» تفيد المخالفة، مثل: «Il est petit mais fort.» و«car» تفيد التعليل، مثل: «Il est fatigué car il a beaucoup marché.» و«donc» تفيد النتيجة، مثل: «Il pleut, donc je reste à la maison.» و«ni» تفيد النفي، مثل: «Je n’aime ni le thé ni le café.» و«or» تفيد الإضراب، مثل: «Il n’est pas riche, or il est généreux.»',
         visual: 'et = إضافة · ou = تخيير · mais = مخالفة',
         tip: 'احفظ معنى كل أداة قبل أن تستعملها، فالمعنى هو الذي يختار الأداة.',
       },

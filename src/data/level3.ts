@@ -606,9 +606,9 @@ export const level3: Lesson[] = [
       },
       {
         kind: 'build',
-        question: 'اكتب كلمة «frere»',
-        word: 'frere',
-        hint: 'f r e r e',
+        question: 'اكتب كلمة «frère»',
+        word: 'frère',
+        hint: 'f r è r e',
         difficulty: 3,
       },
     ],
