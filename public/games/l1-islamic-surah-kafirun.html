@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سورة الكافرون – المستوى الأول ابتدائي</title>
+<style>
+:root{--b:#059669;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #065f46}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #065f46}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.verse{background:#f0fdf4;border:3px solid #a7f3d0;border-radius:14px;padding:10px;margin:8px 0;font-size:22px;font-weight:bold;color:#065f46;line-height:2}
+.verse .n{display:inline-block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#059669;color:#fff;font-size:15px;text-align:center;margin-left:6px}
+.vbtn{background:#fff;color:var(--ink);border:3px solid #a7f3d0;box-shadow:none;font-size:20px;font-weight:bold;padding:10px 8px}
+.vbtn.done{border-color:var(--g);background:#dcfce7}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.verse{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="62" rx="36" ry="32" fill="#059669"/><ellipse cx="50" cy="74" rx="22" ry="17" fill="#d1fae5"/>
+   <circle cx="36" cy="52" r="10" fill="#fff"/><circle cx="64" cy="52" r="10" fill="#fff"/>
+   <circle cx="37" cy="53" r="5" fill="#1e293b"/><circle cx="63" cy="53" r="5" fill="#1e293b"/>
+   <path d="M45 60h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 74q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M30 34l-8-12M70 34l8-12" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 80q10-8 20 0':'M40 74q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='mosque')s+=`<path d="M60 12c10 8 14 14 14 20H46c0-6 4-12 14-20z" fill="#059669"/><rect x="52" y="30" width="16" height="8" fill="#059669"/><rect x="30" y="40" width="60" height="44" fill="#d1fae5" stroke="#059669" stroke-width="2"/><path d="M52 84v-14a8 8 0 0 1 16 0v14z" fill="#059669"/><circle cx="38" cy="56" r="4" fill="#059669"/><circle cx="82" cy="56" r="4" fill="#059669"/>`;
+ if(t=='stone')s+=`<path d="M35 80l10-34 12 12 8-18 12 20 8-8 8 28z" fill="#94a3b8" stroke="#64748b" stroke-width="2"/><text x="60" y="96" font-size="13" font-weight="bold" fill="#64748b" text-anchor="middle">حجر لا ينفع ولا يضر</text>`;
+ if(t=='pray')s+=`<circle cx="60" cy="26" r="12" fill="#fbbf24"/><path d="M60 40v34M60 52l-20 12M60 52l20 12M60 74l-14 16M60 74l14 16" stroke="#059669" stroke-width="6" stroke-linecap="round" fill="none"/><text x="60" y="96" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">أصلي لله وحده</text>`;
+ if(t=='call')s+=`<path d="M30 45h14l26-16v42l-26-16H30z" fill="#059669"/><path d="M76 40a14 14 0 0 1 0 20M84 34a22 22 0 0 1 0 32" stroke="#059669" stroke-width="4" fill="none" stroke-linecap="round"/><text x="60" y="92" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">أمر من الله لرسوله</text>`;
+ if(t=='one')s+=`<circle cx="60" cy="70" r="18" fill="#fbbf24"/><rect x="54" y="18" width="12" height="40" rx="6" fill="#059669"/><text x="60" y="94" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">الله وحده لا شريك له</text>`;
+ if(t=='hands')s+=`<circle cx="42" cy="55" r="16" fill="#fbbf24"/><circle cx="78" cy="55" r="16" fill="#fbbf24"/><path d="M42 55h36" stroke="#059669" stroke-width="6" stroke-linecap="round"/><text x="60" y="92" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">لكم دينكم ولي دين</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* نص السورة حرفيا من ملف القرآن */
+const VERSES=['قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ','لَآ أَعْبُدُ مَا تَعْبُدُونَ','وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ','وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ','وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ','لَكُمْ دِينُكُمْ وَلِىَ دِينِ'];
+const MEAN=[
+ 'أمر من الله لرسوله أن يقول للكافرين: «قُلْ يَا أَيُّهَا الْكَافِرُونَ». والكافرون هم الذين لا يؤمنون بالله.',
+ 'المسلم لا يعبد الأصنام ولا غير الله.',
+ 'الكافرون لا يعبدون الله وحده.',
+ 'تشبه الآية الثانية: المسلم لا يعبد ما عبد الكافرون، فنحن نعبد الله وحده لا شريك له.',
+ 'مثل الآية الثالثة: الكافرون لا يعبدون الله وحده.',
+ 'لكم دينكم الذي اخترتموه، ولي ديني الذي هو الإسلام. فكل إنسان مسؤول عن دينه، ولا نجبر أحدا على ديننا.'
+];
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نكتشف «سورة الكافرون» معاً!');
+ return `<div class="card c"><h1>📖 سورة الكافرون</h1><p>أتعرّف على معنى سورة الكافرون، وأننا نعبد الله وحده.</p><div class="row">${pic('mosque')}</div><div class="verse">${VERSES.map((v,k)=>`<span class="n">${k+1}</span> ${v}<br>`).join('')}</div><p>سورة مكية، عدد آياتها ست آيات.</p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أن أحدا طلب منك أن تعبد معه أصناما من حجر، فماذا تقول له؟');
+ const o=[['أقول: لا أعبد ما تعبدون',1],['أعبد الأصنام معه',0],['أعبد الله وحده لا شريك له',1],['أصلي للحجر',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>طلب منك أحد أن تعبد معه أصناما من حجر. اضغط على كل جواب صحيح.</p><div class="row"><figure>${pic('stone')}الأصنام من حجر</figure><figure>${pic('pray')}المسلم يصلي لله وحده</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.v=s.v||{};s.info=(s.info===undefined)?-1:s.info;say('اضغط على كل آية لتتعرف على معناها.');
+ return `<div class="card"><h2>نستكشف السورة</h2><p>سورة الكافرون ست آيات. اضغط على كل آية واقرأ معناها.</p><div class="opts">${VERSES.map((v,k)=>`<button class="vbtn${s.v[k]?' done':''}" onclick="vs(${k})">${v}</button>`).join('')}</div><div id="msg" class="msg">${s.info>=0?MEAN[s.info]:'اضغط على آية لتعرف معناها.'}</div><div class="chips"><span class="chip${Object.keys(s.v).length==6?' on':''}">قرأت الآيات الست (${Object.keys(s.v).length}/6)</span></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معنى السورة.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('call',-10)}<p><b class="b">قل يا أيها الكافرون</b><br>سورة الكافرون سورة مكية، عدد آياتها ست آيات. تبدأ بأمر من الله لرسوله أن يقول للكافرين: «قُلْ يَا أَيُّهَا الْكَافِرُونَ». والكافرون هم الذين لا يؤمنون بالله.</p></div><div>${pic('one',10)}<p><b class="o">لا أعبد ما تعبدون</b><br>يقول الله تعالى: «لَا أَعْبُدُ مَا تَعْبُدُونَ، وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ». أي أن المسلم لا يعبد الأصنام ولا غير الله، والكافرون لا يعبدون الله وحده. فنحن نعبد الله وحده لا شريك له.</p></div><div>${pic('hands',-6)}<p><b class="r">لكم دينكم ولي دين</b><br>تختم السورة بقول الله تعالى: «لَكُمْ دِينُكُمْ وَلِيَ دِينِ». أي لكم دينكم الذي اخترتموه، ولي ديني الذي هو الإسلام. فكل إنسان مسؤول عن دينه، ولا نجبر أحدا على ديننا.</p></div></div><p class="tip">احفظ السورة آية آية، ولاحظ أن الآية الثانية والرابعة تشبهان بعضهما.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: نحن نعبد الله وحده، ولا نجبر أحدا على ديننا.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «سورة الكافرون».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">نحن نعبد الله وحده لا شريك له.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'الله',pre:'نعبد',post:'وحده لا شريك له.',t:'one',k:-8,choices:['الله','الأصنام'],h:'نحن نعبد الله وحده.'},
+ {a:'أحدا',pre:'لا نجبر',post:'على ديننا.',t:'hands',k:8,choices:['أحدا','الناس'],h:'كل إنسان مسؤول عن دينه.'}];
+const Q=[
+ {q:'بماذا تبدأ سورة الكافرون؟',
+  o:['قُلْ هُوَ اللَّهُ أَحَدٌ','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','قُلْ يَا أَيُّهَا الْكَافِرُونَ','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'],a:2,
+  why:'تبدأ السورة بأمر من الله لرسوله أن يقول للكافرين: «قُلْ يَا أَيُّهَا الْكَافِرُونَ».',
+  h:'تبدأ السورة بقول الله: «قُلْ يَا أَيُّهَا الْكَافِرُونَ».'},
+ {q:'كم عدد آيات سورة الكافرون؟',
+  o:['ست آيات','سبع آيات','أربع آيات','خمس آيات'],a:0,
+  why:'سورة الكافرون سورة مكية، عدد آياتها ست آيات.',
+  h:'عدد آيات السورة ست آيات.'},
+ {q:'من نعبد نحن المسلمين؟',
+  o:['الأصنام','الله وحده لا شريك له','الملوك','الشمس والقمر'],a:1,
+  why:'نحن نعبد الله وحده لا شريك له.',
+  h:'نحن نعبد الله وحده.'},
+ {q:'ما معنى «لَا أَعْبُدُ مَا تَعْبُدُونَ»؟',
+  o:['لا أصلي أبدا','لا أعبد الأصنام التي تعبدونها','أعبد المال','أعبد كل شيء'],a:1,
+  why:'«لَا أَعْبُدُ مَا تَعْبُدُونَ» معناها: لا أعبد الأصنام التي تعبدونها، فالمسلم لا يعبد إلا الله.',
+  h:'المسلم لا يعبد إلا الله.'},
+ {q:'ما معنى «لَكُمْ دِينُكُمْ وَلِيَ دِينِ»؟',
+  o:['لكم دينكم ولي ديني','لا دين لأحد','ديني دينكم','ديننا واحد معا'],a:0,
+  why:'«لَكُمْ دِينُكُمْ وَلِيَ دِينِ» معناها: لكم دينكم ولي ديني، فكل إنسان مسؤول عن دينه الذي اختاره.',
+  h:'كل إنسان مسؤول عن دينه الذي اختاره.'},
+ {q:'هل نجبر أحدا على ديننا؟',
+  o:['نعم، نجبر الأطفال فقط','نعم، نجبر كل الناس','لا، كل إنسان مسؤول عن دينه','نعم، نجبر الجيران فقط'],a:2,
+  why:'لا نجبر أحدا على ديننا، فالسورة تقول: «لَكُمْ دِينُكُمْ وَلِيَ دِينِ».',
+  h:'السورة تقول: «لَكُمْ دِينُكُمْ وَلِيَ دِينِ».'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! قلت ما يقوله المسلم. هيا نكتشف السورة.')}else say('جواب صحيح! هل من جواب صحيح آخر؟')}
+ else{s.w.push(k);render();say('تذكّر: المسلم لا يعبد إلا الله وحده.',false)}}
+
+/* 2: الاستكشاف */
+function vs(k){const s=S[2];s.v[k]=1;s.info=k;render();
+ if(Object.keys(s.v).length==6&&!s.done){s.done=1;nav();say('أحسنت! قرأت الآيات الست وعرفت معناها. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

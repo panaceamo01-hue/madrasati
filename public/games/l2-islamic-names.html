@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من أسماء الله الحسنى – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#059669;--o:#d97706;--g:#16a34a;--r:#dc2626;--bg:#f0fdf4;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#059669,#facc15);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bbf7d0}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#b45309}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #065f46}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #065f46}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#d1fae5}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#ecfdf5;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.namecard{border:3px solid #a7f3d0;border-radius:16px;padding:10px;background:#ecfdf5;text-align:center}
+.namecard b{font-size:26px;color:#065f46}
+.namecard p{font-size:16px;margin:.3em 0 0}
+input[type=text]{font:inherit;padding:10px 14px;border:3px solid #a7f3d0;border-radius:14px;width:100%;max-width:320px;text-align:center}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <path d="M72 4a26 26 0 1 0 4 50 20 20 0 1 1-4-50z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+   <circle cx="86" cy="18" r="3" fill="#facc15"/>
+   <ellipse cx="50" cy="62" rx="36" ry="32" fill="#059669"/><ellipse cx="50" cy="74" rx="22" ry="17" fill="#d1fae5"/>
+   <circle cx="36" cy="52" r="10" fill="#fff"/><circle cx="64" cy="52" r="10" fill="#fff"/>
+   <circle cx="37" cy="53" r="5" fill="#1e293b"/><circle cx="63" cy="53" r="5" fill="#1e293b"/>
+   <path d="M45 60h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 74q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 80q10-8 20 0':'M40 74q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='names')s+=`<text x="60" y="38" font-size="16" font-weight="bold" fill="#059669" text-anchor="middle">الرحمن · الرحيم</text><text x="60" y="62" font-size="16" font-weight="bold" fill="#b45309" text-anchor="middle">الخالق</text><text x="60" y="86" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">السميع · البصير</text>`;
+ if(t=='heart')s+=`<path d="M60 78c-24-16-30-28-22-38 5-6 14-6 22 2 8-8 17-8 22-2 8 10 2 22-22 38z" fill="#f87171" stroke="#dc2626" stroke-width="2"/><text x="60" y="30" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">رحمة الله</text>`;
+ if(t=='sun')s+=`<circle cx="60" cy="50" r="22" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><g stroke="#facc15" stroke-width="4" stroke-linecap="round"><path d="M60 14v8"/><path d="M60 78v8"/><path d="M24 50h8"/><path d="M88 50h8"/><path d="M35 25l6 6"/><path d="M79 69l6 6"/><path d="M85 25l-6 6"/><path d="M41 69l-6 6"/></g>`;
+ if(t=='ear')s+=`<path d="M60 20c-14 0-24 10-24 24 0 8 4 14 8 18 2 2 2 5 0 7-2 3-2 7 1 9 4 3 10 1 12-3 2-4 8-6 12-3 4 3 9 2 11-2 2-5-1-9-5-10-6-2-9-8-9-14 0-6-2-12-6-12z" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">يسمع كل شيء</text>`;
+ if(t=='eye')s+=`<path d="M14 50q46-32 92 0-46 32-92 0z" fill="#fff" stroke="#2563eb" stroke-width="3"/><circle cx="60" cy="50" r="14" fill="#2563eb"/><circle cx="60" cy="50" r="6" fill="#1e293b"/><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">يرى كل شيء</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة التربية الإسلامية. هيا نتعرف على بعض أسماء الله الحسنى معاً!');
+ return `<div class="card c"><h1>✨ من أسماء الله الحسنى</h1><p>يتعرف المتعلم(ة) على بعض أسماء الله الحسنى ومعانيها.</p><div class="row">${pic('names',-10)}${pic('sun',10)}</div><p><b>بسم الله الرحمن الرحيم</b></p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل جيداً، ثم اضغط على كل ملاحظة صحيحة.');
+ const o=[['رحمة الله أكبر من رحمة كل الأمهات',1],['الله هو الخالق، خلق السماوات والأرض',1],['الله لا يسمع همسنا',0],['الشمس والقمر خلقا نفسيهما',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أن أمك تحبك كثيرا، فرحمة الله أكبر من رحمة كل الأمهات! ومن خلق الشمس والقمر والنجوم؟ ومن خلقك أنت؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('heart')}رحمة الله</figure><figure>${pic('sun')}من خلق الشمس؟</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.info=s.info||'';say('اضغط على كل اسم لتتعرف على معناه.');
+ const N=[['rahman','الرحمن','رحمته وسعت كل شيء'],['rahim','الرحيم','يرحم عباده المؤمنين'],['khaliq','الخالق','خلق السماوات والأرض'],['sami','السميع','يسمع كل شيء حتى الهمس'],['basir','البصير','يرى كل شيء حتى في الظلام']];
+ const done=Object.keys(s.clicked).length==5;
+ return `<div class="card"><h2>نستكشف</h2><p>هذه خمسة من أسماء الله الحسنى. اضغط على كل اسم لتتعرف على معناه.</p><div class="exp">${N.map(([k,w,m])=>`<div class="namecard"><button class="pc${s.clicked[k]?' ok':''}${s.info==k?' sel':''}" onclick="nm('${k}')" style="font-size:24px;font-weight:bold">${w}</button><p>${s.clicked[k]?m:'؟؟؟'}</p></div>`).join('')}</div><div class="msg">${s.info?NAME_MSG[s.info]:'اضغط على كل اسم لتتعرف على معناه.'}</div><div class="chips">${N.map(([k,w])=>`<span class="chip${s.clicked[k]?' on':''}">${w}</span>`).join('')}</div>${done?'<p class="tip">أحسنت! تعرفت على معاني الأسماء الخمسة.</p>':''}</div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها معاني أسماء الله الحسنى.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('heart',-10)}<p><b class="b">الرحمن الرحيم</b><br>من أسماء الله الحسنى: الرحمن والرحيم. الرحمن رحمته وسعت كل شيء، والرحيم يرحم عباده المؤمنين. نبدأ كل عمل بقول: بسم الله الرحمن الرحيم.</p></div><div>${pic('sun',10)}<p><b class="o">الخالق</b><br>الله هو الخالق، خلق السماوات والأرض، وخلق الإنسان والحيوان والنبات. كل شيء في الكون من خلق الله وحده.</p></div><div>${pic('eye',-8)}<p><b class="r">السميع البصير</b><br>الله هو السميع، يسمع كل شيء حتى الهمس. وهو البصير، يرى كل شيء حتى في الظلام. لذلك نراقب أنفسنا، ونقول الخير ونفعل الخير.</p></div></div><p class="tip">السميع يسمع، والبصير يرى.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">السميع يسمع، والبصير يرى.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل أسماء الله الحسنى.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">السميع يسمع، والبصير يرى.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const NAME_MSG={rahman:'«الرحمن» رحمته وسعت كل شيء.',rahim:'«الرحيم» يرحم عباده المؤمنين.',khaliq:'«الخالق» خلق السماوات والأرض، وخلق الإنسان والحيوان والنبات.',sami:'«السميع» يسمع كل شيء حتى الهمس.',basir:'«البصير» يرى كل شيء حتى في الظلام.'};
+const R=[{a:'الخالق',pre:'الله هو',post:'، خلق السماوات والأرض وكل شيء في الكون.',t:'sun',k:-8,choices:['الخالق','الرحيم'],h:'الخالق هو الذي خلق الكون كله.'},
+ {a:'يسمع كل شيء',pre:'السميع',post:'، والبصير يرى كل شيء حتى في الظلام.',t:'ear',k:8,choices:['يسمع كل شيء','ينام'],h:'السميع يسمع كل شيء حتى الهمس.'}];
+const Q=[
+ {t:'ch',q:'من خلق السماوات والأرض؟',
+  o:['الله الخالق','الإنسان','الملائكة'],a:0,
+  why:'الله هو الخالق، خلق السماوات والأرض، وخلق الإنسان والحيوان والنبات.',
+  h:'الله هو الخالق، خلق السماوات والأرض.'},
+ {t:'ch',q:'ما معنى «السميع»؟',
+  o:['الذي ينام','الذي يسمع كل شيء','الذي يسافر'],a:1,
+  why:'السميع يسمع كل شيء حتى الهمس.',
+  h:'السميع يسمع كل شيء حتى الهمس.'},
+ {t:'ch',q:'ما معنى «البصير»؟',
+  o:['الذي يرى كل شيء','الذي يسمع فقط','الذي ينسى'],a:0,
+  why:'البصير يرى كل شيء حتى في الظلام.',
+  h:'البصير من البصر، أي الرؤية.'},
+ {t:'ch',q:'بأي اسم نبدأ قراءة القرآن؟',
+  o:['بسم المدرسة','بسم الله الرحمن الرحيم','بسم اللعب'],a:1,
+  why:'نبدأ كل عمل بقول: بسم الله الرحمن الرحيم.',
+  h:'نبدأ كل سورة بالبسملة: بسم الله الرحمن الرحيم.'},
+ {t:'build',q:'اكتب كلمة «الرحمن»',
+  a:'الرحمن',
+  why:'«الرحمن» من أسماء الله الحسنى، رحمته وسعت كل شيء.',
+  h:'ا + ل + ر + ح + م + ن'},
+ {t:'ch',q:'أي اسم يدل على أن الله خلق كل شيء؟',
+  o:['الرحيم','السميع','الخالق'],a:2,
+  why:'الخالق هو الذي خلق الكون كله.',
+  h:'الخالق هو الذي خلق الكون كله.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت رحمة الله وخلقه. هيا نكتشف الأسماء.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('تخيّل مرة أخرى: من خلق الشمس؟ وهل يسمع الله همسنا؟',false)}}
+
+/* 2: الاستكشاف */
+function nm(k){const s=S[2];s.clicked[k]=1;s.info=k;render();
+ if(Object.keys(s.clicked).length==5){s.done=1;nav();say('أحسنت! تعرفت على معاني الأسماء الخمسة. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='build')b=`<div class="c"><input id="bw" type="text" value="${s.a||''}" placeholder="اكتب الكلمة هنا" aria-label="اكتب كلمة الرحمن"><div class="row"><button onclick="buildChk()" ${s.d?'disabled':''}>تحقق</button></div><p class="tip">تلميح: ${q.h}</p></div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function buildChk(){const q=Q[i-5],s=st();if(s.d)return;const v=($('#bw').value||'').trim();s.a=v;
+ if(v===q.a)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
