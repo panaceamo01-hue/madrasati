@@ -144,12 +144,12 @@ const EX=[
 const R=[{a:'بنقطة',pre:'الجملة الخبرية تنتهي',post:'',t:'dot',k:-8,choices:['بنقطة','بعلامة استفهام'],h:'الجملة الخبرية تخبرنا بمعلومة وتنتهي بنقطة.'},
  {a:'بعلامة استفهام',pre:'الجملة الاستفهامية تنتهي',post:'',t:'qm',k:8,choices:['بعلامة استفهام','بنقطة'],h:'الجملة الاستفهامية تطرح سؤالاً وتنتهي بعلامة استفهام.'}];
 const Q=[
- {q:'جملة «Le soleil brille.» نوعها:',o:['خبرية','استفهامية','تعجبية','أمرية'],a:0},
- {q:'بماذا تنتهي الجملة الاستفهامية؟',o:['بنقطة','بعلامة تعجب','بعلامة استفهام','بفاصلة'],a:2},
- {q:'أي جملة استفهامية؟',o:['Où habites-tu ?','J’habite à Rabat.','Le ciel est bleu.','Sara lit un livre.'],a:0,h:'ابحث عن علامة الاستفهام في النهاية.'},
- {q:'حوّل الجملة «Tu aimes le football.» إلى جملة استفهامية:',o:['Tu aimes le football.','Est-ce que tu aimes le football ?','J’aime le football.','Tu n’aimes pas le football.'],a:1,h:'أضف «Est-ce que» في البداية وعلامة استفهام في النهاية.'},
- {q:'ما أداة الاستفهام في جملة «Pourquoi pleures-tu ?»؟',o:['Quand','Où','Pourquoi','Comment'],a:2,h:'هذه الأداة تسأل عن السبب.'},
- {q:'أي جملة خبرية؟',o:['Que fais-tu ?','Les oiseaux chantent le matin.','Viens ici !','Quel beau jardin !'],a:1,h:'الجملة الخبرية تخبرنا بمعلومة وتنتهي بنقطة.'}
+ {q:'جملة «Le soleil brille.» نوعها:',o:['استفهامية','تعجبية','أمرية','خبرية'],a:3},
+ {q:'بماذا تنتهي الجملة الاستفهامية؟',o:['بعلامة استفهام','بنقطة','بعلامة تعجب','بفاصلة'],a:0},
+ {q:'أي جملة استفهامية؟',o:['Sara lit un livre.','J’habite à Rabat.','Le ciel est bleu.','Où habites-tu ?'],a:3,h:'ابحث عن علامة الاستفهام في النهاية.'},
+ {q:'حوّل الجملة «Tu aimes le football.» إلى جملة استفهامية:',o:['J’aime le football.','Est-ce que tu aimes le football ?','Tu aimes le football.','Tu n’aimes pas le football.'],a:1,h:'أضف «Est-ce que» في البداية وعلامة استفهام في النهاية.'},
+ {q:'ما أداة الاستفهام في جملة «Pourquoi pleures-tu ?»؟',o:['Comment','Pourquoi','Quand','Où'],a:1,h:'هذه الأداة تسأل عن السبب.'},
+ {q:'أي جملة خبرية؟',o:['Viens ici !','Les oiseaux chantent le matin.','Que fais-tu ?','Quel beau jardin !'],a:1,h:'الجملة الخبرية تخبرنا بمعلومة وتنتهي بنقطة.'}
 ];
 
 /* تنقّل */

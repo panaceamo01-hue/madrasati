@@ -142,12 +142,12 @@ const IND=[['hier','past'],['la semaine dernière','past'],['avant-hier','past']
 const R=[{a:'الماضي',pre:'«hier» و«la semaine dernière» تدلان على',post:'',t:'past',k:-8,choices:['الماضي','الحاضر','المستقبل'],h:'«hier» معناها أمس، والأمس مضى.'},
  {a:'المستقبل',pre:'«demain» و«la semaine prochaine» تدلان على',post:'',t:'fut',k:8,choices:['الماضي','الحاضر','المستقبل'],h:'«demain» معناها غداً، والغد لم يأت بعد.'}];
 const Q=[
- {q:'أي كلمة تدل على الماضي؟',o:['demain','hier','bientôt','plus tard'],a:1,why:'«hier» معناها أمس، وهي تدل على الماضي.',h:'ابحث عن الكلمة التي معناها أمس.'},
- {q:'كلمة «demain» تدل على:',o:['الماضي','الحاضر','المستقبل','المكان'],a:2,why:'«demain» معناها غداً، والغد لم يأت بعد، فهي تدل على المستقبل.',h:'«demain» معناها غداً.'},
- {q:'ما مؤشر الزمن في جملة «Hier, nous avons visité le musée.»؟',o:['nous','avons visité','Hier','le musée'],a:2,why:'«Hier» هي الكلمة التي تدل على متى حدثت الزيارة.',h:'ابحث عن الكلمة التي تدل على متى حدثت الزيارة.'},
- {q:'أي مؤشر يدل على الحاضر؟',o:['la semaine dernière','en ce moment','l’année prochaine','avant-hier'],a:1,why:'«en ce moment» معناها في هذه اللحظة، وهي تدل على الحاضر.',h:'الحاضر هو ما يحدث الآن.'},
- {q:'أكمل الجملة بمؤشر يدل على المستقبل: «..., je partirai en voyage.»',o:['Demain','Hier','La semaine dernière','Avant-hier'],a:0,why:'«Demain» تدل على المستقبل، والسفر لم يحدث بعد.',h:'السفر لم يحدث بعد، فالمؤشر يدل على المستقبل.'},
- {q:'أي جملة فيها مؤشر زمن يدل على المستقبل؟',o:['Hier, il a plu toute la journée.','La semaine prochaine, nous irons à la plage.','Maintenant, je fais mes devoirs.','La semaine dernière, nous avons visité Fès.'],a:1,why:'«La semaine prochaine» تدل على زمن لم يأت بعد، فهي مؤشر مستقبل.',h:'ابحث عن المؤشر الذي يدل على زمن لم يأت بعد.'}
+ {q:'أي كلمة تدل على الماضي؟',o:['hier','plus tard','bientôt','demain'],a:0,why:'«hier» معناها أمس، وهي تدل على الماضي.',h:'ابحث عن الكلمة التي معناها أمس.'},
+ {q:'كلمة «demain» تدل على:',o:['المكان','الحاضر','المستقبل','الماضي'],a:2,why:'«demain» معناها غداً، والغد لم يأت بعد، فهي تدل على المستقبل.',h:'«demain» معناها غداً.'},
+ {q:'ما مؤشر الزمن في جملة «Hier, nous avons visité le musée.»؟',o:['avons visité','nous','Hier','le musée'],a:2,why:'«Hier» هي الكلمة التي تدل على متى حدثت الزيارة.',h:'ابحث عن الكلمة التي تدل على متى حدثت الزيارة.'},
+ {q:'أي مؤشر يدل على الحاضر؟',o:['avant-hier','l’année prochaine','la semaine dernière','en ce moment'],a:3,why:'«en ce moment» معناها في هذه اللحظة، وهي تدل على الحاضر.',h:'الحاضر هو ما يحدث الآن.'},
+ {q:'أكمل الجملة بمؤشر يدل على المستقبل: «..., je partirai en voyage.»',o:['La semaine dernière','Avant-hier','Hier','Demain'],a:3,why:'«Demain» تدل على المستقبل، والسفر لم يحدث بعد.',h:'السفر لم يحدث بعد، فالمؤشر يدل على المستقبل.'},
+ {q:'أي جملة فيها مؤشر زمن يدل على المستقبل؟',o:['La semaine dernière, nous avons visité Fès.','Hier, il a plu toute la journée.','La semaine prochaine, nous irons à la plage.','Maintenant, je fais mes devoirs.'],a:2,why:'«La semaine prochaine» تدل على زمن لم يأت بعد، فهي مؤشر مستقبل.',h:'ابحث عن المؤشر الذي يدل على زمن لم يأت بعد.'}
 ];
 
 /* تنقّل */
