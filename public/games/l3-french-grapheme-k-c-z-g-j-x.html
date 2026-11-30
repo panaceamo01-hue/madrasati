@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les graphèmes k, c, z, g, j, x – المستوى الثالث ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.fr{direction:ltr;unicode-bidi:isolate;font-weight:bold}
+.wordcard{border:3px solid #cbd5e1;border-radius:16px;padding:10px;text-align:center;background:#f8fafc}
+.wordcard .w{font-size:26px;font-weight:bold;direction:ltr}
+.wordcard .snd{font-size:20px;font-weight:bold;color:var(--g);min-height:1.6em}
+.matchrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:3px solid #e2e8f0;border-radius:16px;padding:8px 12px;margin:8px 0;background:#f8fafc}
+.matchrow.done{border-color:var(--g);background:#f0fdf4}
+.matchrow .snd{font-size:22px;font-weight:bold;color:var(--b)}
+.matchrow .w{font-size:22px;font-weight:bold;direction:ltr}
+.letters{display:flex;gap:8px}
+.letters button{padding:8px 18px;font-size:22px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='kang')s+=`<text x="60" y="42" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">kangourou</text><text x="60" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">كنغر يقفز</text>`;
+ if(t=='zeb')s+=`<text x="60" y="42" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">zèbre</text><text x="60" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">حمار وحشي مخطط</text>`;
+ if(t=='jard')s+=`<text x="60" y="42" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">jardin</text><text x="60" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">حديقة</text>`;
+ if(t=='taxi')s+=`<text x="60" y="42" font-size="26" font-weight="bold" fill="#f97316" text-anchor="middle">taxi</text><text x="60" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">سيارة أجرة صفراء</text>`;
+ if(t=='c')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#2563eb" text-anchor="middle">c</text>`;
+ if(t=='g')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#16a34a" text-anchor="middle">g</text>`;
+ if(t=='x')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#f97316" text-anchor="middle">x</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نكتشف الحروف k وc وz وg وj وx معاً!');
+ return `<div class="card c"><h1>🇫🇷 Les graphèmes k, c, z, g, j, x</h1><p>أتعرّف على الحروف k وc وz وg وj وx، وأعرف متى ننطق c وg مثل [s] و[ʒ].</p><div class="row">${pic('kang',-12)}${pic('zeb',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.ok=s.ok||[];say('تخيّل كنغرا يقفز في حديقة، وحمارا وحشيا مخططا بجانبه! اربط كل صوت بالحرف الذي يكتبه.');
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>كل كلمة تبدأ بصوت، وكل صوت يكتبه حرف. اضغط على الحرف الصحيح لكل كلمة.</p>${M1.map((m,k)=>`<div class="matchrow${s.ok.includes(k)?' done':''}"><span class="snd">${m.s}</span><span>في كلمة</span><span class="w">${m.w}</span><span class="letters">${['k','z','j'].map(L=>`<button ${s.ok.includes(k)?'disabled':''} onclick="m1(${k},'${L}')">${L}</button>`).join('')}</span>${s.ok.includes(k)?'<span class="cap">✓ صحيح!</span>':''}</div>`).join('')}</div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.rev=s.rev||{};say('اضغط على كل كلمة لتسمع صوت الحرف c أو g فيها، ولاحظ الحرف الذي بعده.');
+ return `<div class="card"><h2>نستكشف</h2><p>الحرفان c وg يتغير صوتهما حسب الحرف الذي بعدهما. اضغط على كل كلمة لتكتشف صوتها.</p><div class="exp">${W2.map((w,k)=>`<div class="wordcard"><div class="w">${w.w}</div><div class="snd">${s.rev[k]?w.p:'؟'}</div><p>${s.rev[k]?w.r:'اضغط لتعرف الصوت'}</p><button class="pc${s.rev[k]?' ok':''}" onclick="rev(${k})">${s.rev[k]?'اكتشفتها ✓':'اكتشف الصوت'}</button></div>`).join('')}</div><p class="tip">لاحظ: بعد c أو g يأتي حرف يخبرك كيف تنطقهما.</p></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها سرّ الحروف الستة.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('kang',-12)}<p><b class="b">الحروف k وz وj</b><br>الصوت [k] نكتبه بالحرف k، مثل كلمة «kangourou» التي تعني كنغر. والصوت [z] نكتبه بالحرف z، مثل كلمة «zèbre» التي تعني حمار وحشي. والصوت [ʒ] نكتبه بالحرف j، مثل كلمة «jardin» التي تعني حديقة.</p></div><div>${pic('c',14)}<p><b class="o">الحرفان c وg يتغير صوتهما</b><br>الحرف c قبل e وi ننطقه [s]، مثل كلمة «ciel» التي تعني سماء، وكلمة «cerise» التي تعني كرز. وقبل a وo وu ننطقه [k]، مثل كلمة «cahier». والحرف g قبل e وi ننطقه [ʒ]، مثل كلمة «girafe» التي تعني زرافة، وكلمة «genou» التي تعني ركبة. وقبل a وo وu ننطقه [ɡ]، مثل كلمة «gare» التي تعني محطة، وكلمة «gorille» التي تعني غوريلا.</p></div><div>${pic('taxi',-8)}<p><b class="r">الحرف x</b><br>الحرف x ننطقه غالبا [ks]، مثل كلمة «taxi» التي تعني سيارة أجرة، وكلمة «boxe» التي تعني ملاكمة. لكن في كلمتي «exercice» التي تعني تمرين، و«examen» التي تعني امتحان، ننطق الحرف x مثل [ɡz].</p></div></div><p class="tip">انظر إلى الحرف الذي بعد c أو g، فهو يخبرك كيف تنطقهما.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل القواعد الثلاث باختيار الصوت المناسب.');
+ return `<div class="card"><h2>نستنتج القواعد</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الحرف الذي بعد c أو g يخبرك كيف تنطقهما.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الحروف k وc وz وg وj وx.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">انظر إلى الحرف الذي بعد c أو g، فهو يخبرك كيف تنطقهما.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الوضعية والاستكشاف والاستنتاج والتقويم */
+const M1=[{s:'[k]',w:'kangourou',a:'k'},{s:'[z]',w:'zèbre',a:'z'},{s:'[ʒ]',w:'jardin',a:'j'}];
+const W2=[{w:'ciel',p:'[s]',r:'بعد c حرف e، لذلك ننطقه [s].'},
+ {w:'cerise',p:'[s]',r:'بعد c حرف e، لذلك ننطقه [s].'},
+ {w:'cahier',p:'[k]',r:'بعد c حرف a، لذلك ننطقه [k].'},
+ {w:'girafe',p:'[ʒ]',r:'بعد g حرف i، لذلك ننطقه [ʒ].'},
+ {w:'genou',p:'[ʒ]',r:'بعد g حرف e، لذلك ننطقه [ʒ].'},
+ {w:'gare',p:'[ɡ]',r:'بعد g حرف a، لذلك ننطقه [ɡ].'}];
+const R=[{a:'[s]',pre:'الحرف c قبل e وi ننطقه',post:'',t:'c',k:-8,choices:['[s]','[k]'],h:'الحرف c قبل e وi ننطقه [s].'},
+ {a:'[ʒ]',pre:'الحرف g قبل e وi ننطقه',post:'',t:'g',k:8,choices:['[ʒ]','[ɡ]'],h:'الحرف g قبل e وi ننطقه [ʒ].'},
+ {a:'[ks]',pre:'الحرف x ننطقه غالبا',post:'',t:'x',k:-8,choices:['[ks]','[ɡz]'],h:'الحرف x ننطقه غالبا [ks].'}];
+const Q=[
+ {t:'ch',q:'أي كلمة تبدأ بالصوت [z]؟',
+  o:['zèbre','girafe','kangourou','taxi'],a:0,
+  why:'كلمة «zèbre» تبدأ بالحرف z، وصوته [z].',
+  h:'الحرف z يعطي الصوت [z].'},
+ {t:'ch',q:'أي حرف يعطي الصوت [k] في كلمة «kangourou»؟',
+  o:['g','j','k','x'],a:2,
+  why:'كلمة «kangourou» تبدأ بالحرف k، وصوته [k].',
+  h:'الصوت [k] يكتبه الحرف k.'},
+ {t:'ch',q:'ما معنى كلمة «jardin»؟',
+  o:['بيت','حديقة','مدرسة','سوق'],a:1,
+  why:'كلمة «jardin» تعني حديقة.',
+  h:'كلمة «jardin» تعني حديقة.'},
+ {t:'ch',q:'كيف نقول «سيارة أجرة» بالفرنسية؟',
+  o:['taxi','boxe','zèbre','girafe'],a:0,
+  why:'«سيارة أجرة» بالفرنسية هي «taxi».',
+  h:'سيارة الأجرة صفراء، واسمها يبدأ بالحرف t.'},
+ {t:'ch',q:'في كلمة «girafe»، كيف ننطق الحرف g؟',
+  o:['مثل g في «gare»','مثل j','مثل k','لا ننطقه'],a:1,
+  why:'الحرف g قبل i ينطق [ʒ]، مثل الحرف j.',
+  h:'الحرف g قبل i يتغير صوته.'},
+ {t:'ch',q:'أي كلمة فيها الصوت [ks]، أي الحرف x؟',
+  o:['boxe','examen','exercice','zèbre'],a:0,
+  why:'في كلمة «boxe» ننطق الحرف x مثل [ks]، أما في «examen» و«exercice» فننطقه مثل [ɡz].',
+  h:'في «examen» و«exercice» ننطق الحرف x مثل [ɡz]، لا مثل [ks].'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الوضعية */
+function m1(k,L){const s=st();
+ if(L==M1[k].a){s.ok.push(k);render();if(s.ok.length==3){s.done=1;nav();say('رائع! عرفت الحرف الذي يكتب كل صوت. هيا نستكشف أكثر.')}else say('صحيح! بقيت كلمات أخرى.')}
+ else say('ليس هذا الحرف. فكّر في الصوت الأول للكلمة.',false)}
+
+/* 2: الاستكشاف */
+function rev(k){const s=st();s.rev[k]=1;render();
+ if(Object.keys(s.rev).length==6){s.done=1;nav();say('أحسنت! اكتشفت أن c وg يتغير صوتهما حسب الحرف الذي بعدهما. هيا نفسّرها.')}
+ else say('اكتشفت صوتاً جديداً! واصل.');}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا القواعد الثلاث. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
