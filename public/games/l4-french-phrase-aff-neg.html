@@ -139,12 +139,12 @@ const scr=[
 const R=[{a:'ne قبل الفعل وpas بعده',pre:'لينفي الجملة نضع',post:'',t:'guards',k:-8,choices:['ne قبل الفعل وpas بعده','pas قبل الفعل وne بعده'],h:'النفي يحيط بالفعل: ne قبله وpas بعده.'},
  {a:'أبدا',pre:'ne...jamais تعني',post:'، وne...plus تعني لم يعد',t:'jamais',k:8,choices:['أبدا','دائما'],h:'jamais تعني أبدا.'}];
 const Q=[
- {q:'أي جملة مثبتة (affirmative)؟',o:['Je joue au football.','Je ne joue pas au football.','Je ne joue jamais au football.','Je ne joue plus au football.'],a:0,why:'«Je joue au football.» جملة مثبتة بلا نفي.',h:'الجملة المثبتة بلا ne وبلا pas.'},
- {q:'«Je ne joue pas.» — هذه جملة:',o:['مثبتة','منفية','استفهامية','تعجبية'],a:1,why:'«Je ne joue pas.» فيها ne...pas فهي منفية.',h:'هل فيها ne...pas؟'},
- {q:'انفِ الجملة: «Il aime les pommes.»',o:['Il n’aime pas les pommes.','Il aime pas les pommes.','Il ne aime les pommes.','Il n’aime les pommes pas.'],a:0,why:'النفي يحيط بالفعل: ne قبل الفعل وpas بعده.',h:'النفي يحيط بالفعل: ne قبل الفعل وpas بعده.'},
- {q:'«Je ne joue jamais.» تعني:',o:['ألعب دائما','لا ألعب أبدا','لم أعد ألعب','سألعب غدا'],a:1,why:'«jamais» تعني أبدا.',h:'«jamais» تعني أبدا.'},
- {q:'«Il ne joue plus.» تعني:',o:['يلعب دائما','لم يعد يلعب','لا يلعب أبدا','سيلعب غدا'],a:1,why:'«plus» في النفي تعني التوقف.',h:'«plus» في النفي تعني التوقف.'},
- {q:'أي جملة منفية صحيحة؟',o:['Je ne sais pas.','Je ne pas sais.','Je sais ne pas.','Ne je sais pas.'],a:0,why:'النفي يحيط بالفعل.',h:'النفي يحيط بالفعل.'}
+ {q:'أي جملة مثبتة (affirmative)؟',o:['Je ne joue plus au football.','Je joue au football.','Je ne joue pas au football.','Je ne joue jamais au football.'],a:1,why:'«Je joue au football.» جملة مثبتة بلا نفي.',h:'الجملة المثبتة بلا ne وبلا pas.'},
+ {q:'«Je ne joue pas.» — هذه جملة:',o:['منفية','تعجبية','استفهامية','مثبتة'],a:0,why:'«Je ne joue pas.» فيها ne...pas فهي منفية.',h:'هل فيها ne...pas؟'},
+ {q:'انفِ الجملة: «Il aime les pommes.»',o:['Il n’aime les pommes pas.','Il ne aime les pommes.','Il aime pas les pommes.','Il n’aime pas les pommes.'],a:3,why:'النفي يحيط بالفعل: ne قبل الفعل وpas بعده.',h:'النفي يحيط بالفعل: ne قبل الفعل وpas بعده.'},
+ {q:'«Je ne joue jamais.» تعني:',o:['ألعب دائما','لا ألعب أبدا','سألعب غدا','لم أعد ألعب'],a:1,why:'«jamais» تعني أبدا.',h:'«jamais» تعني أبدا.'},
+ {q:'«Il ne joue plus.» تعني:',o:['يلعب دائما','سيلعب غدا','لم يعد يلعب','لا يلعب أبدا'],a:2,why:'«plus» في النفي تعني التوقف.',h:'«plus» في النفي تعني التوقف.'},
+ {q:'أي جملة منفية صحيحة؟',o:['Je ne pas sais.','Je ne sais pas.','Ne je sais pas.','Je sais ne pas.'],a:1,why:'النفي يحيط بالفعل.',h:'النفي يحيط بالفعل.'}
 ];
 
 /* تنقّل */

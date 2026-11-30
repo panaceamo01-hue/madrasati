@@ -161,12 +161,12 @@ function explain(pi,vi){const p=PR[pi],v=VB[vi];
 const R=[{a:'être في الحاضر + اسم المفعول',pre:'الماضي المركّب مع être يتكوّن من',post:'',t:'formula',k:-8,choices:['être في الحاضر + اسم المفعول','avoir في الحاضر + اسم المفعول'],h:'مع être نستعمل être لا avoir.'},
  {a:'e للمؤنث وs للجمع',pre:'مع être يتفق اسم المفعول مع الفاعل: نضيف',post:'',t:'agree',k:8,choices:['e للمؤنث وs للجمع','e للجمع وs للمؤنث'],h:'المؤنث يأخذ e، والجمع يأخذ s.'}];
 const Q=[
- {t:'ch',q:'«Hier, je ___ à l’école.»',o:['ai allé','suis allé','es allé','a allé'],a:1,why:'الفعل aller يستعمل être: je suis allé.',h:'الفعل aller يستعمل être لا avoir.'},
- {t:'ch',q:'«Elle ___ à la maison.»',o:['est arrivée','est arrivé','a arrivé','sont arrivées'],a:0,why:'الفعل arriver يستعمل être، و«elle» مؤنث فنضيف e: est arrivée.',h:'الفعل arriver يستعمل être، و«elle» مؤنث.'},
- {t:'ch',q:'«Nous ___ au parc hier.»',o:['avons allés','sommes allé','sommes allés','êtes allés'],a:2,why:'مع «nous» الجمع المذكر نضيف s: allés.',h:'مع «nous» الجمع المذكر نضيف s: allés.'},
- {t:'ch',q:'«Tu ___ de l’école à midi.»',o:['es sorti','as sorti','est sorti','suis sorti'],a:0,why:'الفعل sortir يستعمل être: tu es sorti.',h:'الفعل sortir يستعمل être: tu es sorti.'},
- {t:'ch',q:'«Elles ___ à la maison.»',o:['sont restés','sont restée','sont restées','sont resté'],a:2,why:'«Elles» جمع مؤنث: نضيف e وs: restées.',h:'«Elles» جمع مؤنث: نضيف e وs: restées.'},
- {t:'ch',q:'أي جملة صحيحة في الماضي المركب مع être؟',o:['Il est tombé dans le jardin','Il a tombé dans le jardin','Il est tombée dans le jardin','Il es tombé dans le jardin'],a:0,why:'الفعل tomber يستعمل être، و«il» مذكر مفرد فلا نضيف e.',h:'الفعل tomber يستعمل être، و«il» مذكر مفرد فلا نضيف e.'}
+ {t:'ch',q:'«Hier, je ___ à l’école.»',o:['ai allé','a allé','es allé','suis allé'],a:3,why:'الفعل aller يستعمل être: je suis allé.',h:'الفعل aller يستعمل être لا avoir.'},
+ {t:'ch',q:'«Elle ___ à la maison.»',o:['est arrivé','a arrivé','est arrivée','sont arrivées'],a:2,why:'الفعل arriver يستعمل être، و«elle» مؤنث فنضيف e: est arrivée.',h:'الفعل arriver يستعمل être، و«elle» مؤنث.'},
+ {t:'ch',q:'«Nous ___ au parc hier.»',o:['sommes allé','êtes allés','sommes allés','avons allés'],a:2,why:'مع «nous» الجمع المذكر نضيف s: allés.',h:'مع «nous» الجمع المذكر نضيف s: allés.'},
+ {t:'ch',q:'«Tu ___ de l’école à midi.»',o:['suis sorti','as sorti','est sorti','es sorti'],a:3,why:'الفعل sortir يستعمل être: tu es sorti.',h:'الفعل sortir يستعمل être: tu es sorti.'},
+ {t:'ch',q:'«Elles ___ à la maison.»',o:['sont restées','sont resté','sont restés','sont restée'],a:0,why:'«Elles» جمع مؤنث: نضيف e وs: restées.',h:'«Elles» جمع مؤنث: نضيف e وs: restées.'},
+ {t:'ch',q:'أي جملة صحيحة في الماضي المركب مع être؟',o:['Il a tombé dans le jardin','Il est tombée dans le jardin','Il es tombé dans le jardin','Il est tombé dans le jardin'],a:3,why:'الفعل tomber يستعمل être، و«il» مذكر مفرد فلا نضيف e.',h:'الفعل tomber يستعمل être، و«il» مذكر مفرد فلا نضيف e.'}
 ];
 
 /* تنقّل */
