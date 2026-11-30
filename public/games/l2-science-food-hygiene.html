@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ما أهمية نظافة الأغذية لصحة الجسم؟ – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#0891b2;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#f0f9ff;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0891b2,#22d3ee);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #bae6fd}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #0e7490}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #0e7490}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#cffafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #67e8f9;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#f0f9ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#06b6d4"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#cffafe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#0e7490"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+function tile(txt,sub){
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><text x="60" y="52" text-anchor="middle" font-size="20" font-weight="bold" fill="#0891b2">${txt}</text>${sub?`<text x="60" y="80" text-anchor="middle" font-size="14" fill="#475569">${sub}</text>`:''}</svg>`;
+}
+function appleSVG(spots){
+ let sp='';
+ const pts=[[150,80],[205,75],[175,125],[215,120],[160,145]];
+ for(let k=0;k<spots;k++){sp+=`<circle cx="${pts[k][0]}" cy="${pts[k][1]}" r="10" fill="#92400e"/><circle cx="${pts[k][0]-3}" cy="${pts[k][1]-3}" r="3" fill="#b45309"/>`}
+ return `<svg viewBox="0 0 360 240" class="board" role="img"><rect width="360" height="240" fill="#f8fafc"/><path d="M180 52q-4-18 8-26" fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round"/><ellipse cx="205" cy="42" rx="20" ry="10" fill="#16a34a" transform="rotate(-25 205 42)"/><path d="M180 78q-52-22-52 42q0 68 52 68q52 0 52-68q0-64-52-42z" fill="#ef4444" stroke="#b91c1c" stroke-width="4"/>${sp}<text x="180" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#475569">${spots==0?'تفاحة نظيفة بالماء النظيف':spots<=2?'بقي بعض الغبار على التفاحة':'تفاحة عليها غبار وجراثيم'}</text></svg>`;
+}
+function pair(t,tilt=0,mark=false){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='rule-wash')s+=`<rect width="120" height="100" rx="10" fill="#f0f9ff"/><text x="60" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#0e7490">نغسل بالماء النظيف</text><text x="60" y="74" text-anchor="middle" font-size="13" fill="#0e7490">الخضر والفواكه قبل الأكل</text>`;
+ if(t=='rule-fridge')s+=`<rect width="120" height="100" rx="10" fill="#f0f9ff"/><text x="60" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#0e7490">نحفظ في الثلاجة</text><text x="60" y="74" text-anchor="middle" font-size="13" fill="#0e7490">الحليب واللحم ليبقيا سليمين</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نتعلم كيف نحافظ على نظافة طعامنا وصحتنا!');
+ return `<div class="card c"><h1>ما أهمية نظافة الأغذية لصحة الجسم؟</h1><p>أتعرف قواعد نظافة الأغذية: الغسل والحفظ والطهي الجيد.</p><div class="row">${tile('🍎 💧 🧼','نغسل الخضر والفواكه')}${tile('🥛 🧊','نحفظ الطعام في الثلاجة')}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل تفاحة جميلة عليها غبار! اضغط على كل ملاحظة صحيحة.');
+ const o=[['على الخضر والفواكه غبار وجراثيم لا نراها',1],['نأكل التفاحة كما هي',0],['نغسل التفاحة بالماء النظيف قبل أن نأكلها',1],['الغبار على التفاحة يفيد جسمنا',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل تفاحة جميلة عليها غبار، هل تأكلها قبل أن تغسلها؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${tile('🍎 💧','تفاحة جميلة عليها غبار')}</figure><figure>${tile('🧼 🤲','نغسل أيدينا بالصابون')}</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.v=s.v??0;s.g=s.g||{};say('غيّر المنزلق: ماذا يحدث للتفاحة عندما نغسلها؟');
+ return `<div class="card"><h2>نستكشف</h2><p>هذه تفاحة نجرّب عليها الغسل: غيّر درجة الغسل واكتشف 3 حالات.</p><div id="th"></div><p style="text-align:center;font-weight:bold">درجة الغسل: <span id="pv"></span></p><input id="rg" type="range" min="0" max="2" step="1" value="${s.v}" dir="ltr" aria-label="درجة غسل التفاحة"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نطبق قواعد النظافة حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${tile('🍎 💧 🧼','أغسل الخضر والفواكه')}<p><b class="b">أغسل الخضر والفواكه</b>: على الخضر والفواكه غبار وجراثيم لا نراها، وقد تمرضنا. لذلك نغسلها بالماء النظيف قبل أن نأكلها. ونغسل أيدينا بالصابون قبل الأكل وبعده.</p></div><div>${tile('🥛 🧊','أحفظ الطعام جيدا')}<p><b class="o">أحفظ الطعام جيدا</b>: الطعام يفسد إذا لم نحفظه جيدا. نحفظ الحليب واللحم في الثلاجة، ونغطي الطعام ليبقى نظيفا، ولا نأكل طعاما انتهت مدة صلاحيته.</p></div><div>${tile('🍲 ✅','الطعام النظيف يحمي صحتي')}<p><b class="r">الطعام النظيف يحمي صحتي</b>: الطعام الوسخ فيه جراثيم تسبب المرض وألم البطن. والطعام النظيف المطبوخ جيدا يحمي جسمنا ويقويه. ونأكل الطعام المطبوخ وهو ساخن، ونترك الطعام البارد المكشوف.</p></div></div><h3>أين نستعملها حولنا؟</h3><div class="exp"><figure>${tile('🍎','غسل الخضر والفواكه')}<figcaption>نغسل الخضر والفواكه بالماء النظيف</figcaption></figure><figure>${tile('🥛','حفظ الحليب')}<figcaption>نحفظ الحليب في الثلاجة</figcaption></figure><figure>${tile('🍲','الطعام المطبوخ')}<figcaption>نأكل الطعام المطبوخ وهو ساخن</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pair(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.o.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">اغسل يديك وطعامك، واحفظ الطعام في الثلاجة.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! طعامك نظيف وصحتك قوية، وأنت بطل النظافة.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">اغسل يديك وطعامك، واحفظ الطعام في الثلاجة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{pre:'نغسل الخضر والفواكه',a:'بالماء النظيف',post:'قبل أن نأكلها.',t:'rule-wash',k:-12,h:'نغسلها بالماء النظيف قبل أن نأكلها.',o:['بالماء النظيف','بالماء الوسخ']},
+ {pre:'نحفظ الحليب واللحم',a:'في الثلاجة',post:'، ونغطي الطعام ليبقى نظيفا.',t:'rule-fridge',k:14,h:'نحفظ الحليب واللحم في الثلاجة.',o:['في الثلاجة','في الشمس']}];
+const Q=[
+ {t:'ch',q:'ماذا نفعل بالتفاحة قبل أن نأكلها؟',o:['نغسلها بالماء النظيف','نأكلها كما هي','نرميها','نضعها على الأرض'],a:0,why:'على الخضر والفواكه غبار وجراثيم لا نراها، لذلك نغسلها بالماء النظيف قبل أن نأكلها.',h:'نغسل التفاحة بالماء النظيف.'},
+ {t:'ch',q:'أين نحفظ الحليب؟',o:['في الشمس','على الأرض','في الثلاجة','في الحقيبة'],a:2,why:'نحفظ الحليب واللحم في الثلاجة.',h:'نحفظ الحليب واللحم في الثلاجة.'},
+ {t:'ch',q:'ماذا نفعل قبل الأكل؟',o:['نأكل بأيد وسخة','لا نفعل شيئا','نلعب في التراب','نغسل أيدينا بالصابون'],a:3,why:'نغسل أيدينا بالصابون قبل الأكل وبعده.',h:'الأيدي النظيفة تحمي صحتنا.'},
+ {t:'ch',q:'لماذا لا نأكل طعاما انتهت مدة صلاحيته؟',o:['لأنه بارد','لأنه لذيذ أكثر','لأنه غال','لأنه فاسد وقد يمرضنا'],a:3,why:'الطعام الفاسد فيه جراثيم، ولا نأكل طعاما انتهت مدة صلاحيته.',h:'الطعام الفاسد فيه جراثيم.'},
+ {t:'ch',q:'أكل يوسف خضرا بلا غسل، فألمته بطنه. ما السبب؟',o:['الغبار والجراثيم على الخضر','يوسف نام كثيرا','الخضر مفيدة','الخضر خضراء'],a:0,why:'الطعام الوسخ فيه جراثيم تسبب المرض وألم البطن.',h:'الطعام الوسخ فيه جراثيم تسبب المرض.'},
+ {t:'ch',q:'أي عمل يحمي صحتنا؟',o:['ترك الطعام مكشوفا','غسل الطعام وحفظه في الثلاجة','أكل طعام فاسد','الأكل بأيد وسخة'],a:1,why:'غسل الطعام وحفظه في الثلاجة يحمي صحتنا.',h:'الغسل والحفظ يحميان الطعام.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت ما يجب فعله بالتفاحة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: ماذا يوجد على التفاحة؟',false)}}
+
+/* 2: الاستكشاف */
+const WORDS=['بلا غسل','غسل سريع','غسل جيد'];
+function exDraw(){const s=S[2],v=s.v,spots=v==0?5:v==1?2:0;
+ let k,m;
+ if(v==0){k='dirty';m='إذا أكلنا التفاحة بلا غسل، دخل الغبار والجراثيم إلى جسمنا وقد تمرضنا.'}
+ else if(v==1){k='quick';m='الغسل السريع لا يكفي: بقي بعض الغبار على التفاحة.'}
+ else{k='good';m='الغسل الجيد بالماء النظيف يزيل الغبار والجراثيم، فتصبح التفاحة نظيفة.'}
+ if(k&&s.t)s.g[k]=1;
+ $('#th').innerHTML=appleSVG(spots);
+ $('#pv').textContent=WORDS[v];
+ $('#msg').textContent=s.t?m:'جرّب: لا تغسل أبدا، ثم اغسل غسلا سريعا، ثم اغسل غسلا جيدا بالماء النظيف.';
+ $('#chips').innerHTML=[['dirty','بلا غسل'],['quick','غسل سريع'],['good','غسل جيد']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.dirty&&s.g.quick&&s.g.good){s.done=1;nav();say('أحسنت! اكتشفت الحالات الثلاث. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.v=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
