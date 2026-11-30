@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les accents – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px solid #bfdbfe;border-radius:14px;padding:10px;margin:8px 0}
+.sent .w1{color:#2563eb}.sent .w2{color:#16a34a}.sent .w3{color:#f97316}
+.sisrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.sis{padding:6px 16px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:18px;font-weight:bold}
+.sis.sel{border-color:var(--b);background:#dbeafe}
+.sis.done{border-color:var(--g);background:#dcfce7}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='aigu')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#2563eb" text-anchor="middle">é</text><text x="60" y="88" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">العلامة الحادة</text>`;
+ if(t=='grave')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#f97316" text-anchor="middle">è</text><text x="60" y="88" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">العلامة المائلة</text>`;
+ if(t=='circ')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#16a34a" text-anchor="middle">ê</text><text x="60" y="88" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">العلامة الممدودة</text>`;
+ if(t=='w1')s+=`<text x="60" y="52" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">école</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">المدرسة</text>`;
+ if(t=='w2')s+=`<text x="60" y="52" font-size="26" font-weight="bold" fill="#f97316" text-anchor="middle">père</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">الأب</text>`;
+ if(t=='w3')s+=`<text x="60" y="52" font-size="26" font-weight="bold" fill="#16a34a" text-anchor="middle">forêt</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">الغابة</text>`;
+ if(t=='noacc')s+=`<text x="60" y="52" font-size="26" font-weight="bold" fill="#64748b" text-anchor="middle">ecole</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">بلا علامة</text>`;
+ if(t=='acc')s+=`<text x="60" y="52" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">école</text><text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">بعلامة حادة</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نكتشف «Les accents» معاً!');
+ return `<div class="card c"><h1>✒️ Les accents</h1><p>أستعمل علامات التشكيل الفرنسية: الحادة والمائلة والممدودة، كتابة صحيحة.</p><div class="row">${pic('aigu',-15)}${pic('grave',0)}${pic('circ',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الكلمتين. ماذا تلاحظ؟');
+ const o=[['في الكلمة 2 علامة حادة فوق حرف e',1],['في الكلمة 1 حرف e بلا علامة',1],['في الكلمة 2 العلامة فوق حرف a',0],['الكلمتان مكتوبتان بنفس الطريقة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هاتان كلمتان لكلمة «المدرسة»: الأولى بلا علامة، والثانية بعلامة. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('noacc')}الكلمة 1</figure><figure>${pic('acc')}الكلمة 2</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.acc=s.acc||'aigu';s.accC=s.accC||{};s.wC=s.wC||{};s.g=s.g||{};s.info=s.info||'';say('جرّب العلامات الثلاث فوق حرف e، واضغط على كل كلمة لتتعرف على علامتها.');
+ return `<div class="card"><h2>نستكشف</h2><p>حرف e يرفع رأسه بفخر، أو يميله إلى الخلف، أو يلبس قبعة صغيرة. جرّب العلامات الثلاث:</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="sisrow">${ACC.map(a=>`<button class="sis${s.acc==a.k?' sel':''}${s.accC[a.k]?' done':''}" onclick="acc('${a.k}')">${a.l}</button>`).join('')}</div><p>اضغط على كل كلمة:</p><div class="grid3">${WORDS.map(w=>`<div><button class="pc${s.wC[w.k]?' ok':''}${s.info==w.k?' sel':''}" onclick="wd('${w.k}')" style="font-size:24px;font-weight:bold">${w.w}</button><div class="cap">${w.m}</div></div>`).join('')}</div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها سرّ العلامات الثلاث.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('aigu',-12)}<p><b class="b">العلامة الحادة: é</b><br>العلامة الحادة (accent aigu) تكتب فوق حرف e فقط، فيصير é وينطق [e]، مثل: l’école (المدرسة)، وle café (القهوة)، وl’été (الصيف). ونجدها كثيرا في آخر الكلمات، مثل: le marché (السوق).</p></div><div>${pic('grave',14)}<p><b class="o">العلامة المائلة: è</b><br>العلامة المائلة (accent grave) تكتب فوق حرف e فيصير è وينطق [ɛ]، مثل: le père (الأب)، وla mère (الأم)، وtrès (جدا). وتكتب أيضا فوق حرف a في كلمة à (حرف جر) وفوق حرف u في كلمة où (أين)، لتفريقهما عن كلمتين أخريين.</p></div><div>${pic('circ',-8)}<p><b class="r">العلامة الممدودة: ê</b><br>العلامة الممدودة (accent circonflexe) تكتب فوق الحروف a و e و i و o و u، مثل: la forêt (الغابة)، وl’hôpital (المستشفى)، وl’âge (العمر). وهي تدل غالبا على حرف قديم حذف من الكلمة، وتغيّر النطق أحيانا.</p></div></div><p class="tip">لا تخلط بين é و è: الأولى تنطق [e] والثانية تنطق [ɛ].</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار العلامة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: لا تخلط بين é و è: الأولى تنطق [e] والثانية تنطق [ɛ].</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «Les accents».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">لا تخلط بين é و è: الأولى تنطق [e] والثانية تنطق [ɛ].</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const ACC=[{k:'aigu',l:'العلامة الحادة ´',ch:'é',n:'accent aigu',p:'[e]'},{k:'grave',l:'العلامة المائلة `',ch:'è',n:'accent grave',p:'[ɛ]'},{k:'circ',l:'العلامة الممدودة ˆ',ch:'ê',n:'accent circonflexe',p:'قبعة صغيرة'}];
+const WORDS=[{k:'ecole',w:'école',m:'المدرسة',a:'العلامة الحادة é'},{k:'pere',w:'père',m:'الأب',a:'العلامة المائلة è'},{k:'foret',w:'forêt',m:'الغابة',a:'العلامة الممدودة ê'}];
+const R=[{a:'é',pre:'العلامة الحادة',post:'تكتب فوق حرف e فقط، وتنطق [e].',t:'aigu',k:-8,choices:['é','è'],h:'العلامة الحادة هي é فوق حرف e فقط.'},
+ {a:'ê',pre:'العلامة الممدودة',post:'تكتب فوق الحروف a و e و i و o و u.',t:'circ',k:8,choices:['ê','é'],h:'العلامة الممدودة هي ê، وتكتب فوق الحروف a و e و i و o و u.'}];
+const Q=[
+ {t:'ch',q:'أي كلمة فيها العلامة الحادة (accent aigu)؟',
+  o:['l’école','le père','la forêt','très'],a:0,
+  why:'«l’école» فيها العلامة الحادة é فوق حرف e.',
+  h:'العلامة الحادة هي é فوق حرف e.'},
+ {t:'ch',q:'أكمل الكلمة: le p___re (الأب)',
+  o:['père','pére','perre','paire'],a:0,
+  why:'كلمة «الأب» تكتب «père» بالعلامة المائلة è.',
+  h:'كلمة «الأب» فيها العلامة المائلة è.'},
+ {t:'ch',q:'أكمل الكلمة: la for___t (الغابة)',
+  o:['foret','forêt','forét','forète'],a:1,
+  why:'كلمة «الغابة» تكتب «forêt» بالعلامة الممدودة ê فوق حرف e.',
+  h:'هذه الكلمة تحمل العلامة الممدودة فوق حرف e.'},
+ {t:'ch',q:'اختر الكتابة الصحيحة لكلمة «المدرسة»:',
+  o:['ecole','école','ècole','êcole'],a:1,
+  why:'كلمة «المدرسة» تكتب «école» بالعلامة الحادة é.',
+  h:'أول حرف فيها يحمل العلامة الحادة.'},
+ {t:'ch',q:'أي جملة صحيحة إملائيا؟',
+  o:['Il est tres content.','Il est très content.','Il est trés content.','Il est trës content.'],a:1,
+  why:'كلمة «جدا» تكتب «très» بالعلامة المائلة è.',
+  h:'كلمة «جدا» تكتب بالعلامة المائلة.'},
+ {t:'ch',q:'أكمل الجملة: «Le ... est grand.» (المستشفى كبير)',
+  o:['hopital','hôpital','hôpittal','hopitale'],a:1,
+  why:'كلمة «المستشفى» تكتب «hôpital» بالعلامة الممدودة ô فوق حرف o.',
+  h:'هذه الكلمة تحمل العلامة الممدودة فوق حرف o.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت ما فعلته العلامة بالكلمة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى ما فوق حرف e.',false)}}
+
+/* 2: الاستكشاف */
+function acc(k){const s=S[2];s.acc=k;s.accC[k]=1;render()}
+function wd(k){const s=S[2];s.wC[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2];
+ const a=ACC.find(x=>x.k==s.acc);
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<text x="180" y="130" font-size="90" font-weight="bold" fill="#2563eb" text-anchor="middle">${a.ch}</text>`;
+ g+=`<text x="180" y="180" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">${a.l} — ${a.n} — تنطق ${a.p}</text>`;
+ g+=`<text x="180" y="210" font-size="14" font-weight="bold" fill="#64748b" text-anchor="middle">école · père · forêt</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ parts.push('الحرف الآن: '+a.ch+' — '+a.l+' ('+a.n+').');
+ if(s.info){const w=WORDS.find(x=>x.k==s.info);parts.push('كلمة «'+w.w+'» ('+w.m+') فيها '+w.a+'.')}
+ if(Object.keys(s.accC).length)parts.push('جرّبت: '+Object.keys(s.accC).map(k=>ACC.find(x=>x.k==k).ch).join('، ')+'.');
+ $('#msg').textContent=parts.join(' ');
+ if(Object.keys(s.accC).length>=3)s.g.acc=1;if(Object.keys(s.wC).length>=3)s.g.words=1;
+ $('#chips').innerHTML=[['acc','جرّبت العلامات الثلاث'],['words','عرفت علامة كل كلمة']].map(([c2,t])=>`<span class="chip${s.g[c2]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.acc&&s.g.words){s.done=1;nav();say('أحسنت! اكتشفت العلامات الثلاث. هيا نفسّرها.')}}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

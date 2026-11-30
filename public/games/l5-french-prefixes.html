@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les préfixes – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#eef4ff;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#f97316);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #c7d6f5}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.pc.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.wordbox{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px dashed #93c5fd;border-radius:16px;padding:10px;margin:10px 0;min-height:2.2em}
+.wordbox .pre{color:var(--o)}
+.wordbox .base{color:var(--b)}
+.fr{font-family:"Segoe UI",Tahoma,sans-serif;direction:ltr;unicode-bidi:isolate}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+   <rect x="24" y="12" width="52" height="6" rx="3" fill="#dc2626"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='key')s+=`<circle cx="42" cy="50" r="16" fill="none" stroke="#f59e0b" stroke-width="6"/><rect x="54" y="46" width="42" height="8" rx="4" fill="#f59e0b"/><rect x="82" y="54" width="6" height="12" fill="#f59e0b"/><rect x="70" y="54" width="6" height="10" fill="#f59e0b"/><text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">مفتاح المعنى</text>`;
+ if(t=='word')s+=`<text x="60" y="46" font-size="20" font-weight="bold" fill="#2563eb" text-anchor="middle">re + faire</text><text x="60" y="70" font-size="18" font-weight="bold" fill="#f97316" text-anchor="middle">= refaire</text><text x="60" y="90" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">يعيد الفعل</text>`;
+ if(t=='build')s+=`<rect x="14" y="30" width="32" height="32" rx="6" fill="#f97316"/><text x="30" y="52" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">re</text><rect x="52" y="30" width="54" height="32" rx="6" fill="#2563eb"/><text x="79" y="52" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">lire</text><text x="60" y="86" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">نبني كلمة جديدة</text>`;
+ if(t=='pre')s+=`<text x="60" y="44" font-size="18" font-weight="bold" fill="#f97316" text-anchor="middle">pré</text><text x="60" y="68" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">+ histoire</text><text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">ما قبل التاريخ</text>`;
+ if(t=='neg')s+=`<text x="60" y="44" font-size="18" font-weight="bold" fill="#f97316" text-anchor="middle">in</text><text x="60" y="68" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">+ possible</text><text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">مستحيل</text>`;
+ if(t=='mal')s+=`<text x="60" y="44" font-size="18" font-weight="bold" fill="#f97316" text-anchor="middle">mal</text><text x="60" y="68" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">+ heureux</text><text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">تعيس</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نكتشف السوابق معاً!');
+ return `<div class="card c"><h1>Les préfixes</h1><p>سنتعلم ما السابقة، وكيف تغيّر معنى الكلمة حين تقف في بدايتها.</p><div class="row">${pic('word',-15)}${pic('key',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أن قطعة صغيرة تقف أمام الكلمة فتغيّر معناها، ما اسم هذه القطعة؟');
+ const o=[['السابقة re في كلمة refaire تعني الإعادة',1],['السابقة in في كلمة impossible تعني النفي',1],['السابقة تقف في نهاية الكلمة',0],['السابقة كلمة كاملة مستقلة وحدها',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>كلمة <span class="fr">faire</span> تعني يفعل، وكلمة <span class="fr">refaire</span> تعني يعيد الفعل. ما الذي غيّر المعنى؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('word')}كلمة جديدة</figure><figure>${pic('key')}مفتاح صغير</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.made=s.made||{};s.sp=s.sp||null;s.sb=s.sb||null;s.g=s.g||{};say('اضغط على سابقة، ثم على كلمة، لتبني كلمة جديدة.');
+ const P=[['re','الإعادة'],['in','النفي'],['dé','الإزالة'],['pré','قبل']];
+ const W=[['lire','يقرأ'],['visible','مرئي'],['coller','يلصق'],['histoire','التاريخ']];
+ const M={re:['lire','relire','يعيد القراءة'],in:['visible','invisible','غير مرئي'],dé:['coller','décoller','يفك'],pré:['histoire','préhistoire','ما قبل التاريخ']};
+ let box='اضغط على سابقة ثم على كلمة.';
+ if(s.sp&&s.sb){const m=M[s.sp];
+  if(m&&m[0]==s.sb)box=`<span class="pre">${s.sp}</span> + <span class="base">${s.sb}</span> = <span class="pre">${m[1]}</span> · ${m[2]}`;
+  else box=`<span class="pre">${s.sp}</span> + <span class="base">${s.sb}</span> = ؟؟؟ · جرّب تركيباً آخر.`}
+ return `<div class="card"><h2>نستكشف</h2><p>السابقة قطعة صغيرة تلتصق ببداية الكلمة فتغيّر معناها. جرّب أن تبني كلمات جديدة.</p><div class="row"><figure>${pic('build')}نبني كلمة</figure></div><h3>السوابق</h3><div class="chips">${P.map(p=>`<button class="chip${s.sp==p[0]?' on':''}" onclick="pickP('${p[0]}')">${p[0]} · ${p[1]}</button>`).join('')}</div><h3>الكلمات</h3><div class="chips">${W.map(w=>`<button class="chip${s.sb==w[0]?' on':''}" onclick="pickW('${w[0]}')">${w[0]} · ${w[1]}</button>`).join('')}</div><div class="wordbox">${box}</div><div class="chips">${Object.keys(M).map(k=>`<span class="chip${s.made[k]?' on':''}">${M[k][1]} · ${M[k][2]}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، وتأمل كيف تغيّر كل سابقة معنى الكلمة.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('word',-12)}<p><b class="b">السابقة</b>: جزء صغير يأتي في بداية الكلمة ويغيّر معناها. مثال: السابقة <span class="fr">re</span> تعني الإعادة، فكلمة <span class="fr">faire</span> أي يفعل تصبح <span class="fr">refaire</span> أي يعيد الفعل. والسابقة <span class="fr">in</span> تعني النفي، فكلمة <span class="fr">possible</span> أي ممكن تصبح <span class="fr">impossible</span> أي مستحيل.</p></div><div>${pic('pre',14)}<p><b class="o">سوابق شائعة</b>: <span class="fr">pré</span> وتعني قبل، مثل <span class="fr">préhistoire</span> أي ما قبل التاريخ. و<span class="fr">dé</span> وتعني الإزالة أو العكس، مثل <span class="fr">débrancher</span> أي يفصل. و<span class="fr">mal</span> وتعني السوء، مثل <span class="fr">malheureux</span> أي تعيس. و<span class="fr">télé</span> وتعني البعد، مثل <span class="fr">téléphone</span> أي الهاتف.</p></div><div>${pic('build',-8)}<p><b class="r">نكون كلمات</b>: نضيف السابقة <span class="fr">re</span> إلى فعل <span class="fr">lire</span> أي يقرأ، فنحصل على <span class="fr">relire</span> أي يعيد القراءة. ونضيف السابقة <span class="fr">in</span> إلى صفة <span class="fr">visible</span> أي مرئي، فنحصل على <span class="fr">invisible</span> أي غير مرئي. ونضيف السابقة <span class="fr">dé</span> إلى فعل <span class="fr">coller</span> أي يلصق، فنحصل على <span class="fr">décoller</span> أي يفك.</p></div></div><p class="tip">السابقة لا تستعمل وحدها؛ بل تلتصق بالكلمة في بدايتها.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: السابقة لا تستعمل وحدها؛ بل تلتصق بالكلمة في بدايتها.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل السوابق.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">السابقة جزء صغير في بداية الكلمة يغيّر معناها، مثل re للإعادة وin للنفي.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'في بداية الكلمة وتغيّر معناها',pre:'السابقة تقف',post:'',t:'word',k:-8,choices:['في بداية الكلمة وتغيّر معناها','في نهاية الكلمة ولا تغيّر شيئاً'],h:'السابقة تقف في البداية وتغيّر المعنى.'},
+ {a:'الإعادة',pre:'السابقة re تعني',post:'، مثل refaire أي يعيد الفعل',t:'build',k:8,choices:['الإعادة','النفي'],h:'تذكّر: refaire تعني يعيد الفعل.'}];
+const Q=[
+ {q:'ما السابقة؟',o:['جزء صغير في بداية الكلمة يغير معناها','جزء صغير في نهاية الكلمة','كلمة كاملة مستقلة','حرف لا معنى له'],a:0,why:'السابقة هي جزء صغير يأتي في بداية الكلمة ويغير معناها.',h:'أين تقف السابقة من الكلمة؟'},
+ {q:'ما معنى السابقة re في كلمة refaire؟',o:['الإعادة','النفي','السوء','البعد'],a:0,why:'السابقة re تعني الإعادة، فكلمة refaire تعني يعيد الفعل.',h:'ماذا تعني refaire؟'},
+ {q:'ماذا تعني كلمة impossible؟',o:['مستحيل','ممكن','سهل','قريب'],a:0,why:'السابقة in تعني النفي، وpossible تعني ممكن، فتصبح impossible أي مستحيل.',h:'السابقة in تعني النفي، وpossible تعني ممكن.'},
+ {q:'ما السابقة في كلمة préhistoire؟',o:['pré','histoire','toire','préhi'],a:0,why:'السابقة pré تعني قبل، وهي في بداية كلمة préhistoire أي ما قبل التاريخ.',h:'الجزء الأول من الكلمة يعني قبل.'},
+ {q:'أضف السابقة المناسبة إلى فعل lire لتكوين كلمة تعني يعيد القراءة:',o:['relire','inlire','malire','délire'],a:0,why:'سابقة الإعادة هي re، فنحصل على relire أي يعيد القراءة.',h:'سابقة الإعادة هي re.'},
+ {q:'أي كلمة فيها سابقة تعني السوء؟',o:['malheureux','heureux','refaire','relire'],a:0,why:'السابقة mal تعني السوء، وهي في كلمة malheureux أي تعيس.',h:'السابقة mal تعني السوء.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت معنى السابقة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: السابقة تقف في بداية الكلمة وتغيّر معناها.',false)}}
+
+/* 2: الاستكشاف */
+const M={re:['lire','relire','يعيد القراءة'],in:['visible','invisible','غير مرئي'],dé:['coller','décoller','يفك'],pré:['histoire','préhistoire','ما قبل التاريخ']};
+function pickP(p){const s=st();s.sp=p;checkBuild(s);render()}
+function pickW(w){const s=st();s.sb=w;checkBuild(s);render()}
+function checkBuild(s){if(!s.sp||!s.sb)return;const m=M[s.sp];
+ if(m&&m[0]==s.sb){s.made[s.sp]=1;
+  if(Object.keys(s.made).length==4){s.done=1;nav();say('أحسنت! بنيت الكلمات الأربع كلها. هيا نفسّر ما اكتشفناه.')}
+  else say('صحيح! '+m[1]+' تعني '+m[2]+'. بقيت كلمات أخرى.')}
+ else say('هذا التركيب غير صحيح، جرّب سابقة أخرى أو كلمة أخرى.',false)}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

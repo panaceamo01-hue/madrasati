@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La comparaison – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.sent{font-size:26px;font-weight:bold;text-align:center;background:#eff6ff;border:3px solid #bfdbfe;border-radius:14px;padding:10px;margin:8px 0}
+.sent .w1{color:#2563eb}.sent .w2{color:#16a34a}.sent .w3{color:#f97316}
+.fr{direction:ltr;unicode-bidi:isolate;font-weight:bold}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.sent{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='scale')s+=`<path d="M60 18v56M30 74h60" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/><path d="M60 26L30 40l-8 14a16 16 0 0 0 32 0l-8-14z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><path d="M60 26l30 14 8 14a16 16 0 0 1-32 0l8-14z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><text x="60" y="94" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">⚖️ المقارنة</text>`;
+ if(t=='tall')s+=`<rect x="28" y="30" width="18" height="60" rx="4" fill="#38bdf8"/><circle cx="37" cy="22" r="10" fill="#facc15"/><rect x="74" y="48" width="18" height="42" rx="4" fill="#f97316"/><circle cx="83" cy="40" r="10" fill="#facc15"/><text x="37" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Ali</text><text x="83" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">Omar</text>`;
+ if(t=='comp')s+=`<text x="60" y="30" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">plus...que</text><text x="60" y="52" font-size="14" font-weight="bold" fill="#f97316" text-anchor="middle">moins...que</text><text x="60" y="74" font-size="14" font-weight="bold" fill="#16a34a" text-anchor="middle">aussi...que</text>`;
+ if(t=='crown')s+=`<path d="M25 70l8-34 16 16 11-24 11 24 16-16 8 34z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="60" y="92" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">الأول في القسم</text>`;
+ if(t=='star3')s+=`<text x="60" y="32" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">bon → meilleur</text><text x="60" y="54" font-size="13" font-weight="bold" fill="#f97316" text-anchor="middle">mauvais → pire</text><text x="60" y="76" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">bien → mieux</text>`;
+ if(t=='up')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#16a34a" text-anchor="middle">↑</text><text x="60" y="70" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">أكثر من</text>`;
+ if(t=='down')s+=`<text x="60" y="40" font-size="30" font-weight="bold" fill="#f97316" text-anchor="middle">↓</text><text x="60" y="70" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">أقل من</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نكتشف «La comparaison» معاً!');
+ return `<div class="card c"><h1>⚖️ La comparaison</h1><p>أقارن بين شخصين أو شيئين بـ <span class="fr">plus...que</span> و<span class="fr">moins...que</span> و<span class="fr">aussi...que</span>، وأستعمل المقارنة العليا.</p><div class="row">${pic('scale',-10)}${pic('tall',10)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تقارن طولك بطول أخيك: من الأطول؟');
+ const o=[['علي أطول من عمر',1],['عمر أطول من علي',0],['نقارن بينهما بـ «plus...que»',1],['نقارن بينهما بـ «que» وحدها',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>انظر إلى علي وعمر: علي أطول من عمر. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('tall')}علي وعمر</figure><figure>${pic('comp')}أدوات المقارنة</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.tried=s.tried||{};s.cmp=s.cmp||'plus...que';s.g=s.g||{};say('اضغط على كل كلمة لتتعرف على دورها، وجرّب أدوات المقارنة الثلاث.');
+ const mean={ 'plus...que':'أكثر من','moins...que':'أقل من','aussi...que':'بنفس القدر'};
+ return `<div class="card"><h2>نستكشف</h2><p>الجملة <span class="fr">«Ali est ${s.cmp==='plus...que'?'plus grand que':s.cmp==='moins...que'?'moins grand que':'aussi grand que'} Omar.»</span> اضغط على كل كلمة، ثم جرّب أدوات المقارنة.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.a?' ok':''}${s.info=='a'?' sel':''}" onclick="wd('a')" style="font-size:22px;font-weight:bold">Ali</button><div class="cap">من نقارنه؟</div></div><div><button class="pc${s.clicked.b?' ok':''}${s.info=='b'?' sel':''}" onclick="wd('b')" style="font-size:20px;font-weight:bold">est ${s.cmp==='plus...que'?'plus grand que':s.cmp==='moins...que'?'moins grand que':'aussi grand que'}</button><div class="cap">أداة المقارنة + الصفة</div></div><div><button class="pc${s.clicked.c?' ok':''}${s.info=='c'?' sel':''}" onclick="wd('c')" style="font-size:22px;font-weight:bold">Omar</button><div class="cap">من نقارن به؟</div></div></div><p>أدوات المقارنة:</p><div class="sisrow" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0">${['plus...que','moins...que','aussi...que'].map(w=>`<button class="sis${s.cmp==w?' sel':''}${s.tried[w]?' done':''}" style="padding:6px 16px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:18px;font-weight:bold;${s.cmp==w?'border-color:var(--b);background:#dbeafe;':''}${s.tried[w]?'border-color:var(--g);background:#dcfce7;':''}" onclick="cmp('${w}')">${w}</button>`).join('')}</div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها سرّ المقارنة.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('comp',-12)}<p><b class="b">plus...que, moins...que, aussi...que</b><br>للمقارنة نستعمل: <span class="fr">plus...que</span> أي «أكثر من»، و<span class="fr">moins...que</span> أي «أقل من»، و<span class="fr">aussi...que</span> أي «بنفس القدر». مثال: <span class="fr">«Ali est plus grand que Omar.»</span> و<span class="fr">«Sara est moins rapide que Lina.»</span> و<span class="fr">«Il est aussi fort que toi.»</span></p></div><div>${pic('crown',14)}<p><b class="o">المقارنة العليا (le superlatif)</b><br>المقارنة العليا تعني «الأكثر» بين الجميع، وتُبنى بـ <span class="fr">le plus</span> أو <span class="fr">le moins</span> + الصفة مع أداة التعريف المناسبة. مثال: <span class="fr">«C’est le plus grand de la classe.»</span> و<span class="fr">«C’est la moins rapide de l’équipe.»</span> و<span class="fr">«Ce sont les plus forts.»</span></p></div><div>${pic('star3',-8)}<p><b class="r">مقارنات خاصة</b><br>بعض الصفات تتغير في المقارنة: <span class="fr">bon</span> تصبح <span class="fr">meilleur</span>، و<span class="fr">mauvais</span> تصبح <span class="fr">pire</span>، و<span class="fr">bien</span> تصبح <span class="fr">mieux</span>. مثال: <span class="fr">«Ce livre est meilleur que l’autre.»</span> و<span class="fr">«Ce film est pire que le premier.»</span> و<span class="fr">«Il chante mieux que moi.»</span></p></div></div><p class="tip">أداة التعريف تتفق مع الاسم: <span class="fr">le plus grand</span>، <span class="fr">la plus grande</span>، <span class="fr">les plus grands</span>.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: <span class="fr">plus...que</span> «أكثر من»، و<span class="fr">le plus</span> «الأكثر بين الجميع».</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل «La comparaison».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">قارن بـ <span class="fr">plus...que</span> و<span class="fr">moins...que</span> و<span class="fr">aussi...que</span>، والأكثر بين الجميع بـ <span class="fr">le plus</span>.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم — أسئلة التقويم منسوخة حرفيًا من بيانات الدرس */
+const R=[{a:'أكثر من',pre:'plus...que تعني',post:'',t:'up',k:-8,choices:['أكثر من','أقل من'],h:'plus...que تعني «أكثر من».'},
+ {a:'الأكثر بين الجميع',pre:'le plus + الصفة تعني',post:'',t:'crown',k:8,choices:['الأكثر بين الجميع','بنفس القدر'],h:'le plus تعني «الأكثر» بين الجميع.'}];
+const Q=[
+ {q:'«Ali est ___ grand ___ Omar.» (أكبر)',o:['plus...que','moins...que','aussi...que','le plus...que'],a:0,why:'«plus...que» تعني «أكثر من»، وعلي أكبر من عمر.',h:'«أكبر» تعني أكثر من: plus...que.'},
+ {q:'«Sara est ___ rapide ___ Lina.» (أقل سرعة)',o:['moins...que','plus...que','aussi...que','le plus...que'],a:0,why:'«moins...que» تعني «أقل من»، وسارة أقل سرعة من لينا.',h:'«أقل سرعة» تعني أقل من: moins...que.'},
+ {q:'«Il est ___ fort ___ toi.» (بنفس القوة)',o:['aussi...que','plus...que','moins...que','le plus...que'],a:0,why:'«aussi...que» تعني «بنفس القدر»، وهو بنفس قوتك.',h:'«بنفس القوة» تعني بنفس القدر: aussi...que.'},
+ {q:'«C’est ___ élève de la classe.» (الأطول)',o:['le plus grand','plus grand','le grand','plus grand que'],a:0,hint:'المقارنة العليا تحتاج أداة التعريف le.',why:'المقارنة العليا «الأطول في القسم» هي «le plus grand».',h:'المقارنة العليا تحتاج أداة التعريف le.'},
+ {q:'«Ce film est ___ que l’autre.» (أفضل)',o:['meilleur','bon','bien','le bon'],a:0,hint:'مقارنة bon هي meilleur.',why:'مقارنة «bon» هي «meilleur».',h:'مقارنة bon هي meilleur.'},
+ {q:'أي جملة مقارنة صحيحة؟',o:['Mon frère est plus âgé que moi.','Mon frère est plus âgé de moi.','Mon frère est le plus âgé que moi.','Mon frère est plus âgé à moi.'],a:0,hint:'بعد الصفة في المقارنة يأتي que.',why:'بعد الصفة في المقارنة يأتي «que»: «plus âgé que moi».',h:'بعد الصفة في المقارنة يأتي que.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت كيف نقارن بين شخصين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى طول علي وعمر.',false)}}
+
+/* 2: الاستكشاف */
+function wd(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function cmp(w){const s=S[2];s.cmp=w;s.tried[w]=1;render()}
+function exDraw(){const s=S[2],c=s.clicked;
+ const cmpTxt=s.cmp==='plus...que'?'plus grand que':s.cmp==='moins...que'?'moins grand que':'aussi grand que';
+ const mean=s.cmp==='plus...que'?'أكثر من':s.cmp==='moins...que'?'أقل من':'بنفس القدر';
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<text x="60" y="80" font-size="26" font-weight="bold" fill="#2563eb" text-anchor="middle">Ali</text>`;
+ g+=`<text x="180" y="80" font-size="22" font-weight="bold" fill="#16a34a" text-anchor="middle">est ${cmpTxt}</text>`;
+ g+=`<text x="310" y="80" font-size="26" font-weight="bold" fill="#f97316" text-anchor="middle">Omar</text>`;
+ g+=`<text x="60" y="120" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">${c.a?'من نقارنه؟':'؟'}</text>`;
+ g+=`<text x="180" y="120" font-size="13" font-weight="bold" fill="#16a34a" text-anchor="middle">${c.b?'أداة المقارنة + الصفة':'؟'}</text>`;
+ g+=`<text x="310" y="120" font-size="13" font-weight="bold" fill="#f97316" text-anchor="middle">${c.c?'من نقارن به؟':'؟'}</text>`;
+ g+=`<text x="180" y="170" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">${s.cmp} = ${mean}</text>`;
+ g+=`<text x="180" y="205" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">Ali est ${cmpTxt} Omar.</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='a')parts.push('«Ali» هو من نقارنه.');
+ if(s.info=='b')parts.push('«est '+cmpTxt+'» أداة المقارنة مع الصفة «grand».');
+ if(s.info=='c')parts.push('«Omar» هو من نقارن به.');
+ if(Object.keys(s.tried).length)parts.push('جرّبت: '+Object.keys(s.tried).join('، ')+' — «'+s.cmp+'» تعني «'+mean+'».');
+ $('#msg').textContent=parts.length?parts.join(' '):'اضغط على كل كلمة لتتعرف على دورها، وجرّب أدوات المقارنة.';
+ if(c.a&&c.b&&c.c)s.g.words=1;if(Object.keys(s.tried).length>=3)s.g.cmp=1;
+ $('#chips').innerHTML=[['words','عرفت دور كل كلمة'],['cmp','جرّبت أدوات المقارنة الثلاث']].map(([c2,t])=>`<span class="chip${s.g[c2]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.words&&s.g.cmp){s.done=1;nav();say('أحسنت! اكتشفت أدوات المقارنة. هيا نفسّرها.')}}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

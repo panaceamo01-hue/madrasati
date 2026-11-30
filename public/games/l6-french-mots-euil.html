@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les mots terminés avec (euil, euille, eil/eille, ail et aille) – المستوى السادس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.fr{direction:ltr;unicode-bidi:isolate;font-weight:bold;color:var(--b)}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.wchip{background:#fff;border:3px solid #cbd5e1;box-shadow:none;color:var(--ink);font-size:19px;padding:12px 6px}
+.wchip.done{border-color:var(--g);background:#dcfce7;color:#14532d}
+.wchip .gen{display:block;font-size:15px;color:#475569}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='chair')s+=`<rect x="34" y="28" width="52" height="34" rx="6" fill="#f97316"/><rect x="34" y="62" width="52" height="8" rx="4" fill="#ea580c"/><rect x="40" y="70" width="6" height="18" fill="#7c2d12"/><rect x="74" y="70" width="6" height="18" fill="#7c2d12"/>`;
+ if(t=='leaf')s+=`<path d="M60 14C86 26 92 58 60 86 28 58 34 26 60 14z" fill="#16a34a"/><path d="M60 20v62" stroke="#14532d" stroke-width="3"/>`;
+ if(t=='sun')s+=`<circle cx="60" cy="50" r="22" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M60 16v8M60 76v8M26 50h8M86 50h8M36 26l6 6M78 68l6 6M84 26l-6 6M42 68l-6 6"/></g>`;
+ if(t=='ear')s+=`<path d="M60 16c18 0 26 14 26 32 0 22-12 36-26 36-10 0-16-6-16-14 0-6 5-10 11-10 8 0 12 6 12 14" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="50" r="4" fill="#f97316"/>`;
+ if(t=='work')s+=`<rect x="30" y="30" width="60" height="42" rx="6" fill="#2563eb"/><rect x="38" y="40" width="44" height="6" rx="3" fill="#fff"/><rect x="38" y="52" width="30" height="6" rx="3" fill="#bfdbfe"/>`;
+ if(t=='medal')s+=`<circle cx="60" cy="48" r="20" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><text x="60" y="56" font-size="22" font-weight="bold" fill="#92400e" text-anchor="middle">1</text><path d="M48 66l-8 18M72 66l8 18" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نكتشف نهايات الكلمات euil وeil وail معاً!');
+ return `<div class="card c"><h1>🍂 <span class="fr">Les mots terminés avec (euil, euille, eil/eille, ail et aille)</span></h1><p>أميّز بين نهايات الكلمات euil / euille / eil / eille / ail / aille وأكتبها صحيحة.</p><div class="row">${pic('chair',-12)}${pic('leaf',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الكلمات. ماذا تلاحظ في نهاياتها؟');
+ const o=[['الكلمات التي تنتهي بـ euil مذكرة غالبا: un fauteuil ،un écureuil',1],['الكلمات التي تنتهي بـ euille مذكرة غالبا',0],['الكلمات التي تنتهي بـ euille مؤنثة غالبا: une feuille ،une veille',1],['كلمة feuille مذكرة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أن الكلمات التي تنتهي بـ euil مذكرة غالبا، والتي تنتهي بـ euille مؤنثة غالبا. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('chair')}un fauteuil (كرسي)</figure><figure>${pic('leaf')}une feuille (ورقة)</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.rev=s.rev||{};say('اضغط على كل كلمة لتكتشف جنسها ونهايتها.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذه كلمات من الدرس. اضغط على كل كلمة لتعرف هل هي مذكرة أم مؤنثة، وبأي نهاية تُكتب.</p><div class="wordgrid">${WORDS.map((w,k)=>`<button class="wchip${s.rev[k]?' done':''}" onclick="rev(${k})"><span class="fr">${w.w}</span>${s.rev[k]?`<span class="gen">${w.g} · تنتهي بـ ${w.e}</span>`:''}</button>`).join('')}</div><div id="msg" class="msg">${s.msg||'اضغط على كل كلمة لتكتشف جنسها.'}</div><div class="chips">${[['m','عرفت المذكر'],['f','عرفت المؤنث']].map(([c2,t])=>`<span class="chip${s['g'+c2]?' on':''}">${t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها سرّ نهايات الكلمات.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('chair',-12)}<p><b class="b">euil et euille</b><br>النهاية -euil للمذكر: <span class="fr">un fauteuil</span> (كرسي)، <span class="fr">un écureuil</span> (سنجاب)، <span class="fr">un seuil</span> (عتبة)، <span class="fr">un chevreuil</span> (غزال). والنهاية -euille للمؤنث: <span class="fr">une feuille</span> (ورقة)، <span class="fr">une veille</span> (ليلة سابقة).</p></div><div>${pic('sun',14)}<p><b class="o">eil et eille</b><br>النهاية -eil للمذكر: <span class="fr">un soleil</span> (شمس)، <span class="fr">un sommeil</span> (نوم)، <span class="fr">un réveil</span> (منبه)، <span class="fr">un conseil</span> (نصيحة)، <span class="fr">un orteil</span> (إصبع قدم). والنهاية -eille للمؤنث: <span class="fr">une oreille</span> (أذن)، <span class="fr">une bouteille</span> (قارورة)، <span class="fr">une abeille</span> (نحلة)، <span class="fr">une corbeille</span> (سلة)، <span class="fr">une merveille</span> (عجيبة).</p></div><div>${pic('medal',-8)}<p><b class="r">ail et aille</b><br>النهاية -ail للمذكر: <span class="fr">un travail</span> (عمل)، <span class="fr">un portail</span> (بوابة)، <span class="fr">un éventail</span> (مروحة)، <span class="fr">un détail</span> (تفصيل)، <span class="fr">un rail</span> (سكة). والنهاية -aille للمؤنث: <span class="fr">une médaille</span> (ميدالية)، <span class="fr">une taille</span> (حجم)، <span class="fr">une bataille</span> (معركة)، <span class="fr">une muraille</span> (سور)، <span class="fr">une paille</span> (قشة).</p></div></div><p class="tip">كلمة travail شاذة في الجمع: des travaux.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: النهاية تدل غالبا على جنس الكلمة.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل نهايات الكلمات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الكلمات التي تنتهي بـ euil / eil / ail مذكرة غالبا، والتي تنتهي بـ euille / eille / aille مؤنثة غالبا.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const WORDS=[
+ {w:'fauteuil',g:'مذكر',e:'euil'},
+ {w:'feuille',g:'مؤنثة',e:'euille'},
+ {w:'soleil',g:'مذكر',e:'eil'},
+ {w:'oreille',g:'مؤنثة',e:'eille'},
+ {w:'travail',g:'مذكر',e:'ail'},
+ {w:'médaille',g:'مؤنثة',e:'aille'},
+ {w:'abeille',g:'مؤنثة',e:'eille'},
+ {w:'portail',g:'مذكر',e:'ail'}
+];
+const R=[{a:'مذكرة غالبا',pre:'الكلمات التي تنتهي بـ euil / eil / ail',post:'',t:'sun',k:-8,choices:['مذكرة غالبا','مؤنثة غالبا'],h:'النهايات euil وeil وail للمذكر غالبا.'},
+ {a:'مؤنثة غالبا',pre:'الكلمات التي تنتهي بـ euille / eille / aille',post:'',t:'medal',k:8,choices:['مؤنثة غالبا','مذكرة غالبا'],h:'النهايات euille وeille وaille للمؤنث غالبا.'}];
+const Q=[
+ {q:'أكمل: «un f___teuil»',
+  o:['fauteuil','fauteuille','fauteil','fauteille'],a:0,
+  why:'الكلمة الصحيحة هي «fauteuil».',
+  h:'fauteuil مذكرة وتنتهي بـ euil.'},
+ {q:'أي كلمة مؤنثة؟',
+  o:['une feuille','un soleil','un réveil','un conseil'],a:0,
+  why:'«une feuille» هي الكلمة المؤنثة.',
+  h:'feuille مؤنثة وتنتهي بـ euille.'},
+ {q:'أكمل: «une b___teille d’eau»',
+  o:['bouteille','bouteil','boutaille','bouteuille'],a:0,
+  why:'الكلمة الصحيحة هي «bouteille».',
+  h:'كلمة bouteille مؤنثة وتنتهي بـ eille.'},
+ {q:'أي كلمة تُكتب بـ «aille»؟',
+  o:['une médaille','un portail','un travail','un éventail'],a:0,
+  why:'«une médaille» تُكتب بـ aille.',
+  h:'médaille مؤنثة.'},
+ {q:'أي جملة صحيحة؟',
+  o:['L’écureuil mange une feuille.','L’écureuille mange une feuille.','L’écureuil mange un feuille.','L’écureuil mange une feuil.'],a:0,
+  why:'الجملة الصحيحة هي «L’écureuil mange une feuille.».',
+  h:'écureuil مذكر وfeuille مؤنثة.'},
+ {q:'أكمل: «Le soleil brille et l’___ille bourdonne.»',
+  o:['abeille','abeil','abeuille','abeile'],a:0,
+  why:'الكلمة الصحيحة هي «abeille».',
+  h:'النحلة مؤنثة وتنتهي بـ eille.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين euil وeuille. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى جنس كل كلمة.',false)}}
+
+/* 2: الاستكشاف */
+function rev(k){const s=st();s.rev[k]=1;
+ const w=WORDS[k];
+ s.msg='«'+w.w+'» كلمة '+w.g+' تنتهي بـ '+w.e+'.';
+ if(w.g=='مذكر')s.gm=1;else s.gf=1;
+ const done=Object.keys(s.rev).length==WORDS.length;
+ render();
+ if(done){S[2].done=1;nav();say('أحسنت! اكتشفت جنس كل كلمة ونهايتها. هيا نفسّرها.')}
+ else if(s.gm&&s.gf)say('لاحظ الفرق: المذكر ينتهي غالبا بـ euil / eil / ail، والمؤنث بـ euille / eille / aille.');}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+ else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
