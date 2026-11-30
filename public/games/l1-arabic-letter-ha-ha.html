@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حرفا الحاء والهاء (ح/هـ) – المستوى الأول ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.wordbtn{font-size:24px;padding:12px 6px}
+.letterbtn{font-size:40px;padding:8px 34px}
+.letterbtn.ha{background:var(--b);box-shadow:0 4px 0 #1e40af}
+.letterbtn.he{background:var(--o);box-shadow:0 4px 0 #c2410c}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='ha')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#2563eb" text-anchor="middle">ح</text><text x="60" y="88" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">الحاء</text>`;
+ if(t=='he')s+=`<text x="60" y="62" font-size="52" font-weight="bold" fill="#f97316" text-anchor="middle">هـ</text><text x="60" y="88" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">الهاء</text>`;
+ if(t=='milk')s+=`<path d="M42 30h36l-4 52a8 8 0 0 1-8 7H54a8 8 0 0 1-8-7z" fill="#fff" stroke="#94a3b8" stroke-width="3"/><path d="M44 44h32l-3 38a6 6 0 0 1-6 5H53a6 6 0 0 1-6-5z" fill="#e0f2fe"/>${L(74,14,86,44,'#f97316',5)}<text x="60" y="72" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">حليب</text>`;
+ if(t=='gift')s+=`<rect x="28" y="42" width="64" height="42" rx="4" fill="#ef4444"/><rect x="22" y="30" width="76" height="16" rx="4" fill="#dc2626"/><rect x="54" y="30" width="12" height="54" fill="#facc15"/><path d="M60 30c-14-14-26-2-14 6s14 0 14 0zm0 0c14-14 26-2 14 6s-14 0-14 0z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="60" y="74" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">هدية</text>`;
+ if(t=='moon')s+=`<circle cx="58" cy="50" r="30" fill="#facc15"/><circle cx="72" cy="44" r="26" fill="#f8fafc"/><circle cx="88" cy="24" r="3" fill="#facc15"/><circle cx="98" cy="40" r="2" fill="#facc15"/><text x="60" y="92" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">هلال</text>`;
+ if(t=='phone')s+=`<rect x="42" y="14" width="36" height="66" rx="8" fill="#334155"/><rect x="47" y="22" width="26" height="44" rx="3" fill="#bae6fd"/><circle cx="60" cy="73" r="3" fill="#e2e8f0"/><text x="60" y="48" font-size="16" font-weight="bold" fill="#2563eb" text-anchor="middle">هاتف</text>`;
+ if(t=='whale')s+=`<ellipse cx="58" cy="58" rx="38" ry="22" fill="#60a5fa"/><path d="M92 50l16-12-3 14 6 2-14 8z" fill="#60a5fa"/><ellipse cx="52" cy="66" rx="26" ry="10" fill="#dbeafe"/><circle cx="34" cy="52" r="4" fill="#1e293b"/>${L(60,32,54,20,'#38bdf8',3)}${L(64,32,66,18,'#38bdf8',3)}${L(68,32,76,20,'#38bdf8',3)}<text x="60" y="92" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">حوت</text>`;
+ if(t=='horse')s+=`<ellipse cx="56" cy="66" rx="30" ry="17" fill="#b45309"/><path d="M78 58q6-22 2-30l14-4q4 14-2 34z" fill="#b45309"/><ellipse cx="94" cy="22" rx="11" ry="8" fill="#b45309"/><path d="M86 16l4-8 4 8z" fill="#b45309"/><path d="M78 58q-2-16 4-26" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round"/>${L(34,80,34,94,'#78350f',5)}${L(48,82,48,94,'#78350f',5)}${L(64,82,64,94,'#78350f',5)}${L(78,80,78,94,'#78350f',5)}<path d="M28 60q-12 4-10 18" fill="none" stroke="#451a03" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="20" r="2.5" fill="#1e293b"/><text x="56" y="96" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">حصان</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الحروف. هيا نكتشف حرفي الحاء والهاء معاً!');
+ return `<div class="card c"><h1>حرفا الحاء والهاء (ح/هـ)</h1><p>أتعرّف على حرفي الحاء والهاء وأميّز بينهما.</p><div class="row">${pic('ha',-12)}${pic('he',12)}</div><p>حليب، حصان، حوت — هدية، هاتف، هلال</p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['في الصورة 1: كوب الحليب يبدأ بحرف الحاء',1],['في الصورة 1: كوب الحليب يبدأ بحرف الهاء',0],['في الصورة 2: الهدية تبدأ بحرف الهاء',1],['في الصورة 2: الهدية تبدأ بحرف الحاء',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذه صورة كوب حليب وصورة هدية جميلة. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('milk')}الصورة 1: كوب حليب</figure><figure>${pic('gift')}الصورة 2: هدية</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.m=s.m||[0,0,0,0,0,0];s.g=s.g||{};s.sel=s.sel??null;
+ say('اضغط على كلمة، ثم اضغط على الحرف الذي تبدأ به.');
+ const W=[['حليب','ha'],['حصان','ha'],['حوت','ha'],['هدية','he'],['هاتف','he'],['هلال','he']];
+ return `<div class="card"><h2>نستكشف</h2><p>كل كلمة تبدأ بحرف الحاء أو بحرف الهاء. اضغط على الكلمة، ثم على حرفها.</p><div class="grid3">${W.map((w,k)=>`<button class="opt wordbtn${s.m[k]?' ok':''}${s.sel===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="wSel(${k})">${w[0]}</button>`).join('')}</div><div class="row"><button class="letterbtn ha" onclick="wLet('ha')">ح</button><button class="letterbtn he" onclick="wLet('he')">هـ</button></div><div class="msg" id="msg">${s.msg||'اضغط على كلمة أولاً، ثم على حرفها.'}</div><p>جرّب بنفسك: ضع يدك أمام فمك وقل «حااا» ثم «هااا»، وستشعر بالفرق.</p><div class="row"><button onclick="snd('ha')">قل: حااا</button><button onclick="snd('he')">قل: هااا</button></div><div class="chips">${[['ha','الحاء: حليب، حصان، حوت'],['he','الهاء: هدية، هاتف، هلال']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('')}</div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجد الحرفين حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('ha',-12)}<p><b class="b">الحاء (ح)</b>: حرف مثل دائرة مفتوحة، بلا نقاط، وصوتها قوي من الحلق. نقرؤها: حااا. كلمة «حليب» تبدأ بها، وكلمة «حصان» أيضا، وكلمة «حوت».</p></div><div>${pic('he',14)}<p><b class="o">الهاء (هـ)</b>: حرف مثل دائرة صغيرة، وصوتها خفيف مثل النفس. نقرؤها: هااا. كلمة «هدية» تبدأ بها، وكلمة «هاتف» أيضا، وكلمة «هلال».</p></div><div>${pic('moon',-8)}<p><b class="r">انتبه!</b> الحاء بلا نقاط والهاء بلا نقاط، فانظر إلى الشكل والصوت.</p></div></div><h3>أين نجدهما حولنا؟</h3><div class="exp"><figure>${pic('milk',-10)}<figcaption>حليب في الصباح</figcaption></figure><figure>${pic('gift',10)}<figcaption>هدية في عيد الميلاد</figcaption></figure><figure>${pic('moon',-5)}<figcaption>هلال في السماء</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b>${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الحاء بلا نقاط والهاء بلا نقاط، فانظر إلى الشكل والصوت.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل حرفي الحاء والهاء.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الحاء صوتها قوي من الحلق، والهاء صوتها خفيف مثل النفس.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'قوي من الحلق',pre:'الحاء صوتها',post:'، ونقرؤها: حااا.',t:'ha',k:-8,choices:['قوي من الحلق','خفيف مثل النفس'],h:'الحاء صوتها قوي من الحلق.'},
+ {a:'خفيف مثل النفس',pre:'الهاء صوتها',post:'، ونقرؤها: هااا.',t:'he',k:8,choices:['خفيف مثل النفس','قوي من الحلق'],h:'الهاء صوتها خفيف مثل النفس.'}];
+const Q=[
+ {t:'ch',q:'أي حرف تبدأ به كلمة «حليب»؟',p:pic('milk'),o:['هـ','ح','خ','ع'],a:1,why:'كلمة «حليب» تبدأ بحرف الحاء.',h:'اسمع أول صوت في كلمة «حليب»: حااا.'},
+ {t:'ch',q:'أي حرف تبدأ به كلمة «هدية»؟',p:pic('gift'),o:['ح','هـ','خ','ع'],a:1,why:'كلمة «هدية» تبدأ بحرف الهاء.',h:'اسمع أول صوت في كلمة «هدية»: هااا.'},
+ {t:'ch',q:'أي كلمة تبدأ بحرف الحاء؟',o:['حصان','هاتف','هلال','هدية'],a:0,why:'كلمة «حصان» تبدأ بحرف الحاء، أما هاتف وهلال وهدية فتبدأ بحرف الهاء.',h:'الحاء صوتها قوي من الحلق.'},
+ {t:'ch',q:'أي كلمة تبدأ بحرف الهاء؟',o:['حليب','حصان','هلال','حوت'],a:2,why:'كلمة «هلال» تبدأ بحرف الهاء، أما حليب وحصان وحوت فتبدأ بحرف الحاء.',h:'الهاء صوتها خفيف مثل النفس.'},
+ {t:'ch',q:'ما الفرق بين الحاء والهاء؟',o:['الحاء صوتها قوي والهاء صوتها خفيف','الحاء لها نقطة','الهاء لها نقطة','لا فرق'],a:0,why:'الحاء صوتها قوي من الحلق، والهاء صوتها خفيف مثل النفس، وكلاهما بلا نقاط.',h:'ضع يدك أمام فمك وقل: حااا، هااا.'},
+ {t:'ch',q:'أي جملة فيها تعجب؟',o:['الحصان يجري','الحليب أبيض','الحوت كبير','ما أجمل الحصان!'],a:3,why:'جملة «ما أجمل الحصان!» فيها تعجب، لأنها تبدأ بـ«ما أجمل».',h:'عندما نتعجب نقول «ما أجمل» ثم اسم الشيء.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الصورتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: بأي حرف تبدأ هذه الكلمة؟',false)}}
+
+/* 2: الاستكشاف */
+const W2=[['حليب','ha'],['حصان','ha'],['حوت','ha'],['هدية','he'],['هاتف','he'],['هلال','he']];
+function wSel(k){const s=S[2];if(s.m[k])return;s.sel=k;s.msg='اخترت كلمة «'+W2[k][0]+'». الآن اضغط على حرفها: ح أم هـ؟';render()}
+function wLet(l){const s=S[2];
+ if(s.sel==null){say('اضغط أولاً على كلمة.',false);return}
+ const k=s.sel;
+ if(W2[k][1]==l){s.m[k]=1;s.sel=null;s.msg='صحيح! كلمة «'+W2[k][0]+'» تبدأ بحرف '+(l=='ha'?'الحاء':'الهاء')+'.';
+  if(s.m[0]&&s.m[1]&&s.m[2])s.g.ha=1;
+  if(s.m[3]&&s.m[4]&&s.m[5])s.g.he=1;
+  if(s.m.every(x=>x)){s.done=1;s.msg='أحسنت! وجدت كل الكلمات. هيا نفسّر ما اكتشفناه.';say('أحسنت! اكتشفت كلمات الحاء والهاء. هيا نفسّرها.')}
+  else say('صحيح! بقيت كلمات أخرى.')}
+ else{s.msg='ليست هذه. فكّر: هل صوتها قوي مثل «حااا» أم خفيف مثل «هااا»؟';say('فكّر مرة أخرى: هل صوتها قوي أم خفيف؟',false)}
+ render();nav()}
+function snd(l){const s=S[2];
+ s.msg=l=='ha'?'حااا! صوت قوي يخرج من الحلق.':'هااا! صوت خفيف مثل النفس.';
+ render()}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض ومعالجة البيانات (3) – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+table{border-collapse:collapse;margin:8px auto;font-size:17px}
+th,td{border:2px solid #bfdbfe;padding:6px 12px;text-align:center}
+th{background:#dbeafe;color:var(--b)}
+td.hot{background:#fee2e2;font-weight:bold;color:#7f1d1d}
+td.cold{background:#dbeafe;font-weight:bold;color:#1e3a8a}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* بيانات الدرس */
+const DAYS=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const TEMP=[22,24,26,25,23];
+const SUM=120,AVG=24,DIFF=4,SAT=28,NEWSUM=148;
+
+/* رسومات */
+function therm(v,h){
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="52" y="12" width="16" height="52" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><rect x="52" y="${64-Math.round(v*1.8)}" width="16" height="${Math.round(v*1.8)}" rx="8" fill="#ef4444"/><circle cx="60" cy="74" r="14" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/><text x="60" y="98" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">${v} درجة</text>${h?`<text x="60" y="10" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">${h}</text>`:''}</svg>`;
+}
+function pic(t,tilt=0,mark=false){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='d22')s+=`<text x="60" y="46" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">الاثنين</text><text x="60" y="74" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">؟ درجة</text>`;
+ if(t=='d26')s+=`<text x="60" y="46" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">الأربعاء</text><text x="60" y="74" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">؟ درجة</text>`;
+ if(t=='d23')s+=`<text x="60" y="46" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">الجمعة</text><text x="60" y="74" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">؟ درجة</text>`;
+ if(t=='sum')s+=`<text x="60" y="42" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">22 + 24 + 26</text><text x="60" y="64" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">+ 25 + 23</text><text x="60" y="88" font-size="16" font-weight="bold" fill="#16a34a" text-anchor="middle">= 120 درجة</text>`;
+ if(t=='avg')s+=`<text x="60" y="40" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">120 ÷ 5</text><text x="60" y="66" font-size="17" font-weight="bold" fill="#16a34a" text-anchor="middle">= 24 درجة</text><text x="60" y="88" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">المعدل</text>`;
+ if(t=='diff')s+=`<text x="60" y="40" font-size="17" font-weight="bold" fill="#2563eb" text-anchor="middle">26 - 22</text><text x="60" y="66" font-size="17" font-weight="bold" fill="#dc2626" text-anchor="middle">= 4 درجات</text><text x="60" y="88" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الفرق بين أحر يوم وأبرد يوم</text>`;
+ if(t=='sat')s+=`<text x="60" y="42" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">120 + 28</text><text x="60" y="66" font-size="16" font-weight="bold" fill="#16a34a" text-anchor="middle">= 148 درجة</text><text x="60" y="88" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">مجموع الأيام الستة</text>`;
+ if(t=='tbl')s+=`<text x="60" y="34" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">جدول الحرارة</text><text x="60" y="58" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">الاثنين 22 · الثلاثاء 24</text><text x="60" y="78" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">الأربعاء 26 · الخميس 25 · الجمعة 23</text>`;
+ if(t=='bars')s+=DAYS.map((d,k)=>`<rect x="${10+k*22}" y="${88-TEMP[k]*2.4}" width="16" height="${TEMP[k]*2.4}" fill="${k==2?'#ef4444':k==0?'#60a5fa':'#f97316'}"/><text x="${18+k*22}" y="98" font-size="8" font-weight="bold" fill="#1e293b" text-anchor="middle">${d.slice(0,3)}</text>`).join('');
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نقرأ درجات الحرارة ونعالجها معاً!');
+ return `<div class="card c"><h1>عرض ومعالجة البيانات (3)</h1><p>سنقرأ بيانات درجات الحرارة في جدول، ثم نجد المجموع والمعدل ونقارن بين القيم.</p><div class="row">${pic('tbl',-12)}${pic('bars',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الجدول. ماذا تلاحظ؟');
+ const o=[['في الجدول: أحر يوم هو الأربعاء بـ 26 درجة',1],['في الجدول: أحر يوم هو الاثنين بـ 22 درجة',0],['في الجدول: أبرد يوم هو الاثنين بـ 22 درجة',1],['في الجدول: أبرد يوم هو الجمعة بـ 23 درجة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>سجّلنا درجة الحرارة كل يوم من الاثنين إلى الجمعة. اضغط على كل ملاحظة صحيحة.</p><table><tr><th>اليوم</th>${DAYS.map(d=>`<th>${d}</th>`).join('')}</tr><tr><th>الحرارة</th>${TEMP.map((t,k)=>`<td class="${k==2?'hot':k==0?'cold':''}">${t}°</td>`).join('')}</tr></table><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.sat=s.sat??24;s.g=s.g||{};say('اضغط على كل عمود لتعرف حرارة يومه، وحرّك المنزلق لحرارة يوم السبت.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذا مخطط أعمدة لدرجات الحرارة. اضغط على كل عمود، ثم جرّب منزلق يوم السبت.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.hot?' ok':''}${s.info=='hot'?' sel':''}" onclick="grp('hot')" style="font-size:22px;font-weight:bold">أحر يوم</button><div class="cap">الأربعاء 26 درجة</div></div><div><button class="pc${s.clicked.cold?' ok':''}${s.info=='cold'?' sel':''}" onclick="grp('cold')" style="font-size:22px;font-weight:bold">أبرد يوم</button><div class="cap">الاثنين 22 درجة</div></div><div><button class="pc${s.clicked.mid?' ok':''}${s.info=='mid'?' sel':''}" onclick="grp('mid')" style="font-size:22px;font-weight:bold">يوم وسط</button><div class="cap">الخميس 25 درجة</div></div></div><p>حرارة يوم السبت: <b id="vb">${s.sat} درجة</b></p><input id="rg" type="range" min="20" max="30" step="1" value="${s.sat}" dir="ltr" aria-label="حرارة يوم السبت"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم لاحظ أين نجد البيانات حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('sum',-12)}<p><b class="b">المجموع</b>: نجمع كل القيم: 22 + 24 + 26 + 25 + 23 = 120 درجة.</p></div><div>${pic('avg',14)}<p><b class="o">المعدل</b>: نقسم المجموع على عدد القيم: 120 ÷ 5 = 24 درجة.</p></div><div>${pic('diff',-8)}<p><b class="r">الفرق</b>: نطرح أصغر قيمة من أكبر قيمة: 26 - 22 = 4 درجات.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${therm(26,'أحر يوم')}<figcaption>حرارة يوم حار</figcaption></figure><figure>${therm(22,'أبرد يوم')}<figcaption>حرارة يوم بارد</figcaption></figure><figure>${pic('sat',-5)}<figcaption>إضافة يوم جديد</figcaption></figure></div><p class="tip">قد يكون المعدل عدداً عشرياً، مثلاً: (22 + 23) ÷ 2 = 22,5 درجة.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: المعدل = المجموع ÷ عدد القيم.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل معالجة البيانات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المعدل = المجموع ÷ عدد القيم، والفرق = أكبر قيمة - أصغر قيمة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'المجموع ÷ عدد القيم',pre:'المعدل يساوي',post:'',t:'avg',k:-8,choices:['المجموع ÷ عدد القيم','المجموع × عدد القيم'],h:'نقسم المجموع على عدد القيم.'},
+ {a:'أكبر قيمة - أصغر قيمة',pre:'الفرق بين القيم يساوي',post:'',t:'diff',k:8,choices:['أكبر قيمة - أصغر قيمة','أكبر قيمة + أصغر قيمة'],h:'نطرح أصغر قيمة من أكبر قيمة.'}];
+const Q=[
+ {t:'ch',q:'ما أحر يوم: الاثنين 22، الثلاثاء 24، الأربعاء 26، الخميس 25، الجمعة 23؟',p:therm(26,'أحر يوم'),o:['الاثنين','الثلاثاء','الأربعاء','الخميس'],a:2,why:'الأربعاء حرارته 26 درجة، وهي أكبر قيمة.',h:'ابحث عن أكبر عدد في الجدول.'},
+ {t:'ch',q:'ما أبرد يوم: الاثنين 22، الثلاثاء 24، الأربعاء 26، الخميس 25، الجمعة 23؟',p:therm(22,'أبرد يوم'),o:['الاثنين','الجمعة','الثلاثاء','الخميس'],a:0,why:'الاثنين حرارته 22 درجة، وهي أصغر قيمة.',h:'ابحث عن أصغر عدد في الجدول.'},
+ {t:'mt',q:'اضغط على بطاقة اليوم، ثم على درجة حرارته المناسبة.',it:[['d22',20],['d26',-25],['d23',10]],W:['22 درجة','26 درجة','23 درجة'],ws:[1,2,0],why:'الاثنين 22 درجة، والأربعاء 26 درجة، والجمعة 23 درجة.',h:'راجع الجدول: الاثنين 22، الأربعاء 26، الجمعة 23.'},
+ {t:'ch',q:'ما الفرق بين أحر يوم وأبرد يوم؟',p:pic('diff'),o:['2','4','6','3'],a:1,why:'26 - 22 = 4 درجات.',h:'اطرح أصغر قيمة من أكبر قيمة.'},
+ {t:'sl',q:'حرّك المنزلق حتى تجد معدل درجة الحرارة في الأيام الخمسة، ثم اضغط «تحقق».',min:20,max:30,step:1,def:20,target:24,show:v=>v+' درجة',why:'المجموع 120، و120 ÷ 5 = 24 درجة.',h:'المجموع 120، اقسمه على 5.'},
+ {t:'ch',q:'إذا كانت حرارة السبت 28 درجة، فما مجموع الأيام الستة؟',p:pic('sat'),o:['148 درجة','138 درجة','128 درجة','158 درجة'],a:0,why:'120 + 28 = 148 درجة.',h:'أضف 28 إلى مجموع الأيام الخمسة 120.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أحر يوم وأبرد يوم. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى الجدول: أي قيمة هي الأكبر؟ وأيها الأصغر؟',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2],c=s.clicked;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ DAYS.forEach((d,k)=>{const h=TEMP[k]*5.2,y=200-h;
+  g+=`<rect x="${20+k*66}" y="${y}" width="46" height="${h}" rx="4" fill="${k==2?'#ef4444':k==0?'#60a5fa':'#f97316'}" ${s.info&&((k==2&&s.info=='hot')||(k==0&&s.info=='cold')||(k==3&&s.info=='mid'))?'stroke="#1e293b" stroke-width="3"':''}/>`;
+  g+=`<text x="${43+k*66}" y="${y-6}" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">${TEMP[k]}°</text>`;
+  g+=`<text x="${43+k*66}" y="222" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">${d}</text>`});
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='hot')parts.push('أحر يوم: الأربعاء 26 درجة');
+ if(s.info=='cold')parts.push('أبرد يوم: الاثنين 22 درجة');
+ if(s.info=='mid')parts.push('الخميس 25 درجة، قريب من المعدل 24');
+ if(s.t)parts.push('إذا كانت حرارة السبت '+s.sat+' درجة، فالمجموع الجديد = '+(SUM+s.sat)+' درجة');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل عمود لتعرف حرارة يومه، وحرّك المنزلق لحرارة يوم السبت.';
+ $('#vb').textContent=s.sat+' درجة';
+ if(c.hot||c.cold||c.mid)s.g.ext=1;if(c.hot&&c.cold)s.g.minmax=1;if(s.t)s.g.sat=1;
+ $('#chips').innerHTML=[['ext','كل عمود يمثل يوماً'],['minmax','الأربعاء أحر يوم والاثنين أبرد يوم'],['sat','إضافة يوم تغيّر المجموع']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.ext&&s.g.minmax&&s.g.sat){s.done=1;nav();say('أحسنت! اكتشفت أحر يوم وأبرد يوم. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.sat=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر درجة الحرارة المناسبة لهذا اليوم.')}
+function pW(w){const s=st(),q=Q[2];
+ if(s.si==null){say('اضغط أولاً على بطاقة يوم.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الدرجة. تلميح: '+q.h}}
+ render()}
+hooks[9]=()=>{const s=S[9],q=Q[4],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[4];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

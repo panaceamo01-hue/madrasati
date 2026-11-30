@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنواع المثلثات – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* رسومات */
+function tick(a,b,sz=5){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),nx=-dy/l*sz,ny=dx/l*sz;return `<line x1="${mx-nx}" y1="${my-ny}" x2="${mx+nx}" y2="${my+ny}" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>`}
+function triPts(t){
+ if(t=='eq')return [[60,8],[14,88],[106,88]];
+ if(t=='iso')return [[60,8],[26,88],[94,88]];
+ if(t=='scl')return [[60,8],[10,88],[106,88]];
+ return null;
+}
+function pic(t,tilt=0,mark=false){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ const P=triPts(t)||(t=='ang'?triPts('eq'):t=='perim'?triPts('scl'):null);
+ if(P){const pts=P.map(p=>p.join(',')).join(' ');
+  s+=`<polygon points="${pts}" fill="#dbeafe" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>`;
+  if(t=='eq'||t=='ang')s+=tick(P[0],P[1])+tick(P[1],P[2])+tick(P[2],P[0]);
+  if(t=='iso')s+=tick(P[0],P[1])+tick(P[2],P[0]);
+ }
+ if(t=='ang'){s+=`<text x="60" y="34" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">60°</text><text x="30" y="82" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">70°</text><text x="90" y="82" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">50°</text>`}
+ if(t=='perim'){s+=`<text x="26" y="52" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">3 سم</text><text x="94" y="52" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">4 سم</text><text x="60" y="98" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">5 سم</text>`}
+ if(t=='tent'){const Q=triPts('eq');s+=`<polygon points="${Q.map(p=>p.join(',')).join(' ')}" fill="#fde68a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/><polygon points="52,88 68,88 60,66" fill="#92400e"/><line x1="8" y1="90" x2="112" y2="90" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>`}
+ if(t=='roof'){s+=`<polygon points="60,8 12,48 108,48" fill="#f97316" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="48" width="68" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><rect x="52" y="64" width="16" height="24" fill="#92400e"/>`}
+ if(t=='sail'){s+=`<polygon points="58,8 58,68 96,68" fill="#fff" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/><line x1="58" y1="8" x2="58" y2="70" stroke="#1e293b" stroke-width="3"/><path d="M20 70h80l-10 16H30z" fill="#b45309"/>`}
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف أنواع المثلثات معاً!');
+ return `<div class="card c"><h1>أنواع المثلثات</h1><p>سنلاحظ ونجرّب ونكتشف أنواع المثلثات حسب أضلاعها، ومجموع زواياها.</p><div class="row">${pic('tent',-15)}${pic('eq',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['في الصورة 1: الخيمة على شكل مثلث',1],['في الصورة 1: الخيمة على شكل مربع',0],['في الصورة 2: مجموع زوايا المثلث 180 درجة',1],['في الصورة 2: مجموع زوايا المثلث 360 درجة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذه خيمة على شكل مثلث، وهذا مثلث زواياه 60 درجة و70 درجة و50 درجة. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('tent')}الصورة 1</figure><figure>${pic('ang')}الصورة 2</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.type=s.type||'eq';s.a=s.a??60;s.g=s.g||{};say('اضغط على كل نوع لترى شكله، وحرّك المنزلق لتغيّر الزاوية العلوية.');
+ return `<div class="card"><h2>نستكشف</h2><p>للمثلث ثلاثة أنواع حسب أضلاعه. اضغط على كل نوع، ثم جرّب منزلق الزاوية العلوية.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.eq?' ok':''}${s.type=='eq'?' sel':''}" onclick="grp('eq')">${pic('eq')}</button><div class="cap">متساوي الأضلاع</div></div><div><button class="pc${s.clicked.iso?' ok':''}${s.type=='iso'?' sel':''}" onclick="grp('iso')">${pic('iso')}</button><div class="cap">متساوي الساقين</div></div><div><button class="pc${s.clicked.scl?' ok':''}${s.type=='scl'?' sel':''}" onclick="grp('scl')">${pic('scl')}</button><div class="cap">مختلف الأضلاع</div></div></div><p>الزاوية العلوية: <b id="vb">${s.a}°</b></p><input id="rg" type="range" min="30" max="100" step="10" value="${s.a}" dir="ltr" aria-label="الزاوية العلوية"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('eq',-12)}<p><b class="b">الأنواع</b>: متساوي الأضلاع أضلاعه الثلاثة متساوية، ومتساوي الساقين ضلعان متساويان فقط، ومختلف الأضلاع كل أضلاعه مختلفة.</p></div><div>${pic('ang',14)}<p><b class="o">مجموع الزوايا</b>: مجموع زوايا أي مثلث يساوي 180 درجة مهما كان شكله.</p></div><div>${pic('perim',-8)}<p><b class="r">المحيط</b>: محيط المثلث هو مجموع أطوال أضلاعه الثلاثة.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('tent',-10)}<figcaption>خيمة على شكل مثلث</figcaption></figure><figure>${pic('roof',10)}<figcaption>سقف البيت مثلث</figcaption></figure><figure>${pic('sail',-5)}<figcaption>شراع القارب مثلث</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: انظر إلى الأضلاع أولا: هل هي متساوية؟</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المثلثات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">مجموع زوايا المثلث 180 درجة، ومحيطه مجموع أطوال أضلاعه الثلاثة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'180 درجة',pre:'مجموع زوايا أي مثلث يساوي',post:'',t:'ang',k:-8,choices:['180 درجة','360 درجة'],h:'اجمع الزوايا الثلاث: المجموع دائماً 180 درجة.'},
+ {a:'ثلاثة أنواع',pre:'للمثلث حسب أضلاعه',post:'',t:'eq',k:8,choices:['ثلاثة أنواع','نوع واحد'],h:'متساوي الأضلاع، ومتساوي الساقين، ومختلف الأضلاع.'}];
+const Q=[
+ {t:'img',q:'اضغط على الصورة التي فيها مثلث متساوي الأضلاع.',o:[['iso',25],['scl',-18],['eq',8]],a:2,why:'المثلث متساوي الأضلاع أضلاعه الثلاثة متساوية.',h:'ابحث عن العلامات الحمراء على الأضلاع الثلاثة.'},
+ {t:'ch',q:'مثلث أضلاعه الثلاثة متساوية، ما اسمه؟',o:['مختلف الأضلاع','متساوي الساقين','متساوي الأضلاع'],a:2,why:'الأضلاع الثلاثة متساوية، فهو متساوي الأضلاع.',h:'تذكّر: متساوي الأضلاع يعني الأضلاع الثلاثة متساوية.'},
+ {t:'ch',q:'مثلث زاويتاه 60° و70°، ما قياس الزاوية الثالثة؟',p:pic('ang'),o:['60°','50°','70°'],a:1,why:'180 - 60 - 70 = 50 درجة.',h:'اطرح مجموع الزاويتين من 180.'},
+ {t:'mt',q:'اضغط على صورة، ثم على الاسم المناسب لها.',it:[['eq',20],['iso',-25],['scl',10]],W:['متساوي الأضلاع','متساوي الساقين','مختلف الأضلاع'],ws:[2,0,1],why:'انظر إلى الأضلاع: هل هي متساوية؟',h:'ابحث عن العلامات الحمراء على الأضلاع.'},
+ {t:'sl',q:'حرّك المنزلق حتى تجد محيط مثلث أطوال أضلاعه 3 سم و4 سم و5 سم، ثم اضغط «تحقق».',min:0,max:20,step:1,def:6,target:12,show:v=>v+' سم',why:'المحيط = 3 + 4 + 5 = 12 سم.',h:'المحيط هو مجموع أطوال الأضلاع الثلاثة.'},
+ {t:'ch',q:'مثلث فيه ضلعان متساويان فقط، ما نوعه؟',o:['متساوي الأضلاع','مختلف الأضلاع','متساوي الساقين'],a:2,why:'ضلعان متساويان فقط يعني متساوي الساقين.',h:'الساقان هما الضلعان المتساويان.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الصورتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: عدّ أضلاع الشكل في الصورة الأولى، واجمع زوايا المثلث في الصورة الثانية.',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.type=k;render()}
+function exDraw(){const s=S[2];
+ const T={eq:[[180,25],[95,195],[265,195]],iso:[[180,25],[115,195],[245,195]],scl:[[180,25],[70,195],[290,195]]};
+ const P=T[s.type||'eq'];
+ const C=110-s.a;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#dbeafe" stroke="#2563eb" stroke-width="5" stroke-linejoin="round"/>`;
+ if(s.type=='eq')g+=tick(P[0],P[1],8)+tick(P[1],P[2],8)+tick(P[2],P[0],8);
+ if(s.type=='iso')g+=tick(P[0],P[1],8)+tick(P[2],P[0],8);
+ g+=`<text x="180" y="62" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">${s.a}°</text>`;
+ g+=`<text x="115" y="222" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">70°</text>`;
+ g+=`<text x="245" y="222" font-size="16" font-weight="bold" fill="#dc2626" text-anchor="middle">${fmt(C)}°</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.type=='eq')parts.push('متساوي الأضلاع: الأضلاع الثلاثة متساوية');
+ if(s.type=='iso')parts.push('متساوي الساقين: ضلعان متساويان فقط');
+ if(s.type=='scl')parts.push('مختلف الأضلاع: كل الأضلاع مختلفة');
+ if(s.t)parts.push(s.a+'° + 70° + '+fmt(C)+'° = 180°');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل نوع لترى شكله، وحرّك المنزلق لتغيّر الزاوية العلوية.';
+ $('#vb').textContent=s.a+'°';
+ if(s.clicked.eq)s.g.eq=1;if(s.clicked.iso)s.g.iso=1;if(s.clicked.scl)s.g.scl=1;if(s.t)s.g.sum=1;
+ $('#chips').innerHTML=[['eq','متساوي الأضلاع'],['iso','متساوي الساقين'],['scl','مختلف الأضلاع'],['sum','مجموع الزوايا 180°']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.eq&&s.g.iso&&s.g.scl&&s.g.sum){s.done=1;nav();say('أحسنت! اكتشفت أنواع المثلثات. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.a=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر الاسم المناسب لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[3];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الكلمة. تلميح: '+q.h}}
+ render()}
+hooks[9]=()=>{const s=S[9],q=Q[4],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[4];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

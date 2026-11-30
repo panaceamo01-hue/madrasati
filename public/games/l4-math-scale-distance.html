@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المسافة على التصميم – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='house')s+=`<rect x="30" y="45" width="60" height="38" fill="#fde68a" stroke="#92400e" stroke-width="2"/><path d="M25 48L60 22l35 26z" fill="#f97316" stroke="#92400e" stroke-width="2"/><rect x="52" y="60" width="16" height="23" fill="#7c3aed"/><text x="60" y="95" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">البيت الحقيقي</text>`;
+ if(t=='plan')s+=`<rect x="25" y="30" width="70" height="42" fill="#fff" stroke="#2563eb" stroke-width="3"/><line x1="60" y1="30" x2="60" y2="72" stroke="#2563eb" stroke-width="2"/><rect x="52" y="55" width="14" height="17" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="60" y="90" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">تصميم البيت</text>`;
+ if(t=='scale')s+=`<text x="60" y="38" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">1 سم = 50 م</text><line x1="15" y1="58" x2="105" y2="58" stroke="#f97316" stroke-width="4" stroke-linecap="round"/><line x1="15" y1="50" x2="15" y2="66" stroke="#f97316" stroke-width="3"/><line x1="105" y1="50" x2="105" y2="66" stroke="#f97316" stroke-width="3"/><text x="60" y="82" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">سلم التصميم</text>`;
+ if(t=='map')s+=`<rect x="12" y="14" width="96" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M12 55 Q40 40 60 55 T108 50" fill="none" stroke="#2563eb" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="#f97316"/><circle cx="92" cy="66" r="6" fill="#7c3aed"/><text x="60" y="95" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">خريطة</text>`;
+ if(t=='room')s+=`<rect x="25" y="28" width="70" height="44" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="60" y="54" font-size="15" font-weight="bold" fill="#92400e" text-anchor="middle">غرفة</text><text x="60" y="90" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">طولها الحقيقي 4 أمتار</text>`;
+ if(t=='plan4'||t=='plan8'||t=='plan2'){const n=t=='plan4'?4:t=='plan8'?8:2;const w=n*10;
+  s+=`<rect x="15" y="30" width="90" height="40" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="${60-w/2}" y="44" width="${w}" height="12" fill="#f97316"/><text x="60" y="38" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">${fmt(n)} سم على التصميم</text><text x="60" y="86" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">السلم: 1 سم = 50 سم</text>`;}
+ if(t=='mul')s+=`<text x="60" y="42" font-size="17" font-weight="bold" fill="#16a34a" text-anchor="middle">6 × 2 = 12 كم</text><text x="60" y="66" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">نضرب لنعرف الحقيقة</text>`;
+ if(t=='div')s+=`<text x="60" y="42" font-size="17" font-weight="bold" fill="#f97316" text-anchor="middle">400 ÷ 50 = 8</text><text x="60" y="66" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">نقسم لنرسم التصميم</text>`;
+ if(t=='school')s+=`<rect x="28" y="40" width="64" height="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="52" y="56" width="16" height="18" fill="#f97316"/><text x="60" y="90" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">مخطط المدرسة</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف المسافة على التصميم معاً!');
+ return `<div class="card c"><h1>المسافة على التصميم</h1><p>سنتعلم سلم التصميم: كيف نجد المسافة الحقيقية من التصميم، وكيف نرسم مسافة حقيقية على التصميم.</p><div class="row">${pic('house',-12)}${pic('plan',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['الغرفة على التصميم أصغر بكثير من الغرفة الحقيقية',1],['طول الغرفة الحقيقي 4 سنتمترات',0],['كل سنتمتر على التصميم يمثل 1 متر في الحقيقة',1],['التصميم بنفس حجم البيت الحقيقي',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>رسم يوسف تصميم بيته على ورقة. طول الغرفة على التصميم 4 سنتمترات، وطولها الحقيقي 4 أمتار. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('plan')}التصميم على الورقة</figure><figure>${pic('house')}البيت الحقيقي</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.cm=s.cm??4;s.g=s.g||{};say('اضغط على كل بطاقة، وحرّك المنزلق لتغيّر المسافة على التصميم.');
+ return `<div class="card"><h2>نستكشف</h2><p>سلم هذا التصميم: كل 1 سنتمتر يمثل 50 مترا. حرّك المنزلق ولاحظ كيف تتغير المسافة الحقيقية.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.s?' ok':''}${s.info=='s'?' sel':''}" onclick="grp('s')" style="font-size:20px;font-weight:bold">1 سم = 50 م</button><div class="cap">سلم التصميم</div></div><div><button class="pc${s.clicked.m?' ok':''}${s.info=='m'?' sel':''}" onclick="grp('m')" style="font-size:20px;font-weight:bold">6 × 2 = 12 كم</button><div class="cap">المسافة الحقيقية</div></div><div><button class="pc${s.clicked.d?' ok':''}${s.info=='d'?' sel':''}" onclick="grp('d')" style="font-size:20px;font-weight:bold">400 ÷ 50 = 8</button><div class="cap">المسافة على التصميم</div></div></div><p>المسافة على التصميم: <b id="vc">${fmt(s.cm)} سم</b></p><input id="rg" type="range" min="1" max="8" step="1" value="${s.cm}" dir="ltr" aria-label="المسافة على التصميم"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجد سلم التصميم حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('scale',-12)}<p><b class="b">سلم التصميم</b>: يخبرنا بما يمثله كل سنتمتر على التصميم في الحقيقة. مثال: 1 سم = 50 م، فمسافة 4 سم تمثل 4 × 50 = 200 متر حقيقية.</p></div><div>${pic('mul',14)}<p><b class="o">المسافة الحقيقية</b>: نضرب المسافة على التصميم في ما يمثله السنتمتر الواحد. مثال: 6 × 2 = 12 كيلومترا.</p></div><div>${pic('div',-8)}<p><b class="r">المسافة على التصميم</b>: نقسم المسافة الحقيقية على قيمة السنتمتر الواحد. مثال: غرفة طولها 400 سم بسلم 1 سم = 50 سم، فطولها على التصميم 400 ÷ 50 = 8 سنتمترات.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('map',-10)}<figcaption>خريطة الطريق</figcaption></figure><figure>${pic('plan',10)}<figcaption>تصميم البيت</figcaption></figure><figure>${pic('school',-5)}<figcaption>مخطط المدرسة</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: اضرب المسافة على التصميم في قيمة السنتمتر الواحد.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المسافة على التصميم.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">لإيجاد المسافة الحقيقية نضرب، ولإيجاد المسافة على التصميم نقسم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'نضرب',pre:'لإيجاد المسافة الحقيقية',post:'المسافة على التصميم في قيمة السنتمتر الواحد.',t:'mul',k:-8,choices:['نضرب','نقسم'],h:'لإيجاد الحقيقة نضرب.'},
+ {a:'نقسم',pre:'لإيجاد المسافة على التصميم',post:'المسافة الحقيقية على قيمة السنتمتر الواحد.',t:'div',k:8,choices:['نقسم','نضرب'],h:'لإيجاد التصميم نقسم.'}];
+const Q=[
+ {t:'ch',q:'على تصميم 1 سنتمتر يمثل 10 أمتار، كم تمثل 5 سنتمترات؟',p:pic('scale'),o:['15 مترا','50 مترا','5 أمتار','100 متر'],a:1,why:'5 × 10 = 50 مترا.',h:'اضرب 5 في 10.'},
+ {t:'ch',q:'على خريطة 1 سنتمتر يمثل 100 متر، كم تمثل 3 سنتمترات؟',p:pic('map'),o:['300 متر','103 أمتار','30 مترا','1000 متر'],a:0,why:'3 × 100 = 300 متر.',h:'اضرب 3 في 100.'},
+ {t:'mt',q:'اضغط على صورة، ثم على الطول الحقيقي المناسب لها. السلم: 1 سم = 50 سم.',it:[['plan4',20],['plan8',-25],['plan2',10]],W:['2 أمتار','4 أمتار','1 متر'],ws:[2,0,1],why:'4 سم × 50 = 200 سم، أي متران. 8 سم × 50 = 400 سم، أي 4 أمتار. 2 سم × 50 = 100 سم، أي متر واحد.',h:'اضرب عدد السنتمترات في 50 ثم حوّل إلى الأمتار.'},
+ {t:'sl',q:'على خريطة 1 سنتمتر يمثل كيلومترين. حرّك المنزلق حتى تجد كم تمثل 6 سنتمترات، ثم اضغط «تحقق».',min:0,max:20,step:1,def:6,target:12,show:v=>v+' كم',why:'6 × 2 = 12 كم.',h:'اضرب 6 في 2.'},
+ {t:'ch',q:'سلم التصميم 1:100، وطول غرفة على التصميم 4 سنتمترات. ما طولها الحقيقي؟',p:pic('room'),o:['4 أمتار','40 سنتمترا','400 سنتمتر','1 متر'],a:0,why:'4 × 100 = 400 سنتمتر، أي 4 أمتار.',h:'4 × 100 = 400 سنتمتر، أي 4 أمتار.'},
+ {t:'ch',q:'على خريطة 1 سنتمتر يمثل 500 متر، كم تمثل 2,5 سنتمتر؟',p:pic('map'),o:['1250 مترا','502,5 متر','1000 متر','750 مترا'],a:0,why:'2,5 × 500 = 1250 مترا.',h:'2,5 × 500 = 1250.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن التصميم أصغر من الحقيقة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل التصميم بنفس حجم البيت؟',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2],c=s.clicked;
+ const cm=s.cm,real=cm*50;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<rect x="20" y="30" width="320" height="110" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>`;
+ g+=`<path d="M20 100 Q90 70 180 95 T340 85" fill="none" stroke="#2563eb" stroke-width="4"/>`;
+ g+=`<circle cx="40" cy="86" r="7" fill="#f97316"/><circle cx="320" cy="86" r="7" fill="#7c3aed"/>`;
+ const x1=40,x2=40+cm*35;
+ g+=`<line x1="${x1}" y1="165" x2="${x2}" y2="165" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>`;
+ for(let k=0;k<=cm;k++){g+=`<line x1="${x1+k*35}" y1="158" x2="${x1+k*35}" y2="172" stroke="#f97316" stroke-width="3"/>`}
+ g+=`<text x="180" y="200" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">${fmt(cm)} سم على التصميم = ${real} مترا في الحقيقة</text>`;
+ g+=`<text x="180" y="222" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle">${fmt(cm)} × 50 = ${real}</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='s')parts.push('سلم التصميم: كل 1 سم يمثل 50 مترا');
+ if(s.info=='m')parts.push('المسافة الحقيقية: نضرب المسافة على التصميم في 50');
+ if(s.info=='d')parts.push('المسافة على التصميم: نقسم المسافة الحقيقية على 50');
+ if(s.t)parts.push(fmt(cm)+' سم × 50 = '+real+' مترا');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل بطاقة، وحرّك المنزلق لتغيّر المسافة على التصميم.';
+ $('#vc').textContent=fmt(cm)+' سم';
+ if(c.s||c.m||c.d)s.g.card=1;if(s.t)s.g.sl=1;if(c.s&&c.m&&c.d)s.g.all=1;
+ $('#chips').innerHTML=[['card','سلم التصميم يخبرنا بقيمة السنتمتر'],['sl','كلما زادت السنتمترات زادت الحقيقة'],['all','للحقيقة نضرب، وللتصميم نقسم']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.card&&s.g.sl&&s.g.all){s.done=1;nav();say('أحسنت! اكتشفت سلم التصميم. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.cm=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر الطول الحقيقي المناسب لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[2];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الكلمة. تلميح: '+q.h}}
+ render()}
+hooks[8]=()=>{const s=S[8],q=Q[3],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[3];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

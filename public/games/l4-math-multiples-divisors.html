@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المضاعفات والقواسم – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='jumps'){
+  s+=`<line x1="10" y1="70" x2="112" y2="70" stroke="#64748b" stroke-width="3"/>`;
+  [0,6,12,18,24,30].forEach((n,k)=>{const x=10+n*3.4;s+=`<circle cx="${x}" cy="70" r="4" fill="#2563eb"/><text x="${x}" y="88" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">${n}</text>`});
+  [6,12,18,24].forEach(n=>{const x0=10+(n-6)*3.4,x1=10+n*3.4;s+=`<path d="M${x0} 66 Q${(x0+x1)/2} 34 ${x1} 66" fill="none" stroke="#f97316" stroke-width="3"/>`});
+  s+=`<text x="60" y="20" font-size="12" font-weight="bold" fill="#f97316" text-anchor="middle">قفزات من 6</text>`;
+ }
+ if(t=='beads'){
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++)s+=`<circle cx="${34+c*26}" cy="${26+r*18}" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>`;
+  s+=`<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">12 حبة: 4 صفوف × 3 حبات</text>`;
+ }
+ if(t=='bells'){
+  s+=`<path d="M30 30a14 14 0 0 1 28 0v8h-28z" fill="#facc15" stroke="#b45309" stroke-width="2"/><circle cx="44" cy="46" r="4" fill="#b45309"/><text x="44" y="66" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">كل 4 دقائق</text>`;
+  s+=`<path d="M66 30a14 14 0 0 1 28 0v8H66z" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/><circle cx="80" cy="46" r="4" fill="#1e40af"/><text x="80" y="66" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">كل 6 دقائق</text>`;
+  s+=`<text x="60" y="86" font-size="11" font-weight="bold" fill="#16a34a" text-anchor="middle">يرنان معا بعد 12 دقيقة</text>`;
+ }
+ if(t=='mult6'){
+  s+=[6,12,18,24,30,36].map((n,k)=>`<rect x="${8+(k%3)*38}" y="${18+Math.floor(k/3)*34}" width="34" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="${25+(k%3)*38}" y="${38+Math.floor(k/3)*34}" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">${n}</text>`).join('');
+ }
+ if(t=='div12'){
+  s+=[1,2,3,4,6,12].map((n,k)=>`<rect x="${8+(k%3)*38}" y="${18+Math.floor(k/3)*34}" width="34" height="28" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="${25+(k%3)*38}" y="${38+Math.floor(k/3)*34}" font-size="14" font-weight="bold" fill="#16a34a" text-anchor="middle">${n}</text>`).join('');
+ }
+ if(t=='eggs'){
+  for(let r=0;r<2;r++)for(let c=0;c<3;c++)s+=`<ellipse cx="${30+c*30}" cy="${38+r*26}" rx="12" ry="15" fill="#fff" stroke="#b45309" stroke-width="2"/>`;
+  s+=`<text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">علبة بيض: 6 في كل علبة</text>`;
+ }
+ if(/^\d+$/.test(t))s+=`<text x="60" y="56" font-size="20" font-weight="bold" fill="#2563eb" text-anchor="middle">${t}</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف المضاعفات والقواسم معاً!');
+ return `<div class="card c"><h1>المضاعفات والقواسم</h1><p>سنتعلم كيف نجد مضاعفات عدد وقواسمه، ونميّز بينهما، ونكتشف المضاعف المشترك.</p><div class="row">${pic('jumps',-15)}${pic('beads',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['القفزات 6، 12، 18، 24 كلها مضاعفات للعدد 6',1],['القفزات 6، 12، 18، 24 كلها قواسم للعدد 6',0],['12 حبة تتوزع في 4 صفوف متساوية، 3 حبات في كل صف',1],['12 حبة لا يمكن توزيعها في صفوف متساوية',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>طفل يقفز على الأعداد 6، 12، 18، 24، وطفلة عندها 12 حبة تريد توزيعها في صفوف متساوية. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('jumps')}الصورة 1: القفزات</figure><figure>${pic('beads')}الصورة 2: الحبات</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.j=s.j||0;s.dv=s.dv||[];s.w=s.w||[];say('اقفز 6 في كل مرة لتبني مضاعفات العدد 6، ثم اضغط على قواسم العدد 12.');
+ const mults=[6,12,18,24,30,36];
+ return `<div class="card"><h2>نستكشف</h2><p>اضغط «اقفز 6» لتتقدم على خط الأعداد، ولاحظ الأعداد التي تقف عليها. ثم اضغط على كل عدد يقسم 12 دون باق.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="row"><button onclick="jump6()" ${s.j>=6?'disabled':''}>اقفز 6 🐸</button></div><p class="c">مضاعفات 6 التي وجدتها: <b class="b">${mults.slice(0,s.j).join('، ')||'—'}</b></p><p class="c">قواسم 12: اضغط على الأعداد الصحيحة</p><div class="chips">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="chip${s.dv.includes(n)?' on':''}" ${s.dv.includes(n)||s.w.includes(n)?'disabled':''} onclick="pickDiv(${n})" style="${s.w.includes(n)?'border-color:#dc2626;background:#fee2e2;color:#7f1d1d':''}">${n}</button>`).join('')}</div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('mult6',-12)}<p><b class="b">المضاعف</b>: مضاعفات العدد 6 هي 6، 12، 18، 24، 30، 36. نحصل عليها بضرب 6 في 1 و2 و3 و4...</p></div><div>${pic('div12',14)}<p><b class="o">القاسم</b>: قواسم العدد 12 هي 1، 2، 3، 4، 6، 12. كل قاسم يقسم 12 دون باق، أما 5 فليس قاسما لـ 12.</p></div><div>${pic('bells',-8)}<p><b class="r">المضاعف المشترك</b>: مضاعفات 4 هي 4، 8، 12، 16، ومضاعفات 6 هي 6، 12، 18، وأصغر مضاعف مشترك بينهما هو 12.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('beads',-10)}<figcaption>12 تلميذا في 4 صفوف متساوية</figcaption></figure><figure>${pic('eggs',10)}<figcaption>علب البيض: 6 في كل علبة</figcaption></figure><figure>${pic('bells',-5)}<figcaption>جرسان يرنان معا كل 12 دقيقة</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: كل عدد قاسم لنفسه، والعدد 1 قاسم لكل الأعداد.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المضاعفات والقواسم.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المضاعف ناتج ضرب، والقاسم يقسم دون باق، وأصغر مضاعف مشترك هو أول عدد يلتقي فيه العددان.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'يقبل القسمة عليه دون باق',pre:'العدد مضاعف لعدد آخر إذا كان',post:'',t:'mult6',k:-8,choices:['يقبل القسمة عليه دون باق','يبقي باقيا عند القسمة عليه'],h:'المضاعف يقبل القسمة على العدد دون باق.'},
+ {a:'أصغر عدد مضاعف لهما معا',pre:'أصغر مضاعف مشترك لعددين هو',post:'',t:'bells',k:8,choices:['أصغر عدد مضاعف لهما معا','أكبر عدد مضاعف لهما معا'],h:'نبحث عن أصغر عدد مضاعف للعددين معا.'}];
+const Q=[
+ {t:'ch',q:'أي عدد مضاعف للعدد 7؟',o:['15','21','25','27'],a:1,why:'21 = 7 × 3، فهو مضاعف للعدد 7.',h:'أي عدد يقبل القسمة على 7 دون باق؟'},
+ {t:'img',q:'اضغط على العدد الذي ليس مضاعفا للعدد 5.',o:[['10',25],['15',-18],['20',8],['23',-12]],a:3,why:'10 و15 و20 مضاعفات لـ 5، أما 23 فلا يقبل القسمة على 5 دون باق.',h:'مضاعفات 5 تنتهي بـ 0 أو 5.'},
+ {t:'ch',q:'أي عدد قاسم للعدد 18؟',p:pic('div12'),o:['9','8','5','7'],a:0,why:'18 ÷ 9 = 2 دون باق، فـ 9 قاسم لـ 18.',h:'18 ÷ 9 = 2 دون باق.'},
+ {t:'ch',q:'ما أصغر مضاعف مشترك للعددين 3 و4؟',o:['7','6','12','9'],a:2,why:'مضاعفات 3 هي 3، 6، 9، 12، ومضاعفات 4 هي 4، 8، 12، وأصغر مضاعف مشترك بينهما هو 12.',h:'اكتب مضاعفات 3 ثم مضاعفات 4 وابحث عن أول عدد مشترك.'},
+ {t:'sl',q:'حرّك المنزلق حتى تجد عدد قواسم العدد 10، ثم اضغط «تحقق».',min:0,max:8,step:1,def:2,target:4,show:v=>'عدد القواسم: '+v,why:'قواسم 10 هي 1 و2 و5 و10، أي 4 قواسم.',h:'جرّب قسمة 10 على 1 و2 و5 و10.'},
+ {t:'ch',q:'ما المضاعف المشترك للعددين 4 و6؟',o:['8','10','12','18'],a:2,why:'12 = 4 × 3 = 6 × 2، فهو مضاعف مشترك لـ 4 و6.',h:'12 = 4 × 3 = 6 × 2.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين المضاعف والقاسم. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: هل يقبل العدد القسمة دون باق؟',false)}}
+
+/* 2: الاستكشاف */
+function jump6(){const s=S[2];if(s.j<6)s.j++;render()}
+function pickDiv(n){const s=S[2];
+ if([1,2,3,4,6,12].includes(n)){if(!s.dv.includes(n))s.dv.push(n)}else if(!s.w.includes(n))s.w.push(n);
+ render()}
+function exDraw(){const s=S[2];
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<line x1="20" y1="120" x2="344" y2="120" stroke="#64748b" stroke-width="3"/>`;
+ for(let n=0;n<=36;n+=6){const x=20+n*9;g+=`<circle cx="${x}" cy="120" r="5" fill="${n<=s.j*6&&n>0?'#16a34a':'#94a3b8'}"/><text x="${x}" y="145" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">${n}</text>`}
+ for(let k=1;k<=s.j;k++){const x0=20+(k-1)*54,x1=20+k*54;g+=`<path d="M${x0} 112 Q${(x0+x1)/2} 60 ${x1} 112" fill="none" stroke="#f97316" stroke-width="3"/>`}
+ if(s.j>0){const x=20+s.j*54;g+=`<circle cx="${x}" cy="96" r="16" fill="#16a34a"/><circle cx="${x-6}" cy="92" r="3" fill="#fff"/><circle cx="${x+6}" cy="92" r="3" fill="#fff"/><text x="${x}" y="102" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">🐸</text>`}
+ g+=`<text x="180" y="30" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">خط الأعداد: قفزات من 6</text>`;
+ g+=`<text x="180" y="200" font-size="14" font-weight="bold" fill="#16a34a" text-anchor="middle">قواسم 12 التي وجدتها: ${s.dv.join('، ')||'—'}</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.j>0)parts.push('وصلت إلى '+(s.j*6)+' بعد '+s.j+(s.j>2?' قفزات':' قفزة')+'، وكلها مضاعفات لـ 6');
+ if(s.dv.length)parts.push('قواسم 12: '+s.dv.join('، '));
+ if(s.w.length)parts.push('العدد '+s.w[s.w.length-1]+' ليس قاسما لـ 12 لأنه يبقي باقيا');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اقفز 6 في كل مرة، ثم اضغط على قواسم العدد 12.';
+ $('#chips').innerHTML=[['jump','نبني المضاعفات بالقفز من 6'],['div','القاسم يقسم دون باق'],['lcm','12 مضاعف مشترك لـ 4 و6']].map(([c,t])=>`<span class="chip${(c=='jump'&&s.j>=6)||(c=='div'&&s.dv.length==6)||(c=='lcm'&&s.j>=2&&s.dv.length==6)?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.j>=6&&s.dv.length==6){s.done=1;nav();say('أحسنت! بنيت مضاعفات 6 ووجدت قواسم 12. هيا نفسّرها.')}}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر الاسم المناسب لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[3];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الكلمة. تلميح: '+q.h}}
+ render()}
+hooks[9]=()=>{const s=S[9],q=Q[4],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[4];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

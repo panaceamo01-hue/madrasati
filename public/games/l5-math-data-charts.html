@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البيانات: المخططات بالأعمدة – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* رسومات */
+function col(x,h,c,n,w){
+ return `<rect x="${x}" y="${80-h}" width="24" height="${h}" fill="${c}"/><text x="${x+12}" y="${70-h}" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">${n}</text><text x="${x+12}" y="94" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">${w}</text>`;
+}
+function pic(t,tilt=0,mark=false){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='chart')s+=col(12,50,'#ef4444',5,'التفاح')+col(48,30,'#facc15',3,'الموز')+col(84,20,'#f97316',2,'البرتقال')+L(6,80,114,80,'#94a3b8',2);
+ if(t=='chart2')s+=col(12,40,'#8b5cf6',4,'العنب')+col(48,60,'#f472b6',6,'الفراولة')+col(84,20,'#fdba74',2,'الخوخ')+L(6,80,114,80,'#94a3b8',2);
+ if(t=='col5')s+=col(48,50,'#ef4444',5,'التفاح')+L(6,80,114,80,'#94a3b8',2);
+ if(t=='col3')s+=col(48,30,'#facc15',3,'الموز')+L(6,80,114,80,'#94a3b8',2);
+ if(t=='col2')s+=col(48,20,'#f97316',2,'البرتقال')+L(6,80,114,80,'#94a3b8',2);
+ if(t=='apple')s+=`<circle cx="60" cy="45" r="24" fill="#ef4444"/><path d="M60 21q4-8 12-8" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><text x="60" y="84" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">التفاح: 5</text>`;
+ if(t=='banana')s+=`<path d="M42 26 Q34 66 74 70 Q86 71 84 60 Q58 60 50 26 Z" fill="#facc15"/><text x="60" y="88" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">الموز: 3</text>`;
+ if(t=='orange')s+=`<circle cx="60" cy="45" r="24" fill="#f97316"/><path d="M60 21q4-8 12-8" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><text x="60" y="84" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">البرتقال: 2</text>`;
+ if(t=='tall')s+=`<rect x="20" y="20" width="24" height="60" fill="#2563eb"/><text x="32" y="14" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">5</text><rect x="76" y="60" width="24" height="20" fill="#94a3b8"/><text x="88" y="54" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">2</text>`+L(6,80,114,80,'#94a3b8',2)+`<text x="60" y="95" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">الأطول = الأكثر</text>`;
+ if(t=='read')s+=`<rect x="30" y="30" width="24" height="50" fill="#ef4444"/><text x="66" y="58" font-size="16" font-weight="bold" fill="#2563eb">5 تلاميذ</text>`+L(6,80,114,80,'#94a3b8',2)+`<text x="60" y="95" font-size="10" font-weight="bold" fill="#1e293b" text-anchor="middle">اقرأ العدد بجانب العمود</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نقرأ مخطط الأعمدة معاً!');
+ return `<div class="card c"><h1>البيانات: المخططات بالأعمدة</h1><p>سنلاحظ مخطط الفواكه ونجرّب ونكتشف كيف نقرأ الأعمدة ونستخلص منها المعلومات.</p><div class="row">${pic('chart',-15)}${pic('chart2',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['في الصورة 1: عمود التفاح هو الأطول، ويحبه 5 تلاميذ',1],['في الصورة 1: عمود البرتقال أطول من عمود الموز',0],['في الصورة 2: عمود الفراولة هو الأطول، ويحبها 6 تلاميذ',1],['في الصورة 2: سُئل 10 تلاميذ في المجموع',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>سأل الأستاذ تلاميذ القسم عن فاكهتهم المفضلة، ورسم النتيجة في مخططين. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('chart')}الصورة 1: الفاكهة المفضلة</figure><figure>${pic('chart2')}الصورة 2: استطلاع آخر</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.n=s.n??3;s.g=s.g||{};say('اضغط على كل فاكهة لتتعرف عليها، وحرّك المنزلق لتغيّر عدد محبي الموز.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذا مخطط الفاكهة المفضلة: التفاح 5، والموز 3، والبرتقال 2. اضغط على كل فاكهة، ثم جرّب منزلق الموز.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.a?' ok':''}${s.info=='a'?' sel':''}" onclick="grp('a')" style="font-size:22px;font-weight:bold">التفاح</button><div class="cap">5 تلاميذ</div></div><div><button class="pc${s.clicked.b?' ok':''}${s.info=='b'?' sel':''}" onclick="grp('b')" style="font-size:22px;font-weight:bold">الموز</button><div class="cap">${s.n} تلاميذ</div></div><div><button class="pc${s.clicked.o?' ok':''}${s.info=='o'?' sel':''}" onclick="grp('o')" style="font-size:22px;font-weight:bold">البرتقال</button><div class="cap">تلميذان</div></div></div><p>عدد التلاميذ الذين يحبون الموز: <b id="vb">${s.n} تلاميذ</b></p><input id="rg" type="range" min="1" max="6" step="1" value="${s.n}" dir="ltr" aria-label="عدد محبي الموز"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('tall',-12)}<p><b class="b">الأعمدة</b>: العمود الأطول يعني عدداً أكبر، والعمود الأقصر يعني عدداً أصغر.</p></div><div>${pic('read',14)}<p><b class="o">القراءة</b>: نقرأ العدد المكتوب بجانب كل عمود، ولا نكتفي بالنظر إلى طوله.</p></div><div>${pic('chart2',-8)}<p><b class="r">المجموع</b>: نجمع أعداد كل الأعمدة لنعرف عدد التلاميذ الذين سئلوا.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('chart',-10)}<figcaption>الفاكهة المفضلة في القسم</figcaption></figure><figure>${pic('chart2',10)}<figcaption>استطلاع في قسم آخر</figcaption></figure><figure>${pic('tall',-5)}<figcaption>مقارنة أعداد التلاميذ في الفرق</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: اقرأ العدد المكتوب بجانب العمود، ولا تكتف بالنظر إلى طوله.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل مخططات الأعمدة.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">العمود الأطول يعني عدداً أكبر، واقرأ العدد بجانب كل عمود.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'عدداً أكبر',pre:'العمود الأطول في المخطط يعني',post:'',t:'tall',k:-8,choices:['عدداً أكبر','عدداً أصغر'],h:'العمود الأطول هو الفائز دائماً: يعني عدداً أكبر.'},
+ {a:'نجمع أعداد كل الأعمدة',pre:'لمعرفة عدد التلاميذ الذين سئلوا في المجموع،',post:'',t:'chart',k:8,choices:['نجمع أعداد كل الأعمدة','نأخذ أطول عمود فقط'],h:'المجموع يعني جمع كل الأعداد.'}];
+const Q=[
+ {t:'ch',q:'أي فاكهة يحبها أكبر عدد من التلاميذ؟',o:['الموز','التفاح','البرتقال'],a:1,why:'التفاح يحبه 5 تلاميذ، وهو أطول عمود في المخطط.',h:'انظر إلى أطول عمود في المخطط.'},
+ {t:'ch',q:'كم تلميذاً يحبون الموز؟',p:pic('chart'),o:['5 تلاميذ','تلميذان','3 تلاميذ'],a:2,why:'عمود الموز مكتوب بجانبه العدد 3.',h:'اقرأ العدد المكتوب بجانب عمود الموز.'},
+ {t:'ch',q:'كم تلميذاً يحبون التفاح والبرتقال معاً؟',o:['7 تلاميذ','5 تلاميذ','8 تلاميذ'],a:0,why:'5 + 2 = 7، إذن 7 تلاميذ يحبون التفاح والبرتقال معاً.',h:'اجمع 5 + 2.'},
+ {t:'img',q:'اضغط على الصورة التي فيها أقصر عمود.',o:[['col5',25],['col3',-18],['col2',8]],a:2,why:'عمود البرتقال هو الأقصر، ويحبه تلميذان فقط.',h:'ابحث عن أقصر عمود.'},
+ {t:'mt',q:'اضغط على صورة، ثم على العدد المناسب لها.',it:[['apple',20],['banana',-25],['orange',10]],W:['5 تلاميذ','3 تلاميذ','تلميذان'],ws:[1,2,0],why:'التفاح 5، والموز 3، والبرتقال 2.',h:'اقرأ العدد المكتوب بجانب كل عمود.'},
+ {t:'sl',q:'في مخطط آخر: 4 يحبون العنب، و6 يحبون الفراولة، و2 يحبون الخوخ. حرّك المنزلق حتى تجد كم تلميذاً سئلوا في المجموع، ثم اضغط «تحقق».',min:0,max:20,step:1,def:10,target:12,show:v=>v+' تلميذاً',why:'4 + 6 + 2 = 12، إذن سئل 12 تلميذاً في المجموع.',h:'اجمع الأعداد الثلاثة: 4 + 6 + 2.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الأعمدة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: قارن طول الأعمدة واقرأ العدد بجانب كل عمود.',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2],c=s.clicked;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<rect x="40" y="150" width="60" height="50" fill="#ef4444"/><text x="70" y="140" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">5</text><text x="70" y="220" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">التفاح</text>`;
+ g+=`<rect x="150" y="${200-s.n*10}" width="60" height="${s.n*10}" fill="#facc15"/><text x="180" y="${190-s.n*10}" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">${s.n}</text><text x="180" y="220" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">الموز</text>`;
+ g+=`<rect x="260" y="180" width="60" height="20" fill="#f97316"/><text x="290" y="170" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">2</text><text x="290" y="220" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">البرتقال</text>`;
+ g+=L(20,200,340,200,'#94a3b8',2);
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='a')parts.push('التفاح: يحبه 5 تلاميذ، وعموده هو الأطول.');
+ if(s.info=='b')parts.push('الموز: يحبه '+s.n+' تلاميذ.');
+ if(s.info=='o')parts.push('البرتقال: يحبه تلميذان، وعموده هو الأقصر.');
+ if(s.t)parts.push('جرّبت المنزلق: الموز الآن يحبه '+s.n+' تلاميذ.');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل فاكهة لتتعرف عليها، وحرّك المنزلق لتغيّر عدد محبي الموز.';
+ $('#vb').textContent=s.n+' تلاميذ';
+ if(c.a||c.b||c.o)s.g.fruit=1;if(c.a&&c.b&&c.o)s.g.read=1;if(s.t)s.g.try=1;
+ $('#chips').innerHTML=[['fruit','اضغط على كل فاكهة'],['read','اقرأ العدد بجانب كل عمود'],['try','جرّب المنزلق وغيّر عدد محبي الموز']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.fruit&&s.g.read&&s.g.try){s.done=1;nav();say('أحسنت! اكتشفت كيف نقرأ المخطط. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.n=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر العدد المناسب لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[4];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الكلمة. تلميح: '+q.h}}
+ render()}
+hooks[10]=()=>{const s=S[10],q=Q[5],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[5];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

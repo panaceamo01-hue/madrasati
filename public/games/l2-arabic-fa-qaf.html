@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التمييز بين الفاء والقاف (ف / ق) – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+function letterPic(ch,dots,tilt){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt||0} 60 50)">`;
+ s+=`<ellipse cx="60" cy="62" rx="42" ry="20" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>`;
+ if(dots===1)s+=`<circle cx="60" cy="26" r="6" fill="#2563eb"/>`;
+ if(dots===2)s+=`<circle cx="50" cy="26" r="6" fill="#2563eb"/><circle cx="70" cy="26" r="6" fill="#2563eb"/>`;
+ s+=`<text x="60" y="72" font-size="38" font-weight="bold" fill="#2563eb" text-anchor="middle">${ch}</text>`;
+ return s+'</g></svg>';
+}
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='fa')return letterPic('ف',1,tilt);
+ if(t=='qa')return letterPic('ق',2,tilt);
+ if(t=='elephant')s+=`<ellipse cx="62" cy="66" rx="34" ry="24" fill="#94a3b8"/><circle cx="92" cy="46" r="20" fill="#94a3b8"/><circle cx="98" cy="42" r="9" fill="#cbd5e1"/><circle cx="98" cy="42" r="4" fill="#1e293b"/><path d="M108 52q14 4 8 20q-4 12-12 8" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/><path d="M84 60q10 4 12 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="40" y="82" width="8" height="12" fill="#64748b"/><rect x="72" y="82" width="8" height="12" fill="#64748b"/>`;
+ if(t=='moon')s+=`<circle cx="62" cy="50" r="30" fill="#facc15"/><circle cx="76" cy="42" r="26" fill="#f8fafc"/><circle cx="40" cy="28" r="3" fill="#facc15"/><circle cx="88" cy="76" r="3" fill="#facc15"/>`;
+ if(t=='butterfly')s+=`<ellipse cx="40" cy="44" rx="20" ry="16" fill="#f472b6"/><ellipse cx="80" cy="44" rx="20" ry="16" fill="#f472b6"/><ellipse cx="42" cy="68" rx="16" ry="12" fill="#c084fc"/><ellipse cx="78" cy="68" rx="16" ry="12" fill="#c084fc"/><ellipse cx="60" cy="56" rx="7" ry="20" fill="#7c3aed"/><circle cx="60" cy="32" r="8" fill="#7c3aed"/><path d="M56 26q-6-10-12-10M64 26q6-10 12-10" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>`;
+ if(t=='pencil')s+=`<g transform="rotate(35 60 50)"><rect x="30" y="42" width="52" height="14" rx="3" fill="#f97316"/><rect x="82" y="42" width="14" height="14" fill="#fde68a"/><path d="M96 42l16 7-16 7z" fill="#fca5a5"/><path d="M108 46l4 3-4 3z" fill="#1e293b"/><rect x="24" y="42" width="8" height="14" fill="#2563eb"/></g>`;
+ if(t=='cat')s+=`<path d="M34 44l-4-20 20 10zM86 44l4-20-20 10z" fill="#f97316"/><circle cx="60" cy="56" r="30" fill="#fdba74"/><circle cx="48" cy="52" r="4" fill="#1e293b"/><circle cx="72" cy="52" r="4" fill="#1e293b"/><path d="M56 64h8l-4 6z" fill="#f97316"/><path d="M40 56h-14M40 64h-14M80 56h14M80 64h14" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>`;
+ if(t=='mouse')s+=`<circle cx="38" cy="34" r="13" fill="#cbd5e1"/><circle cx="82" cy="34" r="13" fill="#cbd5e1"/><circle cx="38" cy="34" r="6" fill="#fbcfe8"/><circle cx="82" cy="34" r="6" fill="#fbcfe8"/><ellipse cx="60" cy="62" rx="30" ry="22" fill="#94a3b8"/><circle cx="50" cy="56" r="3" fill="#1e293b"/><circle cx="70" cy="56" r="3" fill="#1e293b"/><circle cx="60" cy="66" r="4" fill="#f472b6"/><path d="M88 76q22 4 14-14" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>`;
+ if(t=='apple')s+=`<circle cx="60" cy="60" r="26" fill="#ef4444"/><path d="M60 36q2-12 12-16" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><ellipse cx="76" cy="28" rx="10" ry="5" fill="#16a34a" transform="rotate(-30 76 28)"/><circle cx="50" cy="52" r="4" fill="#fca5a5"/>`;
+ if(t=='monkey')s+=`<circle cx="34" cy="42" r="11" fill="#92400e"/><circle cx="86" cy="42" r="11" fill="#92400e"/><circle cx="60" cy="54" r="30" fill="#b45309"/><ellipse cx="60" cy="64" rx="18" ry="14" fill="#fde68a"/><circle cx="48" cy="48" r="4" fill="#1e293b"/><circle cx="72" cy="48" r="4" fill="#1e293b"/><ellipse cx="60" cy="66" rx="6" ry="4" fill="#92400e"/><path d="M52 74q8 6 16 0" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة العربية. هيا نميّز بين الفاء والقاف معاً!');
+ return `<div class="card c"><h1>التمييز بين الفاء والقاف (ف / ق)</h1><p>أميّز بين حرفي الفاء والقاف بعدد النقط.</p><div class="row">${pic('elephant',-12)}${pic('moon',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['في الصورة 1: الفيل يبدأ بحرف الفاء',1],['في الصورة 1: الفيل يبدأ بحرف القاف',0],['في الصورة 2: القمر يبدأ بحرف القاف',1],['في الصورة 2: القمر يبدأ بحرف الفاء',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذا فيل كبير في حديقة الحيوانات، وقمر جميل في السماء. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('elephant')}الصورة 1: الفيل</figure><figure>${pic('moon')}الصورة 2: القمر</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.g=s.g||{};s.dots=s.dots??0;say('اضغط على زر النقاط، ثم اضغط على كل كلمة لتعرف حرفها الأول.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذا طبق صغير. أضف النقاط فوقه، وانظر ما الحرف الذي يظهر. ثم اضغط على كل كلمة.</p><svg id="ex" viewBox="0 0 360 200" class="board"></svg><div class="row"><button onclick="dots(1)">نقطة واحدة</button><button onclick="dots(2)">نقطتان</button></div><p>اضغط على كلمة:</p><div class="chips">${['فيل','فراشة','قمر','قلم'].map(w=>`<button class="chip" onclick="word('${w}')">${w}</button>`).join('')}</div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدهما حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('fa',-10)}<p><b class="b">الفاء</b>: حرف مثل طبق صغير، وفوقه نقطة واحدة.</p></div><div>${pic('qa',10)}<p><b class="o">القاف</b>: حرف مثل طبق صغير أيضا، لكن فوقه نقطتان.</p></div><div>${pic('butterfly',-6)}<p><b class="r">الصوت</b>: الفاء صوتها خفيف من الشفة: فا. والقاف صوتها قوي من آخر الحلق: قااا.</p></div></div><h3>أين نجدهما حولنا؟</h3><div class="exp"><figure>${pic('mouse',-8)}<figcaption>فأر: يبدأ بالفاء</figcaption></figure><figure>${pic('apple',8)}<figcaption>فواكه: تبدأ بالفاء</figcaption></figure><figure>${pic('cat',-8)}<figcaption>قط: يبدأ بالقاف</figcaption></figure><figure>${pic('monkey',8)}<figcaption>قرد: يبدأ بالقاف</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الفاء نقطة واحدة، والقاف نقطتان.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الفاء والقاف.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الفاء نقطة واحدة، والقاف نقطتان. عدّ النقاط، وستعرف الحرف.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'نقطة واحدة',pre:'فوق حرف الفاء',post:'',t:'fa',k:-8,choices:['نقطة واحدة','نقطتان'],h:'الفاء مثل طبق صغير وفوقه نقطة واحدة.'},
+ {a:'نقطتان',pre:'فوق حرف القاف',post:'',t:'qa',k:8,choices:['نقطة واحدة','نقطتان'],h:'القاف مثل طبق صغير وفوقه نقطتان.'}];
+const Q=[
+ {t:'ch',q:'أي حرف تبدأ به كلمة «فيل»؟',o:['ق','ف','ب','ك'],a:1,why:'كلمة «فيل» تبدأ بحرف الفاء، وفوق الفاء نقطة واحدة.',h:'فيل: فا... ما الحرف الأول؟'},
+ {t:'ch',q:'أي حرف تبدأ به كلمة «قمر»؟',o:['ف','ك','ق','ب'],a:2,why:'كلمة «قمر» تبدأ بحرف القاف، وفوق القاف نقطتان.',h:'قمر: قا... ما الحرف الأول؟'},
+ {t:'ch',q:'أي كلمة تبدأ بحرف الفاء؟',o:['قلم','فراشة','قمر','قط'],a:1,why:'الفراشة تبدأ بالفاء، وفوق الفاء نقطة واحدة.',h:'الفراشة تطير، واسمها يبدأ بالفاء.'},
+ {t:'ch',q:'أي كلمة تبدأ بحرف القاف؟',o:['فيل','فأر','قرد','فراشة'],a:2,why:'القرد يبدأ بالقاف، وفوق القاف نقطتان.',h:'القرد يبدأ بالقاف، وفوقها نقطتان.'},
+ {t:'ch',q:'أكمل: كتبت بقلمي الجديد. أي كلمة صحيحة؟',p:pic('pencil'),o:['فلمي','قلمي','بلمي','كلمي'],a:1,why:'نكتب «قلمي» بالقاف، لأن القلم يبدأ بالقاف.',h:'قل: قلمي، واستمع إلى أول صوت فيها.'},
+ {t:'ch',q:'أي كلمة نضعها بعد «البنتان»؟',o:['الذان','الذي','التي','اللتان'],a:3,why:'نقول: البنتان اللتان تقرآن في المكتبة أختان.',h:'تذكر: البنتان اللتان تقرآن في المكتبة.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الصورتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: عدّ النقاط فوق الحرف.',false)}}
+
+/* 2: الاستكشاف */
+function exDraw(){const s=S[2];
+ let g='<rect width="360" height="200" fill="#f8fafc"/>';
+ g+=`<ellipse cx="180" cy="120" rx="120" ry="42" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>`;
+ if(s.dots===1)g+=`<circle cx="180" cy="52" r="11" fill="#2563eb"/>`;
+ if(s.dots===2)g+=`<circle cx="158" cy="52" r="11" fill="#2563eb"/><circle cx="202" cy="52" r="11" fill="#2563eb"/>`;
+ g+=`<text x="180" y="138" font-size="64" font-weight="bold" fill="#2563eb" text-anchor="middle">${s.dots===1?'ف':s.dots===2?'ق':'؟'}</text>`;
+ g+=`<text x="180" y="185" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">${s.dots===1?'نقطة واحدة: هذا حرف الفاء':s.dots===2?'نقطتان: هذا حرف القاف':'أضف النقاط فوق الطبق'}</text>`;
+ $('#ex').innerHTML=g;
+ $('#msg').textContent=s.msg||'اضغط على زر النقاط، ثم اضغط على كل كلمة لتعرف حرفها الأول.';
+ $('#chips').innerHTML=[['fa','الفاء نقطة واحدة'],['qa','القاف نقطتان'],['wf','كلمات بالفاء: فيل وفراشة'],['wq','كلمات بالقاف: قمر وقلم']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.fa&&s.g.qa&&s.g.wf&&s.g.wq){s.done=1;nav();say('أحسنت! اكتشفت الفرق بين الفاء والقاف. هيا نفسّرها.')}}
+function dots(n){const s=S[2];s.dots=n;
+ if(n===1){s.g.fa=1;s.msg='نقطة واحدة فوق الطبق: هذا حرف الفاء.'}
+ else{s.g.qa=1;s.msg='نقطتان فوق الطبق: هذا حرف القاف.'}
+ exDraw()}
+function word(w){const s=S[2];
+ if(w==='فيل'||w==='فراشة'){s.g.wf=1;s.msg='كلمة «'+w+'» تبدأ بحرف الفاء، وفوق الفاء نقطة واحدة.'}
+ else{s.g.wq=1;s.msg='كلمة «'+w+'» تبدأ بحرف القاف، وفوق القاف نقطتان.'}
+ exDraw()}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
