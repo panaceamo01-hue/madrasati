@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La lettre R – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.fr{direction:ltr;unicode-bidi:isolate;font-weight:bold}
+.wd{font-size:26px;font-weight:bold;color:var(--b)}
+.wd b{color:var(--r)}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}.grid4{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='r')s+=`<text x="60" y="72" font-size="58" font-weight="bold" fill="#dc2626" text-anchor="middle">r</text><text x="60" y="92" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">الحرف r</text>`;
+ if(t=='rose')s+=`<circle cx="60" cy="38" r="20" fill="#dc2626"/><circle cx="60" cy="38" r="11" fill="#f87171"/><circle cx="60" cy="38" r="5" fill="#7f1d1d"/><line x1="60" y1="58" x2="60" y2="88" stroke="#16a34a" stroke-width="4"/><path d="M60 72q-16-4-20-14" fill="none" stroke="#16a34a" stroke-width="4"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">rose = وردة</text>`;
+ if(t=='rouge')s+=`<rect x="26" y="18" width="68" height="52" rx="10" fill="#dc2626"/><text x="60" y="52" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">rouge</text><text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">rouge = أحمر</text>`;
+ if(t=='rue')s+=`<rect x="14" y="14" width="92" height="46" rx="6" fill="#fde68a"/><rect x="14" y="14" width="92" height="14" fill="#f59e0b"/><rect x="46" y="60" width="28" height="26" fill="#475569"/><line x1="60" y1="66" x2="60" y2="80" stroke="#facc15" stroke-width="3" stroke-dasharray="4 4"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">rue = شارع</text>`;
+ if(t=='rat')s+=`<ellipse cx="60" cy="58" rx="28" ry="18" fill="#94a3b8"/><circle cx="86" cy="48" r="10" fill="#94a3b8"/><circle cx="52" cy="42" r="7" fill="#94a3b8"/><circle cx="52" cy="42" r="3.5" fill="#fda4af"/><circle cx="89" cy="46" r="2" fill="#1e293b"/><path d="M34 62q-18 2-22 12" fill="none" stroke="#64748b" stroke-width="3"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">rat = فأر</text>`;
+ if(t=='arbre')s+=`<rect x="55" y="58" width="10" height="28" fill="#92400e"/><circle cx="60" cy="40" r="26" fill="#16a34a"/><circle cx="42" cy="50" r="14" fill="#22c55e"/><circle cx="78" cy="50" r="14" fill="#22c55e"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">arbre = شجرة</text>`;
+ if(t=='mer')s+=`<circle cx="96" cy="22" r="10" fill="#facc15"/><path d="M10 58q12-10 24 0t24 0 24 0 24 0" fill="none" stroke="#2563eb" stroke-width="5"/><path d="M10 74q12-10 24 0t24 0 24 0 24 0" fill="none" stroke="#38bdf8" stroke-width="5"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">mer = بحر</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function wrd(w){return `<span class="fr wd">${w.replace(/r/g,'<b>r</b>')}</span>`}
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة اللغة الفرنسية. هيا نتعلم الحرف r معاً!');
+ return `<div class="card c"><h1 dir="ltr">La lettre R</h1><p>سنتعرف على صوت الحرف r وهو [ʁ]، ونقرأ كلمات فرنسية فيها هذا الصوت.</p><div class="row">${pic('rose',-12)}${pic('r',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل وردة حمراء جميلة، اسمها بالفرنسية يبدأ بالحرف r. ماذا تلاحظ؟');
+ const o=[['كلمة rouge تعني أحمر، وتبدأ بالحرف r',1],['صوت الحرف r يخرج من الحلق، مثل خرير الماء',1],['كلمة rouge تبدأ بالحرف l',0],['صوت الحرف r مثل صوت الباء في العربية',0]];
+ return `<div class="card"><h2>الوضعية</h2><p>تخيّل وردة حمراء جميلة، اسمها بالفرنسية يبدأ بالحرف r. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('rose')}وردة حمراء</figure><figure>${pic('r')}الحرف r</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.ck=s.ck||{};say('اضغط على كل كلمة لتكتشف معناها، ولاحظ أين يأتي الحرف r فيها.');
+ const W=[['rouge','أحمر','rouge'],['rose','وردة','rose'],['rue','شارع','rue'],['rat','فأر','rat']];
+ return `<div class="card"><h2>نستكشف</h2><p>كلمات تبدأ بالحرف r. اضغط على كل كلمة لترى معناها، ولاحظ الحرف r الملوّن بالأحمر في أولها.</p><div class="grid4">${W.map((w,k)=>`<button class="pc${s.ck[k]?' ok':''}" onclick="ck(${k})">${pic(w[2])}<div class="wd">${wrd(w[0])}</div><div class="cap">${s.ck[k]?w[1]:'؟'}</div></button>`).join('')}</div><h3>أين يأتي الحرف r؟</h3><div class="row"><figure>${pic('rouge')}في أول الكلمة</figure><figure>${pic('arbre')}في وسط الكلمة</figure><figure>${pic('mer')}في آخر الكلمة</figure></div><p class="tip">قل معي: <span class="fr">rouge، rose، rue، rat</span>.</p></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم لاحظ مواضع الحرف r في الكلمات.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('r',-10)}<p><b class="r">شكل الحرف r وصوته</b>: الحرف r صوته [ʁ]، ويخرج من الحلق، مثل خرير الماء. نقول: ررر. كلمة <span class="fr">rouge</span> تعني أحمر.</p></div><div>${pic('rose',10)}<p><b class="o">كلمات تبدأ بالحرف r</b>: كلمة <span class="fr">rouge</span> تعني أحمر، وكلمة <span class="fr">rose</span> تعني وردة، وكلمة <span class="fr">rue</span> تعني شارع، وكلمة <span class="fr">rat</span> تعني فأر. قل معي: <span class="fr">rouge، rose، rue، rat</span>.</p></div><div>${pic('arbre',-8)}<p><b class="b">الحرف r في وسط الكلمة وآخرها</b>: الحرف r يأتي في أول الكلمة مثل <span class="fr">rouge</span>، وفي وسطها مثل <span class="fr">arbre</span> التي تعني شجرة، وفي آخرها مثل <span class="fr">mer</span> التي تعني بحر.</p></div></div><p class="tip">صوت r الفرنسي يخرج من الحلق، تدرب عليه كل يوم.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: صوت r الفرنسي يخرج من الحلق، تدرب عليه كل يوم.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الحرف r.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الحرف r صوته [ʁ] ويخرج من الحلق، ويأتي في أول الكلمة ووسطها وآخرها.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'الحلق',pre:'صوت الحرف r يخرج من',post:'، مثل خرير الماء',t:'r',k:-8,choices:['الحلق','الأنف'],h:'صوت r يخرج من الحلق.'},
+ {a:'r',pre:'كلمة mer تنتهي بالحرف',post:'',t:'mer',k:8,choices:['r','e'],h:'انظر إلى آخر حرف في كلمة mer.'}];
+const Q=[
+ {q:'أي حرف تبدأ به كلمة «rouge»؟',o:['l','r','m','n'],a:1,why:'كلمة rouge تبدأ بالحرف r.',h:'انظر إلى أول حرف في كلمة rouge.'},
+ {q:'أي كلمة تبدأ بالحرف r؟',o:['rose','lune','pain','table'],a:0,why:'كلمة rose تبدأ بالحرف r، أما lune وpain وtable فلا تبدأ به.',h:'أي كلمة أول حرف فيها r؟'},
+ {q:'ما معنى كلمة «rouge»؟',o:['أزرق','أحمر','أخضر','أصفر'],a:1,why:'كلمة rouge تعني أحمر.',h:'rouge لون الدم والوردة الحمراء.'},
+ {q:'أي كلمة فيها الحرف r في وسطها؟',o:['rouge','arbre','rose','rue'],a:1,why:'في كلمة arbre يأتي الحرف r في وسطها، بين a وb.',h:'ابحث عن r بين حرفي a وb.'},
+ {q:'أي كلمة تنتهي بالحرف r؟',o:['mer','rouge','rose','rue'],a:0,why:'كلمة mer تنتهي بالحرف r، أما rouge وrose وrue فتنتهي بالحرف e.',h:'انظر إلى آخر حرف في كل كلمة.'},
+ {q:'ما معنى كلمة «rue»؟',o:['بيت','شارع','سوق','حديقة'],a:1,why:'كلمة rue تعني شارع.',h:'rue هي الطريق الذي نمشي فيه قرب البيت.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت صوت الحرف r. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: الحرف r صوته يخرج من الحلق، وكلمة rouge تبدأ به.',false)}}
+
+/* 2: الاستكشاف */
+function ck(k){const s=st();s.ck[k]=1;render();
+ if(Object.keys(s.ck).length==4){s.done=1;nav();say('أحسنت! اكتشفت كلمات تبدأ بالحرف r. هيا نفسّرها.')}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ const ltr=o=>/[a-z]/.test(o)?' dir="ltr" style="text-align:center"':'';
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})"${ltr(o)}>${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
