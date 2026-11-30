@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الانتشار الحراري – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.vis{font-size:44px;text-align:center;line-height:1.2}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+function cupSVG(temp){
+ const melt=temp>=60?14:(temp>=30?30:46);
+ const steam=temp>=30?`<path d="M150 60 q8 -12 0 -24 M180 60 q-8 -12 0 -24" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>`:'';
+ const col=temp>=60?'#f97316':(temp>=30?'#fbbf24':'#38bdf8');
+ return `<svg viewBox="0 0 360 220" class="board" role="img"><rect width="360" height="220" fill="#f8fafc"/>${steam}<rect x="110" y="90" width="140" height="100" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="4"/><rect x="118" y="98" width="124" height="84" rx="8" fill="${col}" opacity="0.45"/><rect x="150" y="${150-melt}" width="${melt}" height="${melt}" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/><text x="180" y="212" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">حرارة الماء: ${temp} درجة</text></svg>`;
+}
+function sunSVG(){
+ return `<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#fef3c7"/><circle cx="160" cy="90" r="42" fill="#facc15" stroke="#f97316" stroke-width="4"/><text x="160" y="100" text-anchor="middle" font-size="30">☀️</text><text x="160" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#475569">حرارة الشمس تصل إلينا بأشعتها</text></svg>`;
+}
+function potSVG(){
+ return `<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#dbeafe"/><path d="M90 120 h140 l-12 40 a10 10 0 0 1 -10 8 h-96 a10 10 0 0 1 -10 -8 z" fill="#64748b"/><path d="M140 118 q6 -14 0 -26 M170 118 q-6 -14 0 -26 M200 118 q6 -14 0 -26" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><text x="160" y="60" text-anchor="middle" font-size="26">♨️</text><text x="160" y="190" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">البخار يصعد فوق القدر</text></svg>`;
+}
+
+/* مراحل الدرس */
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة النشاط العلمي. هيا نكتشف كيف تنتشر الحرارة!');
+ return `<div class="card c"><h1>🔥 الانتشار الحراري</h1><p>أتعرّف كيف تنتشر الحرارة من الجسم الساخن إلى الجسم البارد.</p><div class="vis">🧊 ☕ 🌡️</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك وضعت مكعب ثلج في كأس ماء ساخن، ماذا يحدث للثلج وللماء؟ اضغط على كل ملاحظة صحيحة.');
+ const o=[['مكعب الثلج يذوب لأنه أخذ حرارة من الماء',1],['الماء يبرد لأنه أعطى حرارته للثلج',1],['مكعب الثلج يتجمد أكثر في الماء الساخن',0],['الماء الساخن يسخن أكثر بوجود الثلج',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>وضعت مكعب ثلج في كأس ماء ساخن. وكذلك الشاي الساخن يبرد في الهواء البارد. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${cupSVG(80)}كأس ماء ساخن فيه مكعب ثلج</figure><figure>${sunSVG()}الشمس تدفئنا بأشعتها</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.t=s.t??50;s.g=s.g||{};say('غيّر حرارة الماء بالمنزلق، ولاحظ مكعب الثلج. جرّب الماء البارد والدافئ والساخن.');
+ return `<div class="card"><h2>نستكشف</h2><p>غيّر حرارة الماء ولاحظ ماذا يحدث لمكعب الثلج في كل حالة.</p><div id="ex"></div><p style="text-align:center;font-weight:bold">حرارة الماء: <span id="tv"></span> درجة</p><input id="rg" type="range" min="10" max="90" value="${s.t}" dir="ltr" aria-label="حرارة الماء"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات الثلاث، فهي شرح الدرس كاملاً.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div><div class="vis">🧊 ☕ 🌡️</div><h3>الحرارة تنتشر دائما من الساخن إلى البارد</h3><p>الحرارة تنتقل دائما من الجسم الساخن إلى الجسم البارد حتى تتساوى حرارتهما. فمكعب الثلج يذوب لأنه أخذ حرارة من الماء، والماء يبرد لأنه أعطى حرارته للثلج. وكذلك الشاي الساخن يبرد في الهواء البارد.</p></div><div><div class="vis">🍲 ♨️ 🌬️</div><h3>الانتشار بالحمل في السوائل والغازات</h3><p>في السوائل والغازات تنتشر الحرارة بالحمل: فالماء الساخن يخف ويصعد إلى الأعلى، والماء البارد يثقل وينزل إلى الأسفل، فتتحرك أجزاء الماء وتنتشر الحرارة في كل القدر. وكذلك الهواء الساخن يصعد والبارد ينزل، فيدفأ جو الغرفة كله.</p><p class="tip">لهذا نضع المدفأة أسفل الغرفة، لأن الهواء الساخن يصعد ويدفئ الغرفة كلها.</p></div><div><div class="vis">☀️ 🔥 🌍</div><h3>الانتشار بالإشعاع</h3><p>تنتشر الحرارة أيضا بالإشعاع، أي عبر الأشعة من دون أن تلمس شيئا. فحرارة الشمس تصل إلينا عبر الفضاء الفارغ بأشعتها، وحرارة النار نشعر بها ونحن بعيدون عنها. ولهذا نشعر بالدفء عندما نقف في الشمس.</p></div></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>✅ ${r.a} ${r.post}</p></div>`:`<div class="rule"><p><span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.o.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الحرارة تنتقل دائما من الجسم الساخن إلى الجسم البارد حتى تتساوى حرارتهما.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الانتشار الحراري.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الحرارة تنتشر من الساخن إلى البارد: بالحمل في السوائل والغازات، وبالإشعاع عبر الأشعة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'الحرارة تنتقل من الساخن إلى البارد',post:'حتى تتساوى حرارتهما.',h:'تذكّر: مكعب الثلج يذوب لأنه أخذ حرارة من الماء.',o:['الحرارة تنتقل من الساخن إلى البارد','الحرارة تنتقل من البارد إلى الساخن']},
+ {a:'في السوائل والغازات تنتشر الحرارة بالحمل',post:'فالساخن يصعد والبارد ينزل.',h:'تذكّر: الماء الساخن يخف ويصعد إلى الأعلى.',o:['في السوائل والغازات تنتشر الحرارة بالحمل','في السوائل والغازات تنتشر الحرارة بالبقاء في مكانها']}];
+const Q=[
+ {q:'من أين إلى أين تنتقل الحرارة؟',o:['من الساخن إلى البارد','من الأسود إلى الأبيض','من الصغير إلى الكبير','من البارد إلى الساخن'],a:0},
+ {q:'ماذا يحدث لمكعب ثلج في ماء ساخن؟',o:['يبقى كما هو','يتجمد أكثر','يذوب','يصير حديدا'],a:2},
+ {q:'كيف تنتشر الحرارة في الماء؟',o:['بالقفز خارج القدر','بالبقاء في مكانها','بالحمل: الساخن يصعد والبارد ينزل','بالتجمد'],a:2,h:'الماء الساخن يخف ويصعد.'},
+ {q:'كيف تصلنا حرارة الشمس؟',o:['بلمس الشمس','بالماء','بالرياح فقط','بالإشعاع عبر الأشعة'],a:3},
+ {q:'لماذا يكون الهواء قرب سقف الغرفة أدفأ؟',o:['لأن النوافذ مغلقة','لأن الهواء الساخن يصعد إلى الأعلى','لأن السقف يسخن الهواء','لأن البرد ينزل'],a:1,h:'الهواء الساخن أخف من البارد فيصعد.'},
+ {q:'تركنا كأس شاي ساخن في غرفة باردة، ماذا يحدث؟',o:['يتجمد الشاي فورا','يبقى ساخنا إلى الأبد','يسخن الشاي أكثر','يبرد الشاي حتى تصير حرارته مثل حرارة الغرفة'],a:3}
+];
+
+/* تنقّل */
+const hooks={};
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت كيف تنتقل الحرارة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: ماذا يحدث لمكعب الثلج في الماء الساخن؟',false)}}
+
+/* 2: الاستكشاف */
+function exDraw(){const s=S[2],t=s.t;
+ let k,m;
+ if(t<30){k='cold';m='الماء بارد، فمكعب الثلج يذوب ببطء شديد، لأنه يأخذ حرارة قليلة من الماء.'}
+ else if(t<=60){k='warm';m='الماء دافئ، فمكعب الثلج يذوب، لأنه أخذ حرارة من الماء.'}
+ else{k='hot';m='الماء ساخن، فمكعب الثلج يذوب بسرعة، لأنه أخذ حرارة كثيرة من الماء.'}
+ s.g[k]=1;
+ $('#ex').innerHTML=cupSVG(t);
+ $('#tv').textContent=t;
+ $('#msg').textContent=m;
+ $('#chips').innerHTML=[['cold','ماء بارد'],['warm','ماء دافئ'],['hot','ماء ساخن']].map(([c,tx])=>`<span class="chip${s.g[c]?' on':''}">${tx}</span>`).join('');
+ if(!s.done&&s.g.cold&&s.g.warm&&s.g.hot){s.done=1;nav();say('أحسنت! جرّبت الحالات الثلاث. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.t=+rg.value;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! أحسنت.'}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:q.h?('ليست هذه الإجابة. تلميح: '+q.h):'ليست هذه الإجابة. فكّر مرة أخرى ثم حاول.'}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
