@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الزاوية القائمة – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+function cornerMark(x,y,rot){
+ return `<g transform="rotate(${rot||0} ${x} ${y})"><rect x="${x}" y="${y}" width="12" height="12" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/></g>`;
+}
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='book')s+=`<rect x="25" y="20" width="70" height="60" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="3"/><line x1="60" y1="20" x2="60" y2="80" stroke="#b45309" stroke-width="3"/>${cornerMark(25,20)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">زاوية الكتاب</text>`;
+ if(t=='table')s+=`<rect x="20" y="18" width="80" height="34" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/>${L(28,52,28,86,'#b91c1c',4)}${L(92,52,92,86,'#b91c1c',4)}${cornerMark(20,18)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">زاوية الطاولة</text>`;
+ if(t=='window')s+=`<rect x="25" y="15" width="70" height="65" rx="4" fill="#bae6fd" stroke="#2563eb" stroke-width="3"/>${L(60,15,60,80,'#2563eb',3)}${L(25,47,95,47,'#2563eb',3)}${cornerMark(25,15)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">زاوية النافذة</text>`;
+ if(t=='square')s+=`<rect x="30" y="20" width="60" height="60" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>${cornerMark(30,20)}${cornerMark(78,20,90)}${cornerMark(78,68,180)}${cornerMark(30,68,270)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">المربع: 4 زوايا قائمة</text>`;
+ if(t=='rect')s+=`<rect x="15" y="28" width="90" height="46" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>${cornerMark(15,28)}${cornerMark(93,28,90)}${cornerMark(93,62,180)}${cornerMark(15,62,270)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">المستطيل: 4 زوايا قائمة</text>`;
+ if(t=='rtri')s+=`<polygon points="30,78 30,22 92,78" fill="#fef3c7" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>${cornerMark(30,66)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">المثلث القائم</text>`;
+ if(t=='tri')s+=`<polygon points="60,20 28,78 92,78" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">مثلث بلا زاوية قائمة</text>`;
+ if(t=='crescent')s+=`<path d="M70 18a34 34 0 1 0 0 64a27 27 0 1 1 0-64z" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">هلال</text>`;
+ if(t=='circle')s+=`<circle cx="60" cy="50" r="30" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">دائرة</text>`;
+ if(t=='sqmark')s+=`${L(25,75,25,30,'#2563eb',4)}${L(25,30,95,30,'#2563eb',4)}<rect x="25" y="30" width="16" height="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">مربع صغير</text>`;
+ if(t=='circmark')s+=`${L(25,75,25,30,'#2563eb',4)}${L(25,30,95,30,'#2563eb',4)}<circle cx="33" cy="38" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">دائرة صغيرة</text>`;
+ if(t=='trimark')s+=`${L(25,75,25,30,'#2563eb',4)}${L(25,30,95,30,'#2563eb',4)}<polygon points="33,30 41,46 25,46" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">مثلث صغير</text>`;
+ if(t=='angle')s+=`${L(20,80,20,25,'#2563eb',5)}${L(20,25,100,25,'#2563eb',5)}<rect x="20" y="25" width="16" height="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">زاوية قائمة</text>`;
+ if(t=='acute')s+=`${L(20,80,60,25,'#dc2626',5)}${L(60,25,105,80,'#dc2626',5)}<text x="60" y="96" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">زاوية حادة</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف الزاوية القائمة معاً!');
+ return `<div class="card c"><h1>الزاوية القائمة</h1><p>سنلاحظ زوايا الكتاب والطاولة والنافذة، ونتعلم كيف نعرف الزاوية القائمة ونعدّها في الأشكال.</p><div class="row">${pic('book',-15)}${pic('angle',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['زاوية الكتاب تشبه زاوية الطاولة، وكلتاهما قائمة',1],['زاوية الكتاب تشبه الهلال',0],['في الصورة 2: الزاوية فيها مربع صغير، فهي قائمة',1],['في الصورة 2: كل الزوايا قائمة',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذه زاوية كتابك وزاوية طاولتك. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('book')}الصورة 1</figure><figure>${pic('angle')}الصورة 2</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.shape=s.shape||'sq';s.marks=s.marks||{};s.g=s.g||{};say('اختر شكلاً، ثم اضغط على كل زاوية فيه لترى هل هي قائمة.');
+ return `<div class="card"><h2>نستكشف</h2><p>اضغط على شكل، ثم اضغط على كل زاوية من زواياه. الزاوية القائمة يظهر فيها مربع أخضر صغير.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.shape=='sq'?' sel':''}" onclick="shape('sq')" style="font-size:22px;font-weight:bold">المربع</button><div class="cap">${s.g.sq?'4 زوايا قائمة':'؟'}</div></div><div><button class="pc${s.shape=='re'?' sel':''}" onclick="shape('re')" style="font-size:22px;font-weight:bold">المستطيل</button><div class="cap">${s.g.re?'4 زوايا قائمة':'؟'}</div></div><div><button class="pc${s.shape=='tr'?' sel':''}" onclick="shape('tr')" style="font-size:22px;font-weight:bold">المثلث القائم</button><div class="cap">${s.g.tr?'زاوية قائمة واحدة':'؟'}</div></div></div><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('book',-12)}<p><b class="b">الزاوية القائمة</b>: تشبه زاوية الكتاب وزاوية الطاولة: ضلعاها متعامدان، أحدهما أفقي والآخر عمودي.</p></div><div>${pic('sqmark',14)}<p><b class="o">الرمز</b>: نرمز للزاوية القائمة بمربع صغير في رأس الزاوية، وقياسها 90 درجة.</p></div><div>${pic('square',-8)}<p><b class="r">في المربع والمستطيل</b>: كل زاوية من زواياهما قائمة، لذلك يبدو شكلاهما مضبوطا ومستقيما.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('book',-10)}<figcaption>زاوية الكتاب</figcaption></figure><figure>${pic('window',10)}<figcaption>زاوية النافذة</figcaption></figure><figure>${pic('table',-5)}<figcaption>زاوية الطاولة</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: إذا رأيت المربع الصغير في رأس الزاوية، فهي زاوية قائمة.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الزاوية القائمة.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الزاوية القائمة تشبه زاوية الكتاب، ونرمز لها بمربع صغير، وقياسها 90 درجة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'متعامدان',pre:'ضلعا الزاوية القائمة',post:'',t:'angle',k:-8,choices:['متعامدان','متوازيان'],h:'أحدهما أفقي والآخر عمودي، أي متعامدان.'},
+ {a:'90 درجة',pre:'قياس الزاوية القائمة',post:'',t:'sqmark',k:8,choices:['90 درجة','45 درجة'],h:'الزاوية القائمة قياسها 90 درجة.'}];
+const Q=[
+ {t:'img',q:'اضغط على الصورة التي فيها زاوية قائمة.',o:[['crescent',25],['book',-18],['circle',8]],a:1,why:'زاوية الكتاب قائمة، أما الهلال والدائرة فلا زاوية فيهما.',h:'أي صورة فيها زاوية مثل زاوية الكتاب؟'},
+ {t:'ch',q:'ما شكل الزاوية القائمة؟',o:['تشبه زاوية الكتاب','تشبه الهلال','تشبه الدائرة','تشبه الخط المستقيم'],a:0,why:'الزاوية القائمة تشبه زاوية الكتاب وزاوية الطاولة.',h:'فكّر في زاوية كتابك.'},
+ {t:'img',q:'اضغط على الرمز الذي يدل على الزاوية القائمة.',o:[['circmark',20],['trimark',-25],['sqmark',10]],a:2,why:'نرمز للزاوية القائمة بمربع صغير في رأس الزاوية.',h:'الرمز مربع صغير.'},
+ {t:'ch',q:'كم زاوية قائمة في المربع؟',p:pic('square'),o:['زاويتان','3 زوايا','4 زوايا','زاوية واحدة'],a:2,why:'في المربع 4 زوايا قائمة.',h:'عدّ الزوايا الخضراء في الصورة.'},
+ {t:'img',q:'اضغط على المثلث القائم.',o:[['tri',18],['rtri',-12],['acute',5]],a:1,why:'المثلث القائم فيه زاوية قائمة واحدة، ويظهر فيها المربع الصغير.',h:'ابحث عن المثلث الذي فيه مربع صغير.'},
+ {t:'ch',q:'ما قياس الزاوية القائمة؟',o:['45 درجة','90 درجة','180 درجة','360 درجة'],a:1,why:'الزاوية القائمة قياسها 90 درجة.',h:'الزاوية القائمة نصف الزاوية المستقيمة.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت زوايا الكتاب والطاولة. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل تشبه زاوية الكتاب الهلال؟',false)}}
+
+/* 2: الاستكشاف */
+const SHAPES={
+ sq:{corners:[[80,60],[280,60],[280,180],[80,180]],right:[1,1,1,1],label:'المربع',draw:c=>`<rect x="80" y="60" width="200" height="120" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>`},
+ re:{corners:[[60,70],[300,70],[300,170],[60,170]],right:[1,1,1,1],label:'المستطيل',draw:c=>`<rect x="60" y="70" width="240" height="100" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>`},
+ tr:{corners:[[90,180],[90,60],[270,180]],right:[1,0,0],label:'المثلث القائم',draw:c=>`<polygon points="90,180 90,60 270,180" fill="#fef3c7" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>`}
+};
+function shape(k){const s=S[2];s.shape=k;render()}
+function corner(k){const s=S[2];s.marks[s.shape+':'+k]=1;render()}
+function exDraw(){const s=S[2],sh=SHAPES[s.shape];
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=sh.draw();
+ sh.corners.forEach((c,k)=>{
+  const key=s.shape+':'+k,hit=s.marks[key];
+  if(hit&&sh.right[k])g+=`<g transform="translate(${c[0]},${c[1]})"><rect x="-14" y="-14" width="14" height="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/></g>`;
+  else if(hit)g+=`<circle cx="${c[0]}" cy="${c[1]}" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="${c[0]}" y="${c[1]+5}" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">✕</text>`;
+  g+=`<circle cx="${c[0]}" cy="${c[1]}" r="16" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" style="cursor:pointer" onclick="corner(${k})"><title>زاوية</title></circle>`;
+ });
+ g+=`<text x="180" y="225" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">${sh.label}: اضغط على كل زاوية</text>`;
+ $('#ex').innerHTML=g;
+ const done={sq:4,re:4,tr:1};
+ let n=0;sh.corners.forEach((c,k)=>{if(s.marks[s.shape+':'+k]&&sh.right[k])n++});
+ if(n>=done[s.shape])s.g[s.shape=='sq'?'sq':s.shape=='re'?'re':'tr']=1;
+ const parts=[];
+ if(s.g.sq)parts.push('في المربع 4 زوايا قائمة');
+ if(s.g.re)parts.push('في المستطيل 4 زوايا قائمة');
+ if(s.g.tr)parts.push('في المثلث القائم زاوية قائمة واحدة');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل زاوية في الشكل لترى هل هي قائمة.';
+ $('#chips').innerHTML=[['sq','المربع: 4 زوايا قائمة'],['re','المستطيل: 4 زوايا قائمة'],['tr','المثلث القائم: زاوية واحدة']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.sq&&s.g.re&&s.g.tr){s.done=1;nav();say('أحسنت! اكتشفت الزوايا القائمة في الأشكال. هيا نفسّرها.')}}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

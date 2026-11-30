@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقديم الأعداد الكسرية – المستوى الثالث ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.frac-big{font-size:40px;font-weight:bold;color:var(--o);text-align:center;margin:4px 0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات: بيتزا مقسمة إلى أجزاء متساوية، بعضها ملوّن */
+function fp(taken,total,show,tilt){
+ let s='<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate('+(tilt||0)+' 60 50)">';
+ const cx=60,cy=48,r=38;
+ for(let k=0;k<total;k++){
+  const a1=(-90+k*360/total)*Math.PI/180,a2=(-90+(k+1)*360/total)*Math.PI/180;
+  const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+  s+='<path d="M'+cx+' '+cy+' L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+(k<taken?'#f97316':'#fde68a')+'" stroke="#fff" stroke-width="2"/>';
+ }
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#d97706" stroke-width="2"/>';
+ if(show)s+='<text x="60" y="96" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">'+taken+'/'+total+'</text>';
+ return s+'</g></svg>';
+}
+function barSvg(taken,total){
+ let s='<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/>';
+ const w=100/total;
+ for(let k=0;k<total;k++){
+  s+='<rect x="'+(10+k*w).toFixed(1)+'" y="30" width="'+w.toFixed(1)+'" height="36" fill="'+(k<taken?'#f97316':'#fde68a')+'" stroke="#fff" stroke-width="2"/>';
+ }
+ s+='<rect x="10" y="30" width="100" height="36" fill="none" stroke="#d97706" stroke-width="2"/>';
+ s+='<text x="60" y="90" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">'+taken+'/'+total+'</text>';
+ return s+'</svg>';
+}
+function hqSvg(){
+ return '<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/>'
+ +'<circle cx="32" cy="42" r="24" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M32 18 A24 24 0 0 0 32 66 Z" fill="#f97316"/><circle cx="32" cy="42" r="24" fill="none" stroke="#d97706" stroke-width="2"/>'
+ +'<circle cx="88" cy="42" r="24" fill="#fde68a" stroke="#fff" stroke-width="2"/><path d="M88 18 A24 24 0 0 1 112 42 L88 42 Z" fill="#f97316"/><circle cx="88" cy="42" r="24" fill="none" stroke="#d97706" stroke-width="2"/>'
+ +'<text x="32" y="86" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">1/2</text>'
+ +'<text x="88" y="86" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">1/4</text></svg>';
+}
+function pic(t,tilt){
+ tilt=tilt||0;
+ if(t=='f14')return fp(1,4,1,tilt);
+ if(t=='f12')return fp(1,2,1,tilt);
+ if(t=='f35')return fp(3,5,1,tilt);
+ if(t=='f38')return fp(3,8,0,tilt);
+ if(t=='f58')return fp(5,8,0,tilt);
+ if(t=='f18')return fp(1,8,0,tilt);
+ if(t=='b35')return barSvg(3,5);
+ if(t=='choc')return barSvg(1,4);
+ if(t=='hq')return hqSvg();
+ return '';
+}
+const star=f=>'<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="'+(f?'#facc15':'#e2e8f0')+'" stroke="'+(f?'#ca8a04':'#cbd5e1')+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف الأعداد الكسرية معاً!');
+ return '<div class="card c"><h1>🍕 تقديم الأعداد الكسرية</h1><p>سنتعرف الكسر، ونقرأه ونكتبه، ونعرف البسط والمقام.</p><div class="row">'+pic('f14',-15)+pic('f12',15)+'</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>'},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى البيتزا. ماذا تلاحظ؟');
+ const o=[['البيتزا مقسمة إلى 4 أجزاء متساوية',1],['سلمى أكلت البيتزا كلها',0],['سلمى أكلت جزءا واحدا من 4 أجزاء',1],['البيتزا مقسمة إلى 3 أجزاء',0]];
+ return '<div class="card"><h2>الوضعية المشكلة</h2><p>هذه بيتزا سلمى: قسمتها أمها إلى 4 أجزاء متساوية، وأكلت سلمى جزءا واحدا. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>'+pic('f14')+'بيتزا سلمى</figure><figure>'+pic('f12')+'تفاحة مقسومة إلى نصفين</figure></div><div class="opts">'+o.map((x,k)=>'<button class="opt'+(s.f.includes(k)?' ok':s.w.includes(k)?' no':'')+'" '+(s.f.includes(k)||s.w.includes(k)?'disabled':'')+' onclick="obs('+k+','+x[1]+')">'+x[0]+'</button>').join('')+'</div></div>'},
+// 2 الاستكشاف
+()=>{const s=st();s.n=s.n||4;if(!s.taken||s.taken.length!==s.n)s.taken=Array(s.n).fill(false);s.g=s.g||{};say('قسّم البيتزا، ثم اضغط على أجزائها لتأخذ منها.');
+ return '<div class="card"><h2>نستكشف</h2><p>اختر عدد الأجزاء، ثم اضغط على أجزاء البيتزا لتأخذ منها، ولاحظ الكسر الذي يتكون.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><button class="pc'+(s.n==2?' sel':'')+'" onclick="setDiv(2)">جزآن</button><button class="pc'+(s.n==4?' sel':'')+'" onclick="setDiv(4)">4 أجزاء</button><button class="pc'+(s.n==8?' sel':'')+'" onclick="setDiv(8)">8 أجزاء</button></div><div class="frac-big" id="frac"></div><p class="tip">تلميح: خذ نصف البيتزا لتكتشف سر النصف! جزء واحد من جزأين، أو جزءان من 4 أجزاء.</p><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>'},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجد الكسور حولنا.');
+ return '<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>'+pic('f14',-12)+'<p><b class="b">ما الكسر؟</b>: الكسر يمثل جزءا من كل. جزء واحد من 4 أجزاء نكتبه 1/4 ونقرؤه: ربع.</p></div><div>'+pic('b35',14)+'<p><b class="o">البسط والمقام</b>: في الكسر 3/5، البسط 3 فوق الخط، والمقام 5 تحت الخط.</p></div><div>'+pic('hq',-8)+'<p><b class="r">النصف والربع</b>: النصف 1/2، والربع 1/4، والنصف أكبر من الربع.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>'+pic('f14',-10)+'<figcaption>بيتزا مقسمة إلى 4 أجزاء</figcaption></figure><figure>'+pic('choc',10)+'<figcaption>لوح شوكولاتة مقسم إلى 4 أجزاء</figcaption></figure><figure>'+pic('f12',-5)+'<figcaption>تفاحة مقسومة إلى نصفين</figcaption></figure></div></div>'},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return '<div class="card"><h2>نستنتج القاعدتين</h2>'+R.map((r,k)=>s.r[k]?'<div class="rule ok"><div class="mini">'+pic(r.t,r.k,1)+'</div><p>'+r.pre+' <b>'+r.a+'</b> '+r.post+'</p></div>':'<div class="rule"><p>'+r.pre+' <span class="blank">؟؟؟</span> '+r.post+'</p><div class="row">'+r.choices.map(w=>'<button class="opt" onclick="rl('+k+',\''+w+'\')">'+w+'</button>').join('')+'</div></div>').join('')+'<p class="tip">تذكّر: البسط فوق الخط والمقام تحته، والمقام يدل على عدد الأجزاء الكلية.</p></div>'},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الكسور.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return '<div class="card c"><h1>النتيجة النهائية</h1><div class="row">'+[...Array(6)].map((_,k)=>star(k<sc)).join('')+'</div><p class="score">'+sc+' / 6</p><p>'+m+'</p><p class="tip">البسط فوق الخط والمقام تحته، والمقام يدل على عدد الأجزاء الكلية.</p><button class="big" onclick="reset()">العب من جديد</button></div>'}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'جزءا',pre:'الكسر يمثل',post:'من كل.',t:'f14',k:-8,choices:['جزءا','كلا'],h:'الكسر يمثل جزءا من كل، وليس الكل.'},
+ {a:'المقام',pre:'الرقم الذي تحت الخط في الكسر هو',post:'، ويدل على عدد الأجزاء الكلية.',t:'f35',k:8,choices:['المقام','البسط'],h:'المقام تحت الخط، والبسط فوق الخط.'}];
+const Q=[
+ {t:'ch',q:'في الكسر 3/5، ما المقام؟',o:['3','5','8','2'],a:1,why:'المقام هو الرقم الذي تحت الخط، وهو 5.',h:'المقام تحت الخط.'},
+ {t:'ch',q:'قسمت أم سلمى الكعكة إلى 4 أجزاء متساوية، وأكلت سلمى جزءا واحدا. ما الكسر الذي أكلته؟',o:['1/2','1/4','4/1','3/4'],a:1,why:'جزء واحد من 4 أجزاء هو 1/4.',h:'جزء واحد من 4 أجزاء.'},
+ {t:'ch',q:'ما الكسر الذي يمثل النصف؟',o:['1/3','1/4','1/2','2/3'],a:2,why:'النصف هو جزء من جزأين متساويين، ونكتبه 1/2.',h:'النصف هو جزء من جزأين متساويين.'},
+ {t:'img',q:'قسمت بيتزا إلى 8 أجزاء متساوية، وأكل يوسف 3 أجزاء. ما الكسر الذي أكله؟ اضغط على الصورة المناسبة.',o:[['f38',25],['f58',-18],['f18',8]],a:0,why:'3 أجزاء من 8 أجزاء هي 3/8.',h:'عدّ الأجزاء الملونة في كل صورة.'},
+ {t:'ch',q:'قرأ عمر 3 صفحات من كتاب فيه 5 صفحات. ما الكسر الذي قرأه؟',o:['5/3','3/5','2/5','1/5'],a:1,why:'3 صفحات من 5 صفحات هي 3/5.',h:'3 صفحات من 5 صفحات.'},
+ {t:'ch',q:'أي كلمة فيها همزة في وسطها؟',o:['أكل','سأل','كتب','شرب'],a:1,why:'كلمة «سأل» فيها همزة في وسطها.',h:'أي كلمة في وسطها همزة؟'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن البيتزا مقسمة إلى أجزاء متساوية. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى البيتزا: كم جزءا فيها؟',false)}}
+
+/* 2: الاستكشاف */
+function setDiv(n){const s=S[2];s.n=n;s.taken=Array(n).fill(false);s.g.div=1;render()}
+function slice(k){const s=S[2];s.taken[k]=!s.taken[k];exDraw()}
+function exDraw(){const s=S[2],n=s.n,cx=180,cy=105,r=85;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ for(let k=0;k<n;k++){
+  const a1=(-90+k*360/n)*Math.PI/180,a2=(-90+(k+1)*360/n)*Math.PI/180;
+  const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+  g+='<path d="M'+cx+' '+cy+' L'+x1.toFixed(1)+' '+y1.toFixed(1)+' A'+r+' '+r+' 0 0 1 '+x2.toFixed(1)+' '+y2.toFixed(1)+' Z" fill="'+(s.taken[k]?'#f97316':'#fde68a')+'" stroke="#fff" stroke-width="3" style="cursor:pointer" onclick="slice('+k+')"><title>جزء '+(k+1)+'</title></path>';
+ }
+ g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#d97706" stroke-width="3"/>';
+ $('#ex').innerHTML=g;
+ const c=s.taken.filter(Boolean).length;
+ $('#frac').textContent=c+'/'+n;
+ const half=c>0&&c*2===n;
+ if(c>=1)s.g.take=1;
+ if(half)s.g.half=1;
+ $('#msg').textContent=c===0?'اضغط على أجزاء البيتزا لتأخذ منها.':'أخذت '+c+' من '+n+' أجزاء: الكسر '+c+'/'+n+'.'+(half?' هذا هو النصف!':'');
+ $('#chips').innerHTML=[['div','قسّمنا الكل إلى أجزاء متساوية'],['take','البسط هو عدد الأجزاء المأخوذة'],['half','النصف هو 1/2 أو 2/4 أو 4/8']].map(([cc,t])=>'<span class="chip'+(s.g[cc]?' on':'')+'">'+t+'</span>').join('');
+ if(!s.done&&s.g.div&&s.g.take&&s.g.half){s.done=1;nav();say('أحسنت! اكتشفت الكسر والنصف. هيا نفسّر ما وجدناه.')}}
+hooks[2]=()=>{exDraw()};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b='<div class="grid3">'+q.o.map((o,k)=>'<button class="pc'+cl(k)+'" '+dis(k)+' onclick="ans('+k+')" aria-label="صورة '+(k+1)+'">'+pic(o[0],o[1])+'</button>').join('')+'</div>';
+ if(q.t=='ch')b='<div class="opts">'+q.o.map((o,k)=>'<button class="opt'+cl(k)+'" '+dis(k)+' onclick="ans('+k+')">'+o+'</button>').join('')+'</div>';
+ if(s.d)st().done=1;
+ return '<div class="card"><h2>التطبيق والتقويم</h2><p><b>'+q.q+'</b></p>'+b+(s.fb?'<div class="fb '+(s.fb.ok?'ok':'no')+'">'+s.fb.t+'</div>':'')+'</div>'}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قياس الأطوال: المتر والسنتيمتر – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+
+/* رسومات */
+function numBox(n,fs){
+ return `<text x="60" y="56" font-size="${fs||16}" font-weight="bold" fill="#2563eb" text-anchor="middle">${n}</text>`;
+}
+function pic(t,tilt=0,mark=false){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='door')s+=`<rect x="38" y="12" width="44" height="76" rx="4" fill="#b45309"/><rect x="46" y="20" width="28" height="30" rx="3" fill="#fde68a"/><circle cx="74" cy="56" r="3" fill="#facc15"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الباب 2 م</text>`;
+ if(t=='pencil')s+=`<path d="M20 70 L88 34 L96 42 L28 78 Z" fill="#facc15"/><path d="M88 34 L96 42 L100 30 L96 26 Z" fill="#f97316"/><path d="M96 26 L100 30 L104 24 L100 22 Z" fill="#1e293b"/><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">القلم 15 سم</text>`;
+ if(t=='board')s+=`<rect x="14" y="18" width="92" height="52" rx="4" fill="#16a34a" stroke="#78350f" stroke-width="4"/><text x="60" y="50" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">السبورة</text><text x="60" y="88" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">السبورة 3 م</text>`;
+ if(t=='book')s+=`<rect x="30" y="16" width="60" height="62" rx="4" fill="#2563eb"/><rect x="36" y="22" width="48" height="50" rx="3" fill="#fff"/><text x="60" y="46" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">كتابي</text><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الكتاب 20 سم</text>`;
+ if(t=='finger')s+=`<path d="M52 88 L52 40 Q52 26 60 26 Q68 26 68 40 L68 88 Z" fill="#fcd9b8" stroke="#f97316" stroke-width="3"/><text x="60" y="97" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الإصبع 5 سم</text>`;
+ if(t=='ruler')s+=`<rect x="12" y="34" width="96" height="26" rx="4" fill="#facc15" stroke="#b45309" stroke-width="2"/>`+[0,10,20,30].map((v,k)=>`<line x1="${22+k*24}" y1="34" x2="${22+k*24}" y2="46" stroke="#1e293b" stroke-width="2"/><text x="${22+k*24}" y="56" font-size="9" font-weight="bold" fill="#1e293b" text-anchor="middle">${v}</text>`).join('')+`<text x="60" y="78" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">المسطرة 30 سم</text>`;
+ if(t=='m100')s+=numBox('1 م = 100 سم',13);
+ if(t=='m1')s+=numBox('1 م');
+ if(t=='m2')s+=numBox('2 م');
+ if(t=='m3')s+=numBox('3 م');
+ if(t=='cm30')s+=numBox('30 سم');
+ if(t=='cm10')s+=numBox('10 سم');
+ if(t=='room')s+=`<rect x="16" y="14" width="88" height="64" rx="4" fill="#e0f2fe" stroke="#2563eb" stroke-width="3"/><rect x="48" y="44" width="24" height="34" rx="2" fill="#b45309"/><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الغرفة 4 م</text>`;
+ if(t=='table')s+=`<rect x="18" y="34" width="84" height="12" rx="3" fill="#92400e"/><rect x="26" y="46" width="8" height="34" fill="#92400e"/><rect x="86" y="46" width="8" height="34" fill="#92400e"/><text x="60" y="92" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الطاولة 2 م</text>`;
+ if(t=='apple')s+=`<circle cx="60" cy="56" r="24" fill="#dc2626"/><path d="M60 32 Q60 20 72 16" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">التفاحة 8 سم</text>`;
+ if(t=='ball')s+=`<circle cx="60" cy="50" r="26" fill="#f97316"/><path d="M60 24 Q74 50 60 76 M60 24 Q46 50 60 76" fill="none" stroke="#fff" stroke-width="3"/><text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">الكرة 20 سم</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نقيس الأطوال معاً!');
+ return `<div class="card c"><h1>قياس الأطوال: المتر والسنتيمتر</h1><p>سنتعلم كيف نقيس الأشياء الكبيرة بالمتر والأشياء الصغيرة بالسنتيمتر.</p><div class="row">${pic('door',-15)}${pic('pencil',15)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['في الصورة 1: الباب طويل، نقيسه بالمتر',1],['في الصورة 1: الباب صغير، نقيسه بالسنتيمتر',0],['في الصورة 2: القلم صغير، نقيسه بالسنتيمتر',1],['في الصورة 2: القلم طويل، نقيسه بالمتر',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذا باب بيتك، وهذا قلمك الجميل. هل نقيسهما بنفس الوحدة؟ اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('door')}الصورة 1</figure><figure>${pic('pencil')}الصورة 2</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.m=s.m??1;s.g=s.g||{};say('اضغط على كل وحدة لتتعرف عليها، وحرّك المنزلق لترى كم سنتيمتراً في الأمتار.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذه مسطرة طويلة طولها متر واحد، وفيها 100 سنتيمتر. اضغط على كل وحدة، ثم جرّب منزلق الأمتار.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.m?' ok':''}${s.info=='m'?' sel':''}" onclick="grp('m')" style="font-size:26px;font-weight:bold">المتر (م)</button><div class="cap">للأشياء الكبيرة</div></div><div><button class="pc${s.clicked.cm?' ok':''}${s.info=='cm'?' sel':''}" onclick="grp('cm')" style="font-size:26px;font-weight:bold">السنتيمتر (سم)</button><div class="cap">للأشياء الصغيرة</div></div><div><button class="pc${s.clicked.eq?' ok':''}" onclick="grp('eq')" style="font-size:26px;font-weight:bold">1 م = 100 سم</button><div class="cap">قاعدة التحويل</div></div></div><p>عدد الأمتار: <b id="vb">${s.m} م</b></p><input id="rg" type="range" min="1" max="3" step="1" value="${s.m}" dir="ltr" aria-label="عدد الأمتار"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('door',-12)}<p><b class="b">المتر</b>: وحدة كبيرة، نرمز لها بـ م. نقيس بها طول الباب والسبورة والغرفة.</p></div><div>${pic('pencil',14)}<p><b class="o">السنتيمتر</b>: وحدة صغيرة، نرمز لها بـ سم. نقيس بها طول القلم والكتاب والإصبع.</p></div><div>${pic('m100',-8)}<p><b class="r">التحويل</b>: المتر الواحد يساوي 100 سنتيمتر، مثل 1 درهم = 100 سنتيم.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('board',-10)}<figcaption>السبورة 3 م</figcaption></figure><figure>${pic('book',10)}<figcaption>الكتاب 20 سم</figcaption></figure><figure>${pic('ball',-5)}<figcaption>الكرة 20 سم</figcaption></figure></div><h3>من الأقصر إلى الأطول</h3><p class="c"><b>10 سم</b> &lt; <b>50 سم</b> &lt; <b>1 م</b> &lt; <b>2 م</b></p><p>تذكّر: 1 م = 100 سم، فهو أطول من 50 سم.</p></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: 1 م = 100 سم، مثل 1 درهم = 100 سنتيم.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل قياس الأطوال.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الأشياء الكبيرة نقيسها بالمتر، والصغيرة بالسنتيمتر. وتذكّر: 1 م = 100 سم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'المتر',pre:'الأشياء الكبيرة مثل الباب والسبورة نقيسها بـ',post:'',t:'door',k:-8,choices:['المتر','السنتيمتر'],h:'الباب كبير، فنستعمل الوحدة الكبيرة: المتر.'},
+ {a:'100 سنتيمتر',pre:'المتر الواحد يساوي',post:'',t:'m100',k:8,choices:['100 سنتيمتر','10 سنتيمترات'],h:'المتر الواحد = 100 سنتيمتر، مثل الدرهم.'}];
+const Q=[
+ {t:'ch',q:'كم سنتيمتراً في المتر الواحد؟',o:['100','10','1000'],a:0,why:'المتر الواحد = 100 سنتيمتر.',h:'تذكّر الدرهم: 1 درهم = 100 سنتيم.'},
+ {t:'ch',q:'بماذا نقيس طول القلم؟',p:pic('pencil'),o:['المتر','السنتيمتر','الكيلومتر'],a:1,why:'القلم صغير، فنقيسه بالسنتيمتر.',h:'القلم صغير، فبماذا نقيس الأشياء الصغيرة؟'},
+ {t:'ch',q:'بماذا نقيس طول السبورة؟',p:pic('board'),o:['السنتيمتر','المتر','المليمتر'],a:1,why:'السبورة كبيرة، فنقيسها بالمتر.',h:'السبورة كبيرة، فنستعمل الوحدة الكبيرة.'},
+ {t:'sl',q:'حرّك المنزلق حتى تجد كم سنتيمتراً في مترين، ثم اضغط «تحقق».',min:0,max:300,step:10,def:100,target:200,show:v=>fmt(v)+' سم',why:'متر واحد = 100 سم، فمتران = 100 + 100 = 200 سم.',h:'متر واحد = 100 سم، فمتران = 100 + 100.'},
+ {t:'mt',q:'اضغط على صورة، ثم على العدد المناسب لها.',it:[['m1',0],['m2',0],['m3',0]],W:['100 سم','200 سم','300 سم'],ws:[1,2,0],why:'المتر الواحد = 100 سم، فمتران = 200 سم، وثلاثة أمتار = 300 سم.',h:'عدّ: كل متر فيه 100 سنتيمتر.'},
+ {t:'img',q:'اضغط على الصورة التي فيها متر واحد.',o:[['cm30',12],['m1',-12],['cm10',8]],a:1,why:'1 م هو المتر الواحد، أما 30 سم و10 سم فأقصر منه.',h:'ابحث عن الرمز م.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الباب والقلم. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى الصورتين: أيهما أكبر، الباب أم القلم؟',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2],c=s.clicked;
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ g+=`<rect x="20" y="80" width="320" height="34" rx="6" fill="#facc15" stroke="#b45309" stroke-width="2"/>`;
+ for(let k=0;k<=10;k++){const x=20+k*32;g+=`<line x1="${x}" y1="80" x2="${x}" y2="${k%5==0?104:96}" stroke="#1e293b" stroke-width="2"/>`;if(k%5==0)g+=`<text x="${x}" y="128" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">${k*10}</text>`}
+ g+=`<text x="180" y="60" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">مسطرة طولها 1 متر = 100 سنتيمتر</text>`;
+ g+=`<text x="180" y="160" font-size="15" font-weight="bold" fill="#16a34a" text-anchor="middle">${s.m} م = ${s.m*100} سم</text>`;
+ g+=`<text x="180" y="188" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">كل 10 سنتيمترات خط طويل على المسطرة</text>`;
+ g+=`<text x="180" y="212" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">طول إصبعك نحو 5 سم، وطول قلمك نحو 15 سم</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='m')parts.push('المتر: وحدة كبيرة، نقيس بها الباب والسبورة والغرفة');
+ if(s.info=='cm')parts.push('السنتيمتر: وحدة صغيرة، نقيس بها القلم والكتاب والإصبع');
+ if(s.info=='eq')parts.push('1 م = 100 سم، مثل 1 درهم = 100 سنتيم');
+ if(s.t)parts.push(s.m+' م = '+(s.m*100)+' سم');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل وحدة لتتعرف عليها، وحرّك المنزلق للأمتار.';
+ $('#vb').textContent=s.m+' م';
+ if(c.m||c.cm)s.g.u=1;if(c.m&&c.cm)s.g.both=1;if(s.t)s.g.eq=1;
+ $('#chips').innerHTML=[['u','كل وحدة لها أشياؤها'],['both','الكبيرة بالمتر والصغيرة بالسنتيمتر'],['eq','1 م = 100 سم']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.u&&s.g.both&&s.g.eq){s.done=1;nav();say('أحسنت! اكتشفت المتر والسنتيمتر. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.m=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر العدد المناسب لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[4];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الكلمة. تلميح: '+q.h}}
+ render()}
+hooks[8]=()=>{const s=S[8],q=Q[3],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[3];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

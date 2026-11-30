@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنشاء أشكال هندسية (1): المربع والمستطيل – المستوى الثاني ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.board{width:100%;max-width:520px;display:block;margin:6px auto;border:4px solid #bfdbfe;border-radius:14px;touch-action:none;background:#f8fafc}
+input[type=range]{width:100%;max-width:520px;display:block;margin:6px auto;height:38px;accent-color:var(--o)}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+function rectWithLabels(x,y,w,h,fill,top,bottom,side){
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#1e293b" stroke-width="3"/>`
+ +`<text x="${x+w/2}" y="${y-6}" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">${top}</text>`
+ +(side?`<text x="${x+w+6}" y="${y+h/2+4}" font-size="12" font-weight="bold" fill="#1e293b">${side}</text>`:'')
+ +(bottom?`<text x="${x+w/2}" y="${y+h+16}" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">${bottom}</text>`:'');
+}
+function sqShape(x,y,s,fill,lab){
+ let g=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${fill}" stroke="#1e293b" stroke-width="3"/>`;
+ // علامات تساوي على الأضلاع الأربعة
+ g+=`<line x1="${x+s/2-5}" y1="${y}" x2="${x+s/2+5}" y2="${y}" stroke="#dc2626" stroke-width="3"/>`;
+ g+=`<line x1="${x+s/2-5}" y1="${y+s}" x2="${x+s/2+5}" y2="${y+s}" stroke="#dc2626" stroke-width="3"/>`;
+ g+=`<line x1="${x}" y1="${y+s/2-5}" x2="${x}" y2="${y+s/2+5}" stroke="#dc2626" stroke-width="3"/>`;
+ g+=`<line x1="${x+s}" y1="${y+s/2-5}" x2="${x+s}" y2="${y+s/2+5}" stroke="#dc2626" stroke-width="3"/>`;
+ if(lab)g+=`<text x="${x+s/2}" y="${y+s/2+5}" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">${lab}</text>`;
+ return g;
+}
+function pic(t,tilt=0){
+ let s=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="rotate(${tilt} 60 50)">`;
+ if(t=='win')s+=`<rect x="30" y="18" width="60" height="60" fill="#93c5fd" stroke="#1e293b" stroke-width="3"/><line x1="60" y1="18" x2="60" y2="78" stroke="#1e293b" stroke-width="3"/><line x1="30" y1="48" x2="90" y2="48" stroke="#1e293b" stroke-width="3"/><text x="60" y="94" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">نافذة مربعة</text>`;
+ if(t=='door')s+=`<rect x="38" y="12" width="44" height="76" fill="#f59e0b" stroke="#1e293b" stroke-width="3"/><circle cx="74" cy="52" r="4" fill="#1e293b"/><text x="60" y="97" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">باب مستطيل</text>`;
+ if(t=='sq')s+=sqShape(32,16,56,'#60a5fa','4 سم');
+ if(t=='sq5')s+=sqShape(32,16,56,'#60a5fa','5 سم');
+ if(t=='rect')s+=rectWithLabels(14,28,92,44,'#fdba74','6 سم','الطول 6 سم','3 سم');
+ if(t=='rect63')s+=rectWithLabels(14,28,92,44,'#fdba74','6 سم','طوله 6 سم','3 سم');
+ if(t=='rect42')s+=rectWithLabels(22,30,76,40,'#fca5a5','4 سم','طوله 4 سم','2 سم');
+ if(t=='rect52')s+=rectWithLabels(18,30,84,40,'#fde68a','5 سم','طوله 5 سم','2 سم');
+ if(t=='tri')s+=`<polygon points="60,14 100,82 20,82" fill="#86efac" stroke="#1e293b" stroke-width="3"/><text x="60" y="97" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">مثلث: 3 أضلاع</text>`;
+ if(t=='ruler')s+=`<rect x="8" y="34" width="104" height="26" rx="4" fill="#facc15" stroke="#1e293b" stroke-width="3"/>`+[0,1,2,3,4,5,6,7,8,9,10].map(k=>`<line x1="${12+k*9.6}" y1="34" x2="${12+k*9.6}" y2="${k%5==0?46:40}" stroke="#1e293b" stroke-width="2"/>`).join('')+`<text x="60" y="78" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">مسطرة: نرسم ونقيس</text>`;
+ if(t=='book')s+=`<rect x="24" y="18" width="72" height="62" fill="#f472b6" stroke="#1e293b" stroke-width="3"/><line x1="36" y1="18" x2="36" y2="80" stroke="#1e293b" stroke-width="3"/><line x1="46" y1="32" x2="88" y2="32" stroke="#fff" stroke-width="3"/><line x1="46" y1="46" x2="88" y2="46" stroke="#fff" stroke-width="3"/><line x1="46" y1="60" x2="88" y2="60" stroke="#fff" stroke-width="3"/><text x="60" y="94" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">كتاب مستطيل</text>`;
+ return s+'</g></svg>';
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الرياضيات. هيا نكتشف المربع والمستطيل معاً!');
+ return `<div class="card c"><h1>إنشاء أشكال هندسية (1): المربع والمستطيل</h1><p>سنلاحظ ونجرّب ونكتشف المربع والمستطيل، ثم نرسمهما بالمسطرة.</p><div class="row">${pic('win',-12)}${pic('door',12)}</div><button class="big" onclick="go(1)">ابدأ اللعب</button></div>`},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('انظر جيداً إلى الصورتين. ماذا تلاحظ؟');
+ const o=[['النافذة مربعة: أضلاعها الأربعة متساوية',1],['الباب مستطيل: أطول من عرضه',1],['النافذة أطول من عرضها',0],['للباب أربعة أضلاع متساوية',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>هذه نافذة بيتك وباب بيتك. اضغط على كل ملاحظة صحيحة.</p><div class="row"><figure>${pic('win')}الصورة 1</figure><figure>${pic('door')}الصورة 2</figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف
+()=>{const s=st();s.clicked=s.clicked||{};s.len=s.len??4;s.g=s.g||{};say('اضغط على كل زر لتتعرف على الشكل، وحرّك المنزلق لطول ضلع المربع.');
+ return `<div class="card"><h2>نستكشف</h2><p>هذا مربع ومستطيل ومسطرة. اضغط على كل زر، ثم جرّب منزلق طول ضلع المربع.</p><svg id="ex" viewBox="0 0 360 240" class="board"></svg><div class="grid3"><div><button class="pc${s.clicked.sq?' ok':''}${s.info=='sq'?' sel':''}" onclick="grp('sq')" style="font-size:24px;font-weight:bold">المربع</button><div class="cap">4 أضلاع متساوية</div></div><div><button class="pc${s.clicked.rect?' ok':''}${s.info=='rect'?' sel':''}" onclick="grp('rect')" style="font-size:24px;font-weight:bold">المستطيل</button><div class="cap">طول وعرض</div></div><div><button class="pc${s.clicked.ruler?' ok':''}${s.info=='ruler'?' sel':''}" onclick="grp('ruler')" style="font-size:24px;font-weight:bold">المسطرة</button><div class="cap">نرسم ونقيس</div></div></div><p>طول ضلع المربع: <b id="vb">${s.len} سم</b> · مجموع أضلاعه الأربعة: <b id="vs">${s.len*4} سم</b></p><input id="rg" type="range" min="3" max="6" step="1" value="${s.len}" dir="ltr" aria-label="طول ضلع المربع"><div id="msg" class="msg"></div><div class="chips" id="chips"></div></div>`},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات، ثم انظر أين نجدها حولنا.');
+ return `<div class="card"><h2>نفسّر ما اكتشفناه</h2><div class="exp"><div>${pic('sq',-12)}<p><b class="b">المربع</b>: له 4 أضلاع متساوية في الطول و4 زوايا قائمة.</p></div><div>${pic('rect',14)}<p><b class="o">المستطيل</b>: له 4 أضلاع و4 زوايا قائمة، فيه ضلعان طويلان وضلعان قصيران.</p></div><div>${pic('ruler',-8)}<p><b class="r">المسطرة</b>: نرسم بها الخطوط المستقيمة ونقيس الأطوال، ثم نتأكد بعد الرسم.</p></div></div><h3>أين نجدها حولنا؟</h3><div class="exp"><figure>${pic('win',-10)}<figcaption>نافذة مربعة</figcaption></figure><figure>${pic('door',10)}<figcaption>باب مستطيل</figcaption></figure><figure>${pic('book',-5)}<figcaption>كتاب مستطيل</figcaption></figure></div></div>`},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><div class="mini">${pic(r.t,r.k,1)}</div><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.choices.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: في المستطيل، الطول هو الضلع الطويل، والعرض هو الضلع القصير.</p></div>`},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الأشكال الهندسية.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المربع أضلاعه متساوية، والمستطيل ضلعان طويلان وضلعان قصيران، والضلعان المتقابلان متساويان.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'متساوية',pre:'أضلاع المربع الأربعة',post:'في الطول.',t:'sq',k:-8,choices:['متساوية','مختلفة'],h:'أضلاع المربع كلها مثل بعضها في الطول.'},
+ {a:'متساويان',pre:'في المستطيل، الضلعان المتقابلان',post:'في الطول.',t:'rect',k:8,choices:['متساويان','مختلفان'],h:'الضلع المقابل للضلع الطويل يساويه في الطول.'}];
+const Q=[
+ {t:'ch',q:'كم ضلعا في المربع؟',p:pic('sq'),o:['3 أضلاع','4 أضلاع','5 أضلاع'],a:1,why:'للمربع 4 أضلاع متساوية في الطول.',h:'عدّ أضلاع المربع في الصورة.'},
+ {t:'img',q:'اضغط على الشكل الذي أضلاعه الأربعة متساوية.',o:[['sq',0],['rect',0],['tri',0]],a:0,why:'المربع وحده أضلاعه الأربعة متساوية.',h:'أي شكل أضلاعه كلها مثل بعضها؟'},
+ {t:'ch',q:'بأي أداة نرسم أضلاع المربع مستقيمة؟',p:pic('ruler'),o:['المسطرة','الملعقة','المقص'],a:0,why:'بالمسطرة نرسم الخطوط المستقيمة ونقيس الأطوال.',h:'بها نقيس الأطوال ونرسم الخطوط المستقيمة.'},
+ {t:'ch',q:'كم زاوية قائمة في المستطيل؟',p:pic('rect'),o:['زاويتان','3 زوايا','4 زوايا'],a:2,why:'للمستطيل 4 زوايا، وكلها قائمة.',h:'عدّ زوايا المستطيل في الصورة.'},
+ {t:'mt',q:'اضغط على صورة، ثم على الجملة المناسبة لها.',it:[['rect63',0],['rect42',0],['rect52',0]],W:['الضلع المقابل للطويل 6 سم','الضلع المقابل للطويل 4 سم','الضلع المقابل للطويل 5 سم'],ws:[2,0,1],why:'في المستطيل، الضلعان المتقابلان متساويان في الطول.',h:'الضلع المقابل للضلع الطويل يساويه في الطول.'},
+ {t:'sl',q:'مربع ضلعه 5 سم. حرّك المنزلق حتى تجد مجموع أطوال أضلاعه الأربعة، ثم اضغط «تحقق».',min:0,max:30,step:5,def:10,target:20,show:v=>v+' سم',why:'5 + 5 + 5 + 5 = 20 سم.',h:'اجمع 5 أربع مرات.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الفرق بين الصورتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى الصورتين.',false)}}
+
+/* 2: الاستكشاف */
+function grp(k){const s=S[2];s.clicked[k]=1;s.info=k;render()}
+function exDraw(){const s=S[2];
+ let g='<rect width="360" height="240" fill="#f8fafc"/>';
+ // مربع
+ g+=`<rect x="30" y="55" width="110" height="110" fill="#60a5fa" stroke="#1e293b" stroke-width="4"/>`;
+ g+=`<text x="85" y="45" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">${s.len} سم</text>`;
+ g+=`<text x="85" y="190" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">${s.len} سم</text>`;
+ g+=`<text x="20" y="114" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="end">${s.len} سم</text>`;
+ g+=`<text x="85" y="225" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">المربع</text>`;
+ // مستطيل
+ g+=`<rect x="200" y="80" width="130" height="60" fill="#fdba74" stroke="#1e293b" stroke-width="4"/>`;
+ g+=`<text x="265" y="70" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">6 سم</text>`;
+ g+=`<text x="340" y="114" font-size="14" font-weight="bold" fill="#1e293b">3 سم</text>`;
+ g+=`<text x="265" y="225" font-size="14" font-weight="bold" fill="#f97316" text-anchor="middle">المستطيل</text>`;
+ $('#ex').innerHTML=g;
+ const parts=[];
+ if(s.info=='sq')parts.push('المربع: 4 أضلاع متساوية و4 زوايا قائمة.');
+ if(s.info=='rect')parts.push('المستطيل: ضلعان طويلان وضلعان قصيران و4 زوايا قائمة.');
+ if(s.info=='ruler')parts.push('المسطرة: نرسم بها الخطوط المستقيمة ونقيس الأطوال.');
+ if(s.t)parts.push('مجموع أضلاع المربع = '+s.len+' + '+s.len+' + '+s.len+' + '+s.len+' = '+(s.len*4)+' سم');
+ $('#msg').textContent=parts.length?parts.join(' · '):'اضغط على كل زر لتتعرف على الشكل، وحرّك المنزلق لطول ضلع المربع.';
+ const vb=$('#vb'),vs=$('#vs');if(vb)vb.textContent=s.len+' سم';if(vs)vs.textContent=(s.len*4)+' سم';
+ if(s.clicked.sq)s.g.sq=1;if(s.clicked.rect)s.g.rect=1;if(s.clicked.ruler||s.t)s.g.ruler=1;
+ $('#chips').innerHTML=[['sq','للمربع 4 أضلاع متساوية'],['rect','للمستطيل ضلعان طويلان وضلعان قصيران'],['ruler','نقيس بالمسطرة ونتأكد']].map(([c,t])=>`<span class="chip${s.g[c]?' on':''}">${t}</span>`).join('');
+ if(!s.done&&s.g.sq&&s.g.rect&&s.g.ruler){s.done=1;nav();say('أحسنت! اكتشفت المربع والمستطيل. هيا نفسّرها.')}}
+hooks[2]=()=>{const s=S[2],rg=$('#rg');exDraw();
+ rg.oninput=()=>{s.len=+rg.value;s.t=1;exDraw()}};
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=Q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ let b='';
+ if(q.t=='img')b=`<div class="grid3">${q.o.map((o,k)=>`<button class="pc${cl(k)}" ${dis(k)} onclick="ans(${k})" aria-label="صورة ${k+1}">${pic(o[0],o[1])}</button>`).join('')}</div>`;
+ if(q.t=='ch')b=`<div class="row">${q.p||''}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k})">${o}</button>`).join('')}</div>`;
+ if(q.t=='mt'){s.m=s.m||[0,0,0];b=`<div class="grid3">${q.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${pic(o[0],o[1])}</button><div class="cap">${s.m[k]?q.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${q.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${q.W[w]}</button>`).join('')}</div>`}
+ if(q.t=='sl'){s.a=s.a??q.def;b=`<div class="msg" id="sv"></div><input id="rr" type="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${s.a}" dir="ltr" aria-label="المنزلق"><div class="row"><button onclick="slchk()" ${s.d?'disabled':''}>تحقق</button></div>`}
+ if(s.d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p>${b}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(k){const q=Q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر الجملة المناسبة لهذه الصورة.')}
+function pW(w){const s=st(),q=Q[i-5];
+ if(s.si==null){say('اضغط أولاً على صورة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;if(s.m.every(x=>x))fin(s,q)}
+ else{s.bad=1;s.fb={ok:0,t:'ليست هذه الجملة. تلميح: '+q.h}}
+ render()}
+hooks[10]=()=>{const s=S[10],q=Q[5],rg=$('#rr');if(!rg)return;
+ const show=()=>{$('#sv').textContent=q.show(s.a)};
+ show();rg.oninput=()=>{if(s.d)return;s.a=+rg.value;show()}};
+function slchk(){const s=st(),q=Q[5];if(s.d)return;
+ if(Math.abs(s.a-q.target)<0.001)fin(s,q);else{s.bad=1;s.fb={ok:0,t:'ليس بعد. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
