@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدولة السعدية: ازدهار اقتصادي – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#166534;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #14532d}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #14532d}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.qblock{border:3px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin:10px 0}
+.qblock h3{color:var(--b)}
+.tf{display:grid;gap:10px;margin:10px 0}
+.tfrow{display:flex;gap:8px;align-items:center;background:#f8fafc;border:3px solid #e2e8f0;border-radius:14px;padding:8px 10px}
+.tfrow.done{border-color:var(--g);background:#f0fdf4}
+.tfrow p{flex:1;margin:0;font-weight:bold}
+.tfrow button{padding:6px 14px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},QS={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','استكشاف 1/3','استكشاف 2/3','استكشاف 3/3','تفسير 1/3','تفسير 2/3','تفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const sceneCoast=`<svg viewBox="0 0 320 160" class="st" role="img"><rect width="320" height="160" rx="14" fill="#bae6fd"/><circle cx="272" cy="28" r="18" fill="#fde047"/><path d="M0 108 Q80 94 160 108 T320 108 V160 H0z" fill="#38bdf8"/><path d="M0 126 Q80 112 160 126 T320 126 V160 H0z" fill="#0284c7"/><g><path d="M60 92h70l-8 16H68z" fill="#92400e"/><path d="M88 92V52l34 40z" fill="#fef3c7" stroke="#92400e" stroke-width="2"/><path d="M122 52v40" stroke="#92400e" stroke-width="3"/></g><g><rect x="218" y="66" width="60" height="34" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="3"/><rect x="228" y="48" width="14" height="20" fill="#fde68a" stroke="#92400e" stroke-width="3"/><rect x="254" y="48" width="14" height="20" fill="#fde68a" stroke="#92400e" stroke-width="3"/></g></svg>`;
+const mapDraa=`<svg viewBox="0 0 320 120" class="st" role="img"><rect width="320" height="120" rx="14" fill="#fef3c7"/><circle cx="62" cy="60" r="28" fill="#fde68a" stroke="#d97706" stroke-width="3"/><text x="62" y="67" text-anchor="middle" font-size="17" font-weight="bold" fill="#92400e">درعة</text><path d="M98 60h104" stroke="#166534" stroke-width="4"/><path d="M202 48l16 12-16 12z" fill="#166534"/><circle cx="252" cy="60" r="28" fill="#bbf7d0" stroke="#166534" stroke-width="3"/><text x="252" y="67" text-anchor="middle" font-size="17" font-weight="bold" fill="#14532d">مراكش</text></svg>`;
+const battlePic=`<svg viewBox="0 0 320 140" class="st" role="img"><rect width="320" height="140" rx="14" fill="#fee2e2"/><g>${[70,160,250].map(x=>`<g transform="translate(${x-22} 18)"><path d="M0 26 L7 4 L14 18 L22 4 L29 18 L36 4 L44 26 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="7" cy="4" r="3" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="22" cy="4" r="3" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><circle cx="37" cy="4" r="3" fill="#facc15" stroke="#ca8a04" stroke-width="2"/></g>`).join('')}</g><text x="160" y="108" text-anchor="middle" font-size="22" font-weight="bold" fill="#991b1b">وادي المخازن 1578م</text><text x="160" y="132" text-anchor="middle" font-size="15" font-weight="bold" fill="#7f1d1d">معركة الملوك الثلاثة</text></svg>`;
+const goldPic=`<svg viewBox="0 0 320 140" class="st" role="img"><rect width="320" height="140" rx="14" fill="#fef9c3"/><g>${[60,100,140].map((x,k)=>`<g><circle cx="${x}" cy="${100-k*12}" r="17" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><text x="${x}" y="${105-k*12}" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">ذهب</text></g>`).join('')}</g><g>${[196,216].map(x=>`<g><rect x="${x}" y="40" width="10" height="66" rx="5" fill="#16a34a"/><path d="M${x+5} 40q-12-14 0-26q12 12 0 26" fill="#22c55e"/></g>`).join('')}</g><g><rect x="238" y="66" width="58" height="40" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="3"/><path d="M238 66q29-30 58 0z" fill="#f59e0b" stroke="#92400e" stroke-width="2"/></g><text x="160" y="132" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">قصر البديع · تجارة الذهب والسكر</text></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. تخيّل أن بلادك مهددة من البرتغاليين والإسبان، من يدافع عنها؟');
+ const o=[['البرتغاليون والإسبان يهددون سواحل المغرب',1],['السعديون وحّدوا المغرب وتصدوا للاحتلال',1],['جعل السعديون فاس عاصمة لهم',0],['قامت الدولة السعدية في القرن 11م',0]];
+ return `<div class="card"><h1>الدولة السعدية: ازدهار اقتصادي</h1><p class="c">أتعرّف الدولة السعدية وازدهارها الاقتصادي.</p><h2>الوضعية المشكلة</h2><p><b>تخيّل أن بلادك مهددة من البرتغاليين والإسبان، من يدافع عنها؟</b></p><div class="row">${sceneCoast}</div><p>اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="pick(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف: مطابقة درعة ومراكش والسواحل
+()=>{const s=st();s.m=s.m||[0,0,0];say('اضغط على بطاقة، ثم اضغط على ما يناسبها.');
+ const it=['درعة','مراكش','السواحل'],W=['منها قام الأشراف السعديون','عاصمة الدولة السعدية','تصدى فيها السعديون للاحتلال البرتغالي'],ws=[2,0,1];
+ return `<div class="card"><h2>نستكشف: من أين قام السعديون؟</h2><p>طابق كل بطاقة بما يناسبها.</p><div class="grid3">${it.map((t,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})" style="font-size:20px;font-weight:bold;padding:18px 4px">${t}</button><div class="cap">${s.m[k]?W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${W[w]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف: صح أم خطأ عن معركة وادي المخازن
+()=>{const s=st();s.ok=s.ok||[0,0,0,0];say('اقرأ كل جملة، واضغط على «صح» أو «خطأ».');
+ return `<div class="card"><h2>نستكشف: معركة وادي المخازن</h2><p>هل هذه الجمل صحيحة أم خاطئة؟</p><div class="tf">${T2.map((t,k)=>`<div class="tfrow${s.ok[k]?' done':''}"><p>${t.t}</p><button ${s.ok[k]?'disabled':''} onclick="tf(${k},1)">صح</button><button ${s.ok[k]?'disabled':''} onclick="tf(${k},0)" style="background:#dc2626;box-shadow:0 4px 0 #991b1b">خطأ</button>${s.ok[k]?'<b class="b">✓</b>':''}</div>`).join('')}</div></div>`},
+// 3 الاستكشاف: علامات الازدهار الاقتصادي
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('اضغط على كل ما يدل على الازدهار الاقتصادي في عهد أحمد المنصور.');
+ const o=[['الذهب من بلاد السودان',1],['قصب السكر',1],['التجارة مع أوروبا',1],['قصر البديع في مراكش',1],['الاحتلال البرتغالي',0],['القرن 16م',0]];
+ return `<div class="card"><h2>نستكشف: الازدهار الاقتصادي</h2><p>في عهد أحمد المنصور الذهبي ازدهر الاقتصاد. اضغط على كل ما يدل على هذا الازدهار.</p><div class="row">${goldPic}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="pick(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 4 التفسير: قيام الدولة السعدية
+()=>{st().done=1;say('اقرأ جيداً: كيف قامت الدولة السعدية؟');
+ return `<div class="card"><h2>نفسّر: قيام الدولة السعدية</h2><div class="row">${mapDraa}</div><p>قامت الدولة السعدية في القرن 16م، على يد الأشراف السعديين من درعة. ووحّدوا المغرب، وتصدوا للاحتلال البرتغالي على السواحل، وجعلوا مراكش عاصمة لهم.</p><p class="tip">💰 السعديون · القرن 16م · مراكش</p></div>`},
+// 5 التفسير: معركة وادي المخازن
+()=>{st().done=1;say('اقرأ جيداً: ماذا حدث في معركة وادي المخازن؟');
+ return `<div class="card"><h2>نفسّر: معركة وادي المخازن</h2><div class="row">${battlePic}</div><p>انتصر السعديون بقيادة السلطان عبد الملك في معركة وادي المخازن سنة 1578م على البرتغاليين، وقتل فيها ملك البرتغال. ومات السلطان عبد الملك أثناء المعركة، فخلفه أخوه أحمد المنصور. وسميت معركة الملوك الثلاثة، وحمت المغرب من الاحتلال.</p><p class="tip">سميت معركة الملوك الثلاثة لأن ثلاثة ملوك ماتوا فيها.</p></div>`},
+// 6 التفسير: ازدهار اقتصادي
+()=>{st().done=1;say('اقرأ جيداً: كيف ازدهر الاقتصاد في عهد أحمد المنصور الذهبي؟');
+ return `<div class="card"><h2>نفسّر: ازدهار اقتصادي</h2><div class="row">${goldPic}</div><p>ازدهر الاقتصاد في عهد أحمد المنصور الذهبي، فجاء الذهب من بلاد السودان، وازدهرت زراعة قصب السكر، وتوسعت التجارة مع أوروبا. وبنيت القصور الجميلة، مثل قصر البديع في مراكش.</p><p class="tip">🏰 قصر البديع · 🐪 تجارة الذهب والسكر</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل القواعد باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre}<b>${r.a}</b>${r.post}</p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.opts.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: عاصمة السعديين مراكش، ومعركتهم الكبرى وادي المخازن سنة 1578م.</p></div>`},
+// 8-10 التقويم: سؤالان في كل مرحلة
+()=>quizStage(),()=>quizStage(),()=>quizStage(),
+// 11 النتيجة
+()=>{let sc=0;for(let n=0;n<6;n++)sc+=QS[n]&&QS[n].sc?1:0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الدولة السعدية.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">قامت الدولة السعدية في القرن 16م، وعاصمتها مراكش، وازدهر اقتصادها بالذهب والسكر والتجارة في عهد أحمد المنصور الذهبي.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const CFG={0:{need:2,bad:'انظر مرة أخرى: هل هذا صحيح؟',done:'رائع! فهمت الوضعية. هيا نستكشف.'},
+ 3:{need:4,bad:'هذا لا يدل على الازدهار الاقتصادي. حاول مرة أخرى.',done:'أحسنت! هذه كلها من علامات الازدهار الاقتصادي.'}};
+const T2=[{t:'وقعت معركة وادي المخازن سنة 1578م.',a:1},
+ {t:'انتصر البرتغاليون في معركة وادي المخازن.',a:0},
+ {t:'سميت المعركة بمعركة الملوك الثلاثة.',a:1},
+ {t:'حمت المعركة المغرب من الاحتلال.',a:1}];
+const R=[{pre:'قامت الدولة السعدية في القرن ',post:'، وجعلت مراكش عاصمة لها.',opts:['11م','16م'],a:'16م',h:'تذكر: قامت الدولة السعدية في القرن 16م.'},
+ {pre:'انتصر السعديون في معركة وادي المخازن سنة ',post:' على البرتغاليين.',opts:['1269م','1578م'],a:'1578م',h:'وقعت المعركة سنة 1578م.'},
+ {pre:'في عهد أحمد المنصور الذهبي جاء ',post:' من بلاد السودان، وازدهرت زراعة قصب السكر.',opts:['قصب السكر','الذهب'],a:'الذهب',h:'جاء الذهب من بلاد السودان.'}];
+const Q=[
+ {q:'في أي قرن قامت الدولة السعدية؟',o:['القرن 11م','القرن 16م','القرن 13م','القرن 12م'],a:1,why:'قامت الدولة السعدية في القرن 16م.',h:'قامت الدولة السعدية في القرن 16م، على يد الأشراف السعديين من درعة.'},
+ {q:'ما عاصمة الدولة السعدية؟',o:['فاس','مكناس','الرباط','مراكش'],a:3,why:'جعل السعديون مراكش عاصمة لهم.',h:'جعل السعديون مراكش عاصمة لهم.'},
+ {q:'متى وقعت معركة وادي المخازن؟',o:['سنة 1269م','سنة 1086م','سنة 1666م','سنة 1578م'],a:3,why:'وقعت معركة وادي المخازن سنة 1578م.',h:'في القرن 16م في عهد السعديين.'},
+ {q:'لماذا سميت معركة وادي المخازن بمعركة الملوك الثلاثة؟',o:['لأن فيها ثلاثة جيوش فقط','لأنها وقعت في ثلاث مدن','لأنها وقعت في ثلاثة أيام','لأن ثلاثة ملوك ماتوا فيها'],a:3,why:'سميت معركة الملوك الثلاثة لأن ثلاثة ملوك ماتوا فيها.',h:'مات فيها ملك البرتغال وملكان مغربيان.'},
+ {q:'لماذا لقب أحمد المنصور بالذهبي؟',o:['لكثرة الذهب في عهده','لأنه كان يلبس الذهب فقط','لأنه اكتشف الذهب','لأنه بنى قصرا من الذهب'],a:0,why:'لقب أحمد المنصور بالذهبي لكثرة الذهب في عهده.',h:'ازدهرت تجارة الذهب في عهده.'},
+ {q:'من القصور التي بناها السعديون في مراكش؟',o:['قصر الحمراء','قصر توب كابي','قصر البديع','قصر فرساي'],a:2,why:'بنى السعديون قصر البديع في مراكش.',h:'قصر جميل بناه أحمد المنصور.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=[4,5,6,11].includes(i)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];for(const k in QS)delete QS[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0 و3: اختيار كل العناصر الصحيحة */
+function pick(k,ok){const s=st(),c=CFG[i];
+ if(ok){s.f.push(k);render();if(s.f.length==c.need){s.done=1;nav();say(c.done)}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say(c.bad,false)}}
+
+/* 1: المطابقة */
+function pI(k){const s=st();s.si=k;render();say('اختر ما يناسب هذه البطاقة.')}
+function pW(w){const s=st();
+ if(s.si==null){say('اضغط أولاً على بطاقة.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;render();if(s.m.every(x=>x)){s.done=1;nav();say('أحسنت! عرفت درعة ومراكش والسواحل. هيا نكمل الاستكشاف.')}else say('صحيح! بقيت بطاقة أخرى.')}
+ else say('ليست هذه البطاقة المناسبة. حاول مرة أخرى.',false)}
+
+/* 2: صح أم خطأ */
+function tf(k,v){const s=st();
+ if(v==T2[k].a){s.ok[k]=1;render();if(s.ok.every(x=>x)){s.done=1;nav();say('أحسنت! عرفت كل شيء عن معركة وادي المخازن.')}else say('صحيح! أكمل باقي الجمل.')}
+ else say('ليست هذه الإجابة الصحيحة. راجع الدرس وحاول مرة أخرى.',false)}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r.every(x=>x)){s.done=1;nav();say('أحسنت! استنتجنا القواعد. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم */
+function quizStage(){const n1=(i-8)*2,n2=n1+1;
+ const q1=QS[n1]||{},q2=QS[n2]||{};
+ const allDone=q1.d&&q2.d;
+ const anyBad=(q1.bad&&!q1.d)||(q2.bad&&!q2.d);
+ say(allDone?'أحسنت يا بطل! أجبت عن السؤالين.':anyBad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(anyBad&&!allDone));
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qb(n1)}${qb(n2)}</div>`}
+function qb(n){const q=Q[n],s=QS[n]||(QS[n]={w:[]});
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ return `<div class="qblock"><h3>السؤال ${n+1} / 6</h3><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${n},${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function fin(s,q){s.d=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+function ans(n,k){const q=Q[n],s=QS[n];if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ const n1=(i-8)*2,n2=n1+1;
+ if(QS[n1]&&QS[n1].d&&QS[n2]&&QS[n2].d)st().done=1;
+ render()}
+
+render();
+</script>
+</body>
+</html>

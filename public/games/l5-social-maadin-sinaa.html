@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المعادن والصناعة المعدنية – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.vis{background:#eff6ff;border-radius:12px;padding:8px 12px;text-align:center;font-weight:bold;margin:8px 0}
+.rev{cursor:pointer}
+.rev .hid{color:#94a3b8}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف 1','الاستكشاف 2','الاستكشاف 3','التفسير 1','التفسير 2','التفسير 3','الاستنتاج','التقويم 1','التقويم 2','التقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+const mine=`<svg viewBox="0 0 320 160" class="st" role="img"><rect width="320" height="160" rx="14" fill="#fef3c7"/><path d="M0 160L90 30l70 70 50-40 110 100z" fill="#b45309"/><path d="M90 30l70 70-35 20z" fill="#d97706"/><circle cx="272" cy="30" r="20" fill="#facc15"/><rect x="118" y="96" width="64" height="64" rx="6" fill="#451a03"/><path d="M118 96a32 32 0 0 1 64 0z" fill="#78350f"/><circle cx="150" cy="128" r="6" fill="#facc15"/><circle cx="138" cy="140" r="5" fill="#fde68a"/><circle cx="164" cy="142" r="5" fill="#fde68a"/><path d="M60 150h200" stroke="#78350f" stroke-width="6" stroke-linecap="round"/><path d="M100 150l-14-8M100 150l-14 8M220 150l14-8M220 150l14 8" stroke="#78350f" stroke-width="3"/><rect x="232" y="118" width="52" height="30" rx="6" fill="#64748b"/><circle cx="246" cy="150" r="8" fill="#1e293b"/><circle cx="270" cy="150" r="8" fill="#1e293b"/><path d="M240 118l8-14 8 14z" fill="#facc15"/></svg>`;
+const train=`<svg viewBox="0 0 320 160" class="st" role="img"><rect width="320" height="160" rx="14" fill="#dbeafe"/><circle cx="272" cy="30" r="20" fill="#facc15"/><path d="M0 130h320" stroke="#78350f" stroke-width="6"/><path d="M20 140h280" stroke="#78350f" stroke-width="4"/><rect x="30" y="70" width="70" height="55" rx="8" fill="#2563eb"/><rect x="40" y="80" width="22" height="18" rx="4" fill="#fff"/><circle cx="50" cy="130" r="11" fill="#1e293b"/><circle cx="84" cy="130" r="11" fill="#1e293b"/><rect x="112" y="82" width="80" height="43" rx="6" fill="#f97316"/><circle cx="132" cy="112" r="9" fill="#fff7e6"/><circle cx="152" cy="104" r="9" fill="#fff7e6"/><circle cx="172" cy="112" r="9" fill="#fff7e6"/><circle cx="132" cy="130" r="11" fill="#1e293b"/><circle cx="172" cy="130" r="11" fill="#1e293b"/><rect x="204" y="82" width="80" height="43" rx="6" fill="#16a34a"/><circle cx="224" cy="112" r="9" fill="#fff7e6"/><circle cx="244" cy="104" r="9" fill="#fff7e6"/><circle cx="264" cy="112" r="9" fill="#fff7e6"/><circle cx="224" cy="130" r="11" fill="#1e293b"/><circle cx="264" cy="130" r="11" fill="#1e293b"/></svg>`;
+const factory=`<svg viewBox="0 0 320 160" class="st" role="img"><rect width="320" height="160" rx="14" fill="#fef3c7"/><rect x="20" y="70" width="150" height="70" rx="6" fill="#64748b"/><rect x="40" y="30" width="22" height="50" fill="#475569"/><rect x="72" y="22" width="22" height="58" fill="#475569"/><circle cx="51" cy="22" r="10" fill="#e2e8f0"/><circle cx="83" cy="14" r="10" fill="#e2e8f0"/><rect x="36" y="88" width="26" height="26" rx="4" fill="#facc15"/><rect x="76" y="88" width="26" height="26" rx="4" fill="#38bdf8"/><rect x="116" y="88" width="26" height="26" rx="4" fill="#f97316"/><path d="M190 120h100l-14-18h-30l-8-12h-28l-8 12h-12z" fill="#dc2626"/><circle cx="216" cy="124" r="10" fill="#1e293b"/><circle cx="268" cy="124" r="10" fill="#1e293b"/><path d="M210 40h70l14 8-14 8h-70z" fill="#2563eb"/><path d="M236 40V28M250 40V28" stroke="#2563eb" stroke-width="4"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تحفر في الأرض فتجد حجارة لامعة غالية، ماذا وجدت؟ اضغط على كل ملاحظة صحيحة.');
+ const o=[['المغرب غني بالمعادن، وأهمها الفوسفاط',1],['الفوسفاط يستخرج من خريبكة واليوسفية',1],['المغرب لا توجد فيه معادن',0],['أهم معدن في المغرب هو الذهب',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل أنك تحفر في الأرض فتجد حجارة لامعة غالية، ماذا وجدت؟ اضغط على كل ملاحظة صحيحة.</p><div class="row">${mine}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: ترتيب مراحل الفوسفاط
+()=>{const s=st();s.n=s.n||0;s.ok=s.ok||[];say('اضغط على المراحل بالترتيب الصحيح، من الأولى إلى الأخيرة.');
+ const ev=[{t:'استخراج الفوسفاط من منجم خريبكة',d:'من باطن الأرض',c:0},{t:'نقل الفوسفاط بالقطار',d:'حجارة بيضاء',c:1},{t:'صناعة الأسمدة من الفوسفاط',d:'لتغذية التربة الزراعية',c:2}];
+ const show=[ev[1],ev[2],ev[0]];
+ return `<div class="card"><h2>نستكشف: رحلة الفوسفاط</h2><p>هذه ثلاث مراحل في رحلة الفوسفاط. اضغط عليها بالترتيب الصحيح.</p><div class="row">${train}</div><div class="opts">${show.map(e=>`<button class="opt${s.ok.includes(e.c)?' ok':''}" ${s.ok.includes(e.c)?'disabled':''} onclick="ord(${e.c})"><b>${e.t}</b> — ${e.d}</button>`).join('')}</div><div id="msg" class="msg">${s.n==0?'ابدأ بالمرحلة الأولى.':s.n==3?'أحسنت! رتّبت المراحل كلها.':'أحسنت! ما المرحلة التالية؟'}</div></div>`},
+// 2 الاستكشاف 2: معادن المغرب
+()=>{const s=st();s.r=s.r||[];say('اضغط على كل بطاقة لتكتشف ما فيها.');
+ const cards=[['الفوسفاط','أهم معدن في المغرب، ويستخرج من خريبكة واليوسفية.'],['الحديد','معدن يستخرجه المغرب، وتصنع منه السيارات والأدوات.'],['الزنك والرصاص','من المعادن التي يستخرجها المغرب من باطن أرضه.'],['الفضة والكوبالت','من المعادن التي يستخرجها المغرب أيضاً.']];
+ return `<div class="card"><h2>نستكشف: معادن المغرب</h2><p>المغرب غني بالمعادن. اضغط على كل بطاقة لتكتشف ما فيها.</p><div class="row">${mine}</div><div class="exp">${cards.map((c,k)=>`<div class="card rev" style="box-shadow:0 3px 0 #f1d9a8" onclick="rev(${k})"><h3>${c[0]}</h3><p class="${s.r.includes(k)?'':'hid'}">${s.r.includes(k)?c[1]:'اضغط لتكتشف'}</p></div>`).join('')}</div><p class="tip">المغرب من أكبر منتجي الفوسفاط في العالم.</p></div>`},
+// 3 الاستكشاف 3: منتجات الصناعة المعدنية
+()=>{const s=st();s.f=s.f||[];say('اضغط على كل منتج من منتجات الصناعة المعدنية لتكتشفه.');
+ const arts=['السيارات','الطائرات وأجزاؤها','الأدوات المنزلية','أجزاء الطائرات'];
+ return `<div class="card"><h2>نستكشف: الصناعة المعدنية</h2><p>الصناعة المعدنية تحوّل المعادن إلى منتجات نافعة. اضغط على كل منتج لتكتشفه.</p><div class="row">${factory}</div><div class="chips">${arts.map((a,k)=>`<button class="chip${s.f.includes(k)?' on':''}" ${s.f.includes(k)?'disabled':''} onclick="art(${k})">${s.f.includes(k)?'✓ ':''}${a}</button>`).join('')}</div><p style="margin-top:10px">وتوجد معامل كبيرة في الدار البيضاء وطنجة والقنيطرة.</p></div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ عن معادن المغرب.');
+ return `<div class="card"><h2>نفسّر: معادن المغرب</h2><p>المغرب غني بالمعادن، وأهمها الفوسفاط، فالمغرب من أكبر منتجي الفوسفاط في العالم، ويستخرج من خريبكة واليوسفية. كما يستخرج الحديد والزنك والرصاص والفضة والكوبالت.</p><div class="vis">⛏️ فوسفاط · حديد · فضة</div></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('تخيّل أنك ترى قطارا طويلا محملا بحجارة بيضاء، إلى أين يذهب؟');
+ return `<div class="card"><h2>نفسّر: الفوسفاط ثروة وطنية</h2><p>تخيّل أنك ترى قطارا طويلا محملا بحجارة بيضاء، إلى أين يذهب؟</p><p>الفوسفاط معدن يستعمل في صناعة الأسمدة التي تغذي التربة الزراعية، ويصدر المغرب الفوسفاط ومشتقاته إلى كثير من دول العالم. وتوجد أكبر مناجمه في خريبكة.</p><div class="vis">🚂 فوسفاط خريبكة · 🌱 أسمدة</div><p class="tip">الفوسفاط أهم صادرات المغرب المعدنية.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('تخيّل أنك تدخل معملا فيه أفران كبيرة تذيب الحديد، ماذا يصنع فيه؟');
+ return `<div class="card"><h2>نفسّر: الصناعة المعدنية</h2><p>تخيّل أنك تدخل معملا فيه أفران كبيرة تذيب الحديد، ماذا يصنع فيه؟</p><p>الصناعة المعدنية تحول المعادن إلى منتجات نافعة، مثل صناعة السيارات والطائرات وأجزائها، وصناعة الأدوات المنزلية. وتوجد معامل كبيرة في الدار البيضاء وطنجة والقنيطرة.</p><div class="vis">🏭 سيارات · ✈️ طائرات · 🔧 أدوات</div></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل الخلاصة باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج الخلاصة</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: أهم معدن في المغرب هو الفوسفاط، وأكبر مناجمه في خريبكة، والصناعة المعدنية تحوّل المعادن إلى منتجات نافعة.</p></div>`},
+...[0,1,2].map(n=>()=>pairQuiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المعادن.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">أهم معدن في المغرب هو الفوسفاط، وأكبر مناجمه في خريبكة، والصناعة المعدنية تحوّل المعادن إلى منتجات نافعة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[
+ {pre:'أهم معدن في المغرب هو',a:'الفوسفاط',post:'، والمغرب من أكبر منتجيه في العالم.',ch:['الفوسفاط','الذهب'],h:'أهم معدن في المغرب هو الفوسفاط.'},
+ {pre:'توجد أكبر مناجم الفوسفاط في',a:'خريبكة',post:'، ويستخرج الفوسفاط منها ومن اليوسفية.',ch:['خريبكة','أكادير'],h:'توجد أكبر مناجم الفوسفاط في خريبكة.'},
+ {pre:'الصناعة المعدنية تحوّل المعادن إلى',a:'منتجات نافعة',post:'، مثل السيارات والطائرات والأدوات المنزلية.',ch:['منتجات نافعة','حجارة خام'],h:'الصناعة المعدنية تحوّل المعادن إلى منتجات نافعة.'}
+];
+const Q=[
+ {q:'ما أهم معدن في المغرب؟',o:['الماس','الفوسفاط','البلاتين','الذهب'],a:1,h:'أهم معدن في المغرب هو الفوسفاط.',why:'أهم معدن في المغرب هو الفوسفاط، والمغرب من أكبر منتجيه في العالم.'},
+ {q:'أين توجد أكبر مناجم الفوسفاط في المغرب؟',o:['في أكادير','في طنجة','في خريبكة','في وجدة'],a:2,h:'أكبر مناجم الفوسفاط في خريبكة.',why:'توجد أكبر مناجم الفوسفاط في خريبكة.'},
+ {q:'في ماذا يستعمل الفوسفاط؟',o:['في صناعة الخبز','في صناعة الأسمدة','في صناعة الملابس','في صناعة الورق'],a:1,h:'الأسمدة تغذي التربة الزراعية.',why:'الفوسفاط معدن يستعمل في صناعة الأسمدة التي تغذي التربة الزراعية.'},
+ {q:'من المعادن التي يستخرجها المغرب:',o:['الألماس والياقوت','النفط والغاز فقط','الفحم الحجري فقط','الحديد والزنك والفضة'],a:3,h:'معادن تستخرج من باطن الأرض المغربية.',why:'يستخرج المغرب الحديد والزنك والرصاص والفضة والكوبالت.'},
+ {q:'ما الصناعة المعدنية؟',o:['تحويل المعادن إلى منتجات نافعة','استيراد المعادن فقط','رمي المعادن في البحر','زراعة المعادن في الحقول'],a:0,h:'تصنع منها السيارات والأدوات.',why:'الصناعة المعدنية تحوّل المعادن إلى منتجات نافعة، مثل صناعة السيارات والطائرات وأجزائها.'},
+ {q:'أين توجد معامل صناعة السيارات في المغرب؟',o:['في طنجة والقنيطرة','في الغابات','في الصحراء','في قمم الجبال'],a:0,h:'مدن صناعية في شمال المغرب.',why:'توجد معامل كبيرة في الدار البيضاء وطنجة والقنيطرة.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=[4,5,6,11].includes(i)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! المغرب غني بالمعادن، وأهمها الفوسفاط. هيا نكتشف رحلة الفوسفاط.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: ما أهم معدن في المغرب؟ وأين يستخرج؟',false)}}
+
+/* 2: ترتيب مراحل الفوسفاط */
+function ord(c){const s=st();
+ if(c==s.n){s.ok.push(c);s.n++;if(s.n==3){s.done=1;render();nav();say('أحسنت! رتّبت المراحل كلها. هيا نكتشف معادن المغرب.')}else{render();say('صحيح! ما المرحلة التالية؟')}}
+ else{say('ليس هذا ترتيبها. فكّر: ما المرحلة الأولى؟',false);render()}}
+
+/* 3: بطاقات المعادن */
+function rev(k){const s=st();if(!s.r.includes(k))s.r.push(k);if(s.r.length==4){s.done=1;render();nav();say('أحسنت! اكتشفت معادن المغرب. هيا نكتشف منتجات الصناعة المعدنية.')}else render()}
+
+/* 4: منتجات الصناعة المعدنية */
+function art(k){const s=st();if(!s.f.includes(k))s.f.push(k);if(s.f.length==4){s.done=1;render();nav();say('أحسنت! اكتشفت منتجات الصناعة المعدنية. هيا نفسّر ما اكتشفناه.')}else render()}
+
+/* 8: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا الخلاصة. هيا نختبر أنفسنا.')}else say('صحيح! أكمل باقي الخلاصة.')}
+ else say(R[k].h,false)}
+
+/* 9-11: التقويم (سؤالان في كل مرحلة) */
+function pairQuiz(n){const s=st();s.qq=s.qq||[{w:[],d:0,sc:0,fb:null},{w:[],d:0,sc:0,fb:null}];
+ const qs=[Q[2*n],Q[2*n+1]];
+ say(s.qq[0].d&&s.qq[1].d?'أحسنت يا بطل!':(s.qq[0].bad||s.qq[1].bad)?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.qq[0].bad||s.qq[1].bad));
+ if(s.qq[0].d&&s.qq[1].d){s.done=1;s.sc=s.qq[0].sc+s.qq[1].sc}
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qs.map((q,qi)=>{const t=s.qq[qi];
+  const dis=k=>t.d||t.w.includes(k)?'disabled':'',cl=k=>(t.d&&k==q.a?' ok':'')+(t.w.includes(k)?' no':'');
+  return `<p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${t.fb?`<div class="fb ${t.fb.ok?'ok':'no'}">${t.fb.t}</div>`:''}`}).join('')}</div>`}
+function ans(qi,k){const n=i-8,q=Q[2*n+qi],s=st(),t=s.qq[qi];if(t.d)return;
+ if(k==q.a){t.d=1;if(!t.bad)t.sc=1;t.fb={ok:1,t:'صحيح! '+q.why}}
+ else{t.bad=1;t.w.push(k);t.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render();if(s.qq[0].d&&s.qq[1].d){s.done=1;s.sc=s.qq[0].sc+s.qq[1].sc;nav();say('أحسنت يا بطل! أجبت عن السؤالين.')}else if(t.d)say('صحيح! بقي سؤال واحد في هذه المرحلة.')}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التصحر والمشاكل البيئية والتلوث ومشكل الماء – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.qbox{border:3px solid #bfdbfe;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qbox.done{border-color:var(--g);background:#f0fdf4}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','الاستكشاف 1','الاستكشاف 2','الاستكشاف 3','التفسير 1','التفسير 2','التفسير 3','الاستنتاج','التقويم 1','التقويم 2','التقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+const landScene=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#fef3c7"/><circle cx="270" cy="35" r="22" fill="#f97316"/><rect x="0" y="120" width="160" height="80" fill="#86efac"/><rect x="160" y="120" width="160" height="80" fill="#fde68a"/><path d="M0 120q80-25 160 0t160 0v80H0z" fill="#fde68a" opacity="0"/><rect x="30" y="80" width="8" height="45" fill="#92400e"/><circle cx="34" cy="70" r="26" fill="#16a34a"/><circle cx="14" cy="82" r="14" fill="#22c55e"/><circle cx="54" cy="82" r="14" fill="#22c55e"/><path d="M200 150l14 14M214 150l-14 14M250 140l12 12M262 140l-12 12M290 160l12 12M302 160l-12 12" stroke="#b45309" stroke-width="3" stroke-linecap="round"/><path d="M180 130q20 8 40 0t40 0" fill="none" stroke="#d97706" stroke-width="3"/><text x="80" y="185" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">أرض خضراء</text><text x="240" y="185" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">أرض جافة</text></svg>`;
+const pollutionScene=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#e0e7ff"/><rect x="30" y="90" width="110" height="70" fill="#78716c"/><rect x="45" y="55" width="16" height="40" fill="#57534e"/><rect x="75" y="45" width="16" height="50" fill="#57534e"/><circle cx="53" cy="42" r="12" fill="#a8a29e"/><circle cx="70" cy="28" r="14" fill="#a8a29e"/><circle cx="88" cy="38" r="11" fill="#a8a29e"/><rect x="0" y="160" width="320" height="40" fill="#38bdf8"/><path d="M0 170q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#0369a1" stroke-width="3"/><rect x="200" y="150" width="18" height="12" rx="2" fill="#f472b6"/><rect x="230" y="156" width="14" height="10" rx="2" fill="#a3e635"/><circle cx="265" cy="152" r="7" fill="#facc15"/><path d="M170 60q15-10 30 0" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/></svg>`;
+const waterScene=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#dbeafe"/><rect x="40" y="40" width="90" height="18" rx="6" fill="#94a3b8"/><rect x="110" y="58" width="20" height="30" fill="#94a3b8"/><path d="M120 92q-12 18 0 26q12-8 0-26" fill="#38bdf8"/><ellipse cx="120" cy="150" rx="45" ry="10" fill="#38bdf8" opacity=".5"/><rect x="200" y="90" width="10" height="70" fill="#92400e"/><circle cx="205" cy="75" r="32" fill="#16a34a"/><circle cx="180" cy="90" r="16" fill="#22c55e"/><circle cx="230" cy="90" r="16" fill="#22c55e"/><rect x="255" y="120" width="40" height="40" rx="6" fill="#e2e8f0" stroke="#16a34a" stroke-width="3"/><path d="M275 132l-8 12 8 4 8-4z" fill="#16a34a"/></svg>`;
+const desertPic=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#fef3c7"/><circle cx="95" cy="22" r="14" fill="#f97316"/><rect x="0" y="62" width="120" height="38" fill="#fde68a"/><path d="M20 78l12 12M32 78l-12 12M70 72l10 10M80 72l-10 10" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>`;
+const smokePic=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#e0e7ff"/><rect x="20" y="55" width="55" height="30" fill="#78716c"/><rect x="30" y="35" width="10" height="22" fill="#57534e"/><circle cx="35" cy="26" r="9" fill="#a8a29e"/><circle cx="48" cy="16" r="10" fill="#a8a29e"/><rect x="0" y="85" width="120" height="15" fill="#38bdf8"/></svg>`;
+const dropPic=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#dbeafe"/><path d="M60 18q-24 32 0 46q24-14 0-46" fill="#38bdf8"/><circle cx="60" cy="82" r="10" fill="#16a34a"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. تخيّل أن أرضا خضراء تتحول شيئا فشيئا إلى صحراء جافة، لماذا يحدث ذلك؟');
+ const o=[['الأرض الخضراء صارت جافة تشبه الصحراء',1],['الأمطار كثيرة في هذه الأرض',0],['قلة الأمطار وقطع الأشجار يفسدان الأرض',1],['الأشجار كثيرة وخضراء في كل مكان',0]];
+ return `<div class="card"><h2>الوضعية</h2><p><b>التصحر والمشاكل البيئية والتلوث ومشكل الماء</b></p><p>تخيّل أن أرضا خضراء تتحول شيئا فشيئا إلى صحراء جافة، لماذا يحدث ذلك؟</p><div class="row">${landScene}</div><p>اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف: أسباب التصحر
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('ما الذي يحوّل الأرض الخضراء إلى صحراء جافة؟ اضغط على الأسباب الأربعة.');
+ const items=[['قلة الأمطار',1],['الجفاف',1],['قطع الأشجار',1],['الرعي الجائر',1],['كثرة الأمطار',0],['غرس الأشجار',0],['حماية الغابات',0],['سقي الحقول',0]];
+ return `<div class="card"><h2>نستكشف: أسباب التصحر</h2><p>اضغط على أسباب التصحر الأربعة.</p><div class="row">${landScene}</div><div class="chips">${items.map((x,k)=>`<button class="chip${s.f.includes(k)?' on':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} style="${s.w.includes(k)?'border-color:#dc2626;background:#fee2e2;color:#7f1d1d':''}" onclick="cause(${k},${x[1]})">${x[0]}</button>`).join('')}</div><p class="cap">${s.f.length} / 4</p></div>`},
+// 2 الاستكشاف: مصادر التلوث
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('ما الذي يلوّث الهواء والماء والتربة؟ اضغط على مصادر التلوث الثلاثة.');
+ const items=[['دخان المعامل والسيارات',1],['مياه الصرف الصحي',1],['النفايات البلاستيكية',1],['نسيم البحر',0],['أزهار الحدائق',0],['هواء الجبال',0],['زراعة الأشجار',0]];
+ return `<div class="card"><h2>نستكشف: مصادر التلوث</h2><p>اضغط على مصادر التلوث الثلاثة.</p><div class="row">${pollutionScene}</div><div class="chips">${items.map((x,k)=>`<button class="chip${s.f.includes(k)?' on':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} style="${s.w.includes(k)?'border-color:#dc2626;background:#fee2e2;color:#7f1d1d':''}" onclick="pollut(${k},${x[1]})">${x[0]}</button>`).join('')}</div><p class="cap">${s.f.length} / 3</p></div>`},
+// 3 الاستكشاف: الاقتصاد في الماء وحماية البيئة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('كيف نحافظ على الماء ونحمي بيئتنا؟ اضغط على الأعمال الصحيحة الخمسة.');
+ const items=[['إغلاق الصنبور عند عدم الحاجة',1],['إصلاح التسربات',1],['سقي النباتات في المساء',1],['غرس الأشجار',1],['إعادة تدوير النفايات',1],['ترك الصنبور مفتوحا',0],['غسل السيارة كل يوم',0],['سقي النباتات وقت الظهيرة',0]];
+ return `<div class="card"><h2>نستكشف: نحافظ على الماء ونحمي البيئة</h2><p>اضغط على الأعمال الصحيحة الخمسة.</p><div class="row">${waterScene}</div><div class="chips">${items.map((x,k)=>`<button class="chip${s.f.includes(k)?' on':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} style="${s.w.includes(k)?'border-color:#dc2626;background:#fee2e2;color:#7f1d1d':''}" onclick="saveAct(${k},${x[1]})">${x[0]}</button>`).join('')}</div><p class="cap">${s.f.length} / 5</p></div>`},
+// 4 التفسير: ما التصحر؟
+()=>{st().done=1;say('اقرأ وتعلم: ما التصحر؟');
+ return `<div class="card"><h2>نفسّر: ما التصحر؟</h2><p><b>التصحر هو تحول الأراضي الخصبة إلى أراض جافة تشبه الصحراء</b>، بسبب قلة الأمطار والجفاف، وقطع الأشجار، والرعي الجائر.</p><p>ويهدد التصحر <b>الفلاحة وحياة الناس في المناطق الجافة</b>.</p><div class="row">${desertPic}</div><p class="tip">🏜️ التصحر يهدد الأراضي الخصبة</p></div>`},
+// 5 التفسير: التلوث
+()=>{st().done=1;say('اقرأ وتعلم: ما التلوث؟');
+ return `<div class="card"><h2>نفسّر: التلوث</h2><p><b>التلوث هو إفساد الهواء والماء والتربة بمواد ضارة</b>، مثل دخان المعامل والسيارات، ومياه الصرف الصحي، والنفايات البلاستيكية.</p><p>ويسبب التلوث <b>أمراضا للإنسان والحيوان</b>، ويضر بالنباتات.</p><div class="exp"><div>${smokePic}<p><b>🏭 دخان</b></p></div><div><p style="font-size:40px">🗑️</p><p><b>نفايات</b></p></div><div><p style="font-size:40px">💧</p><p><b>ماء ملوث</b></p></div></div><p class="tip">كل واحد منا يستطيع أن يقلل التلوث بعدم رمي النفايات في الطبيعة.</p></div>`},
+// 6 التفسير: مشكل الماء وحماية البيئة
+()=>{st().done=1;say('اقرأ وتعلم: كيف نقتصد في الماء ونحمي بيئتنا؟');
+ return `<div class="card"><h2>نفسّر: مشكل الماء وحماية البيئة</h2><p>يعاني المغرب من <b>قلة الماء</b> بسبب الجفاف وقلة الأمطار، لذلك يجب أن نقتصد في استعمال الماء: فلا نترك الصنبور مفتوحا، ونصلح التسربات، ونسقي النباتات في المساء.</p><p>ونحمي البيئة <b>بغرس الأشجار وإعادة تدوير النفايات</b>.</p><div class="exp"><div>${dropPic}<p><b>💧 اقتصد في الماء</b></p></div><div><p style="font-size:40px">🌳</p><p><b>اغرس شجرة</b></p></div><div><p style="font-size:40px">♻️</p><p><b>أعد التدوير</b></p></div></div></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b class="b">${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: نقتصد في الماء بإغلاق الصنبور وإصلاح التسربات، ونحمي البيئة بغرس الأشجار وإعادة تدوير النفايات.</p></div>`},
+// 8-10 التقويم (سؤالان في كل مرحلة)
+()=>quizPair(0),
+()=>quizPair(1),
+()=>quizPair(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=(S[k]?.qq||[]).filter(q=>q.d).length;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل حماية البيئة.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">التصحر تحول الأراضي الخصبة إلى أراض جافة، والتلوث إفساد الهواء والماء والتربة، ونقتصد في الماء ونحمي البيئة بغرس الأشجار وإعادة التدوير.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[
+ {a:'تحول الأراضي الخصبة إلى أراض جافة',pre:'التصحر هو',post:'بسبب قلة الأمطار والجفاف وقطع الأشجار والرعي الجائر.',ch:['تحول الأراضي الخصبة إلى أراض جافة','كثرة الأمطار'],h:'التصحر هو تحول الأراضي الخصبة إلى أراض جافة، لا كثرة الأمطار.'},
+ {a:'إفساد الهواء والماء والتربة بمواد ضارة',pre:'التلوث هو',post:'ويسبب أمراضا للإنسان والحيوان، ويضر بالنباتات.',ch:['إفساد الهواء والماء والتربة بمواد ضارة','تنظيف الهواء والماء'],h:'التلوث هو إفساد الهواء والماء والتربة بمواد ضارة، لا تنظيفهما.'}
+];
+const Q=[
+ {q:'التصحر هو:',o:['كثرة الأمطار','فيضان الأنهار','نمو الغابات','تحول الأراضي الخصبة إلى أراض جافة'],a:3,why:'التصحر هو تحول الأراضي الخصبة إلى أراض جافة تشبه الصحراء.',h:null},
+ {q:'من أسباب التصحر:',o:['كثرة الأمطار','حماية الغابات','قلة الأمطار وقطع الأشجار','غرس الأشجار'],a:2,why:'من أسباب التصحر قلة الأمطار والجفاف وقطع الأشجار والرعي الجائر.',h:null},
+ {q:'التلوث هو:',o:['زراعة الأشجار','إفساد الهواء والماء والتربة بمواد ضارة','تنظيف الهواء والماء','بناء الحدائق'],a:1,why:'التلوث هو إفساد الهواء والماء والتربة بمواد ضارة.',h:'التلوث يفسد البيئة ويضر بالصحة.'},
+ {q:'من مصادر تلوث الهواء:',o:['نسيم البحر','هواء الجبال','أزهار الحدائق','دخان المعامل والسيارات'],a:3,why:'من مصادر تلوث الهواء دخان المعامل والسيارات.',h:'الدخان يخرج من المداخن وعوادم السيارات.'},
+ {q:'كيف نقتصد في استعمال الماء؟',o:['بغسل السيارة كل يوم','بترك الصنبور مفتوحا','بإغلاق الصنبور عند عدم الحاجة وإصلاح التسربات','بسقي النباتات وقت الظهيرة'],a:2,why:'نقتصد في الماء بإغلاق الصنبور عند عدم الحاجة وإصلاح التسربات، ونسقي النباتات في المساء.',h:'كل قطرة ماء مهمة.'},
+ {q:'ما العمل الذي يحمي البيئة؟',o:['رمي النفايات في الأنهار','قطع الأشجار','غرس الأشجار وإعادة تدوير النفايات','حرق النفايات في الغابة'],a:2,why:'نحمي البيئة بغرس الأشجار وإعادة تدوير النفايات.',h:'الشجرة تنظف الهواء، والتدوير يقلل النفايات.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==4||i==5||i==6||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت كيف تتحول الأرض الخضراء إلى صحراء جافة. هيا نستكشف الأسباب.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى إلى الصورة.',false)}}
+
+/* 1: أسباب التصحر */
+function cause(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==4){s.done=1;nav();say('أحسنت! هذه أسباب التصحر الأربعة.')}else say('صحيح! هذا من أسباب التصحر.')}
+ else{s.w.push(k);render();say('هذا ليس من أسباب التصحر.',false)}}
+
+/* 2: مصادر التلوث */
+function pollut(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('أحسنت! هذه مصادر التلوث الثلاثة.')}else say('صحيح! هذا من مصادر التلوث.')}
+ else{s.w.push(k);render();say('هذا لا يلوّث البيئة.',false)}}
+
+/* 3: الاقتصاد في الماء وحماية البيئة */
+function saveAct(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==5){s.done=1;nav();say('ممتاز! عرفت كيف تحافظ على الماء وتحمي بيئتك.')}else say('صحيح! هذا عمل يحافظ على الماء والبيئة.')}
+ else{s.w.push(k);render();say('هذا العمل يضر بالماء والبيئة.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم */
+function quizPair(n){const s=st();s.qq=s.qq||[{w:[]},{w:[]}];
+ const blocks=[0,1].map(j=>{const q=Q[n*2+j],qs=s.qq[j];
+  const dis=k=>qs.d||qs.w.includes(k)?'disabled':'',cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+  return `<div class="qbox${qs.d?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${j},${k})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}</div>`}).join('');
+ if(s.qq[0].d&&s.qq[1].d)s.done=1;
+ say(s.qq[0].d&&s.qq[1].d?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.');
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${blocks}</div>`}
+function ans(j,k){const q=Q[(i-8)*2+j],qs=st().qq[j];if(qs.d)return;
+ if(k==q.a){qs.d=1;qs.fb={ok:1,t:'صحيح! '+q.why}}
+ else{qs.w.push(k);qs.fb={ok:0,t:q.h?'ليست هذه الإجابة. تلميح: '+q.h:'ليست هذه الإجابة. فكّر مرة أخرى.'}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

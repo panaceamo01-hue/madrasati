@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مناخ المغرب – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#0e7490;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #155e75}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #155e75}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.sea{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;padding:10px 4px;font-size:16px}
+.sea.on{border-color:var(--g);background:#dcfce7}
+.sea .em{font-size:34px;display:block;line-height:1.2}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.vis{font-size:40px;letter-spacing:6px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.ordseq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:52px;margin:10px 0}
+.ordseq span{padding:6px 16px;border-radius:20px;border:3px solid var(--g);background:#dcfce7;font-weight:bold}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.match button.sel{border-color:var(--o);background:#ffedd5}
+.match button.done{border-color:var(--g);background:#dcfce7;color:#14532d}
+.qblock{border:3px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qblock.done{border-color:var(--g)}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">البداية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* بيانات الدرس: الأسئلة الخمسة حرفيا كما هي في الدرس */
+const Q=[
+{"q":"مناخ جنوب المغرب هو:","o":["ممطر طوال السنة","صحراوي","قطبي"],"a":1,"h":"الجنوب جاف وحار، فمناخه صحراوي."},
+{"q":"في أي فصل يكون المطر أكثر في شمال المغرب؟","o":["الصيف","الربيع","الشتاء"],"a":2,"h":"المطر أكثر في فصل الشتاء."},
+{"q":"ما الذي يلطف حرارة الساحل المغربي غربا؟","o":["بحر قزوين","البحر الأحمر","المحيط الأطلسي"],"a":2,"h":"المحيط الكبير الذي يحد المغرب من الغرب."},
+{"q":"غابات الأرز في المغرب توجد خصوصا في:","o":["الصحراء","الأطلس المتوسط","الساحل"],"a":1,"h":"في الجبال الباردة حيث يتساقط الثلج."},
+{"q":"لماذا يكون الجو في مراكش أشد حرا من الجو في الدار البيضاء في الصيف؟","o":["لأن مراكش أقرب إلى البحر","لأن مراكش في الشمال","لأن مراكش بعيدة عن البحر، والدار البيضاء على الساحل"],"a":2,"h":"البحر يلطف الحرارة، والبعد عنه يزيدها."}
+];
+/* نشاط الترتيب من الدرس نفسه: رتب المناطق من الأبرد إلى الأحر في الشتاء */
+const ORD={"q":"رتّب المناطق من الأبرد إلى الأحر في الشتاء","items":["جبال الأطلس","ساحل المحيط الأطلسي","الصحراء"],"h":"ابدأ بالمكان الذي يتساقط فيه الثلج."};
+/* أنواع المناخ الثلاثة من الدرس */
+const CLIM=[
+{"t":"المناخ المتوسطي","e":"🌤️","b":"في الشمال مناخ متوسطي معتدل."},
+{"t":"المناخ القاري","e":"🌡️","b":"في الداخل مناخ قاري حار صيفا وبارد شتاء."},
+{"t":"المناخ الصحراوي","e":"🏜️","b":"في الجنوب مناخ صحراوي جاف."}
+];
+/* العوامل المؤثرة في المناخ من الدرس */
+const FAC=[
+{"t":"البحر المتوسط والمحيط الأطلسي","e":"🌊","b":"يلطفان حرارة الساحل."},
+{"t":"الجبال","e":"🏔️","b":"كلما ارتفعنا، انخفضت حرارة الهواء."},
+{"t":"الصحراء","e":"☀️","b":"تجلب الهواء الحار والجاف إلى الجنوب."}
+];
+/* المطابقة: كل منطقة ومناخها من الدرس */
+const MATCH=[
+{"r":"الساحل","c":"معتدل صيفا وشتاء"},
+{"r":"جبال الأطلس","c":"يتساقط الثلج وتنمو غابات الأرز"},
+{"r":"الجنوب","c":"الحرارة مرتفعة والأمطار قليلة، فتنتشر الواحات والنخيل"}
+];
+const R=[
+{"a":"متنوع","pre":"مناخ المغرب ","post":"، ففي الشمال متوسطي، وفي الداخل قاري، وفي الجنوب صحراوي.","o":["واحد","متنوع","بارد دائما"]},
+{"a":"يلطف الحرارة","pre":"القرب من البحر ","post":"، والبعد عنه يجعل الصيف أشد حرا والشتاء أشد بردا.","o":["يزيد الحرارة","يلطف الحرارة","لا يؤثر في الحرارة"]}
+];
+
+/* مراحل اللعبة */
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say("أهلاً يا بطل! أنا بومة الاجتماعيات. تخيّل أنك تسافر في يوم واحد من طنجة إلى الصحراء، هل تجد الجو نفسه؟");
+ const o=[["مناخ المغرب متنوع، وليس واحدا في كل مكان",1],["الجو نفسه في طنجة وفي الصحراء",0],["في الشمال مناخ معتدل، وفي الجنوب مناخ صحراوي جاف",1],["يتساقط الثلج في الصحراء مثلما يتساقط في الجبال",0]];
+ return `<div class="card"><h1 class="c">🌦️ مناخ المغرب</h1><p class="c">أميّز أنواع المناخ في المغرب وعوامل تنوّعه.</p><h2>الوضعية</h2><p>تخيّل أنك تسافر في يوم واحد من طنجة إلى الصحراء، هل تجد الجو نفسه؟ اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: أنواع المناخ
+()=>{const s=st();s.g=s.g||{};say('اضغط على كل بطاقة لتكتشف نوعا من أنواع المناخ.');
+ const det=s.sel==null?'<p class="msg">اضغط على بطاقة لترى مضمونها.</p>':`<div class="msg"><b>${CLIM[s.sel].t}:</b> ${CLIM[s.sel].b}</div>`;
+ return `<div class="card"><h2>نستكشف: أنواع المناخ</h2><p>مناخ المغرب متنوع. اضغط على البطاقات الثلاث لتتعرف أنواعه.</p><div class="grid3">${CLIM.map((x,k)=>`<button class="sea${s.g[k]?' on':''}" onclick="sea(${k})"><span class="em">${x.e}</span>${x.t}</button>`).join('')}</div>${det}<div class="chips">${CLIM.map((x,k)=>`<span class="chip${s.g[k]?' on':''}">${x.t}</span>`).join('')}</div></div>`},
+// 2 الاستكشاف 2: العوامل المؤثرة
+()=>{const s=st();s.g=s.g||{};say('اضغط على كل بطاقة لتكتشف عاملا يغير المناخ.');
+ const det=s.sel==null?'<p class="msg">اضغط على بطاقة لترى مضمونها.</p>':`<div class="msg"><b>${FAC[s.sel].t}:</b> ${FAC[s.sel].b}</div>`;
+ return `<div class="card"><h2>نستكشف: ما الذي يغير المناخ؟</h2><p>تخيّل أنك تقف على شاطئ البحر ثم تصعد جبلا عاليا، ماذا يحدث للهواء؟ اضغط على البطاقات الثلاث.</p><div class="grid3">${FAC.map((x,k)=>`<button class="sea${s.g[k]?' on':''}" onclick="fac(${k})"><span class="em">${x.e}</span>${x.t}</button>`).join('')}</div>${det}<div class="chips">${FAC.map((x,k)=>`<span class="chip${s.g[k]?' on':''}">${x.t}</span>`).join('')}</div></div>`},
+// 3 الاستكشاف 3: مطابقة المنطقة بمناخها
+()=>{const s=st();s.m=s.m||{};s.selR=s.selR==null?null:s.selR;s.selC=s.selC==null?null:s.selC;
+ say('اضغط على منطقة، ثم اضغط على مناخها المناسب.');
+ const done=Object.keys(s.m).length==3;
+ return `<div class="card"><h2>نستكشف: كل منطقة ومناخها</h2><p>طابق كل منطقة بمناخها: اضغط على اسم المنطقة ثم على المناخ المناسب لها.</p><div class="match"><div class="opts">${MATCH.map((x,k)=>`<button class="opt${s.m[k]?' ok':s.selR==k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pickR(${k})">${x.r}</button>`).join('')}</div><div class="opts">${MATCH.map((x,k)=>`<button class="opt${Object.values(s.m).includes(k)?' ok':s.selC==k?' sel':''}" ${Object.values(s.m).includes(k)?'disabled':''} onclick="pickC(${k})">${x.c}</button>`).join('')}</div></div>${done?'<p class="fb ok">أحسنت! طابقت كل منطقة بمناخها.</p>':'<p class="msg">طابقت ' + Object.keys(s.m).length + ' من 3 مناطق.</p>'}</div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ جيدا: مناخ المغرب متنوع.');
+ return `<div class="card"><h2>نفسّر: مناخ متنوع</h2><p><b>تخيّل أنك تسافر في يوم واحد من طنجة إلى الصحراء، هل تجد الجو نفسه؟</b></p><p>لا، فمناخ المغرب متنوع. في الشمال مناخ متوسطي معتدل، وفي الداخل مناخ قاري حار صيفا وبارد شتاء، وفي الجنوب مناخ صحراوي جاف.</p><div class="row"><div><div style="font-size:44px">🌤️</div><b>الشمال: متوسطي معتدل</b></div><div><div style="font-size:44px">🌡️</div><b>الداخل: قاري</b></div><div><div style="font-size:44px">🏜️</div><b>الجنوب: صحراوي جاف</b></div></div></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('اقرأ جيدا: البحر والجبال والصحراء تغير المناخ.');
+ return `<div class="card"><h2>نفسّر: ما الذي يغير المناخ؟</h2><p><b>تخيّل أنك تقف على شاطئ البحر ثم تصعد جبلا عاليا، ماذا يحدث للهواء؟</b></p><p>يتأثر مناخ المغرب بالبحر المتوسط والمحيط الأطلسي، فيلطفان حرارة الساحل. كما تؤثر الجبال، فكلما ارتفعنا، انخفضت حرارة الهواء. وتؤثر الصحراء، فتجلب الهواء الحار والجاف إلى الجنوب.</p><p class="tip">القرب من البحر يلطف الحرارة، والبعد عنه يجعل الصيف أشد حرا والشتاء أشد بردا.</p><div class="row"><div><div style="font-size:44px">🌊</div><b>البحر يلطف الحرارة</b></div><div><div style="font-size:44px">🏔️</div><b>الجبال تبرد الهواء</b></div><div><div style="font-size:44px">🏜️</div><b>الصحراء تجلب الهواء الحار</b></div></div></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('اقرأ جيدا: لكل منطقة مناخها الخاص.');
+ return `<div class="card"><h2>نفسّر: مناخ كل منطقة</h2><p><b>تخيّل أنك تختار مكانا للعطلة: شاطئ بارد، أم جبل ثلجي، أم واحة في الصحراء؟</b></p><p>على الساحل يكون الجو معتدلا صيفا وشتاء. وفي جبال الأطلس يتساقط الثلج في الشتاء، وتنمو غابات الأرز. وفي الجنوب تكون الحرارة مرتفعة والأمطار قليلة، فتنتشر الواحات والنخيل.</p><div class="row"><div><div style="font-size:44px">🏖️</div><b>الساحل: معتدل</b></div><div><div style="font-size:44px">🏔️</div><b>الأطلس: ثلج وأرز</b></div><div><div style="font-size:44px">🌴</div><b>الجنوب: واحات ونخيل</b></div></div></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>✅ <b>${r.pre}${r.a}${r.post}</b></p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.o.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">مناخ المغرب متنوع، والقرب من البحر يلطف الحرارة.</p></div>`},
+// 8 تقويم 1/3: السؤالان 1 و2
+()=>{const s=st();s.q=s.q||{};s.sc=scoreOf(s);say('فكّر جيدا ثم أجب عن السؤالين.');
+ return `<div class="card"><h2>التقويم 1/3</h2>${qblock(0,'a')}${qblock(1,'b')}</div>`},
+// 9 تقويم 2/3: السؤالان 3 و4
+()=>{const s=st();s.q=s.q||{};s.sc=scoreOf(s);say('فكّر جيدا ثم أجب عن السؤالين.');
+ return `<div class="card"><h2>التقويم 2/3</h2>${qblock(2,'a')}${qblock(3,'b')}</div>`},
+// 10 تقويم 3/3: السؤال 5 + نشاط الترتيب
+()=>{const s=st();s.q=s.q||{};s.sc=scoreOf(s)+(s.ord&&s.ord.sc?1:0);say('أجب عن السؤال، ثم رتب المناطق من الأبرد إلى الأحر.');
+ return `<div class="card"><h2>التقويم 3/3</h2>${qblock(4,'a')}${ordblock()}</div>`},
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الاجتماعيات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">مناخ المغرب متنوع: في الشمال متوسطي، وفي الداخل قاري، وفي الجنوب صحراوي.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الملاحظتين الصحيحتين. هيا نستكشف بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة؟',false)}}
+
+/* 1: الاستكشاف - أنواع المناخ */
+function sea(k){const s=st();s.sel=k;s.g[k]=1;render();
+ if(Object.keys(s.g).length==3){s.done=1;nav();say('أحسنت! اكتشفت أنواع المناخ الثلاثة. هيا نكتشف ما الذي يغير المناخ.')}
+ else say('بطاقة جميلة! اكتشف البطاقات الأخرى.')}
+
+/* 2: الاستكشاف - العوامل */
+function fac(k){const s=st();s.sel=k;s.g[k]=1;render();
+ if(Object.keys(s.g).length==3){s.done=1;nav();say('أحسنت! اكتشفت العوامل الثلاثة. هيا نطابق كل منطقة بمناخها.')}
+ else say('بطاقة جميلة! اكتشف البطاقات الأخرى.')}
+
+/* 3: الاستكشاف - المطابقة */
+function pickR(k){const s=st();if(s.m[k])return;s.selR=k;tryMatch()}
+function pickC(k){const s=st();if(Object.values(s.m).includes(k))return;s.selC=k;tryMatch()}
+function tryMatch(){const s=st();
+ if(s.selR!=null&&s.selC!=null){
+  if(s.selR==s.selC){s.m[s.selR]=s.selC;s.selR=null;s.selC=null;render();
+   if(Object.keys(s.m).length==3){s.done=1;nav();say('أحسنت! طابقت كل منطقة بمناخها. هيا نفسّر ما اكتشفناه.')}
+   else say('مطابقة صحيحة! واصل.')}
+  else{say('ليست هذه المطابقة الصحيحة، فكّر مرة أخرى.',false);s.selR=null;s.selC=null;render()}
+ }else render()}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say('فكّر مرة أخرى في القاعدة.',false)}
+
+/* 8-10: التقويم */
+function qstate(n,slot){const s=st();return s.q[slot]||(s.q[slot]={n:n,w:[],d:0,bad:0,sc:0,fb:null})}
+function scoreOf(s){let t=0;for(const k in s.q)t+=s.q[k].sc||0;return t}
+function qblock(n,slot){const q=Q[n],qs=qstate(n,slot);
+ const dis=k=>qs.d||qs.w.includes(k)?'disabled':'',cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+ return `<div class="qblock${qs.d?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${n},'${slot}',${k})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}</div>`}
+function ans(n,slot,k){const q=Q[n],s=st(),qs=qstate(n,slot);if(qs.d)return;
+ if(k==q.a){qs.d=1;if(!qs.bad)qs.sc=1;qs.fb={ok:1,t:'صحيح! '+q.o[q.a]}}
+ else{qs.bad=1;qs.w.push(k);qs.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ s.sc=scoreOf(s)+(s.ord&&s.ord.sc?1:0);
+ const total=i==10?2:2;
+ if(Object.keys(s.q).length==total&&Object.values(s.q).every(x=>x.d)&&(i<10||(s.ord&&s.ord.d))){s.done=1;nav()}
+ render()}
+
+/* نشاط الترتيب في التقويم 3/3 */
+function ordblock(){const s=st();const o=s.ord||(s.ord={seq:[],d:0,bad:0,sc:0,fb:null});
+ const shown=[2,0,1]; /* عرض مخلوط: الصحراء، جبال الأطلس، ساحل المحيط الأطلسي */
+ const dis=k=>o.d||o.seq.includes(k)?'disabled':'';
+ const seqHtml=o.seq.length?`<div class="ordseq">${o.seq.map(k=>`<span>${ORD.items[k]}</span>`).join('')}</div>`:'<p class="msg">اضغط على المناطق بالترتيب: من الأبرد إلى الأحر.</p>';
+ return `<div class="qblock${o.d?' done':''}"><p><b>${ORD.q}</b></p><div class="opts">${shown.map(k=>`<button class="opt" ${dis(k)} onclick="ordPick(${k})">${ORD.items[k]}</button>`).join('')}</div>${seqHtml}${o.fb?`<div class="fb ${o.fb.ok?'ok':'no'}">${o.fb.t}</div>`:''}</div>`}
+function ordPick(k){const s=st();const o=s.ord;if(o.d||o.seq.includes(k))return;
+ o.seq.push(k);
+ if(o.seq.length==3){
+  const ok=o.seq[0]==0&&o.seq[1]==1&&o.seq[2]==2;
+  o.d=1;
+  if(ok){if(!o.bad)o.sc=1;o.fb={ok:1,t:'صحيح! الترتيب الصحيح هو: جبال الأطلس، ثم ساحل المحيط الأطلسي، ثم الصحراء.'}}
+  else{o.bad=1;o.fb={ok:0,t:'ليس هذا الترتيب الصحيح. تلميح: '+ORD.h}}
+  s.sc=scoreOf(s)+(o.sc?1:0);
+  if(Object.values(s.q).every(x=>x.d)){s.done=1;nav()}
+ }
+ render()}
+
+render();
+</script>
+</body>
+</html>

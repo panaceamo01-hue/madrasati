@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أعرف مزايا وأخطار الأنترنيت – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#0e7490;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #155e75}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #155e75}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.sea{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;padding:10px 4px;font-size:16px}
+.sea.on{border-color:var(--g);background:#dcfce7}
+.sea .em{font-size:34px;display:block;line-height:1.2}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.vis{font-size:40px;letter-spacing:6px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.qblock{border:3px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin:10px 0}
+.qblock.done{border-color:var(--g)}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','استكشاف 1/3','استكشاف 2/3','استكشاف 3/3','تفسير 1/3','تفسير 2/3','تفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* بيانات الدرس */
+const EXP=[
+ {"t":"مزايا الأنترنيت","v":"📚 تعلم · 🔍 بحث · 💬 تواصل","b":"الأنترنيت نافذة على العالم: أتعلم منها دروسا، وأقرأ قصصا، وأتواصل مع أسرتي وأصدقائي، وأبحث عن معلومات تهم دراستي. وهي أداة نافعة إذا استعملتها بحكمة.","tip":"","hook":"تخيّل أنك تستطيع أن تتعلم أي شيء وأنت في بيتك، كيف تفعل ذلك؟",
+  "items":[
+   {"em":"📚","t":"التعلم","d":"أتعلم منها دروسا، وأقرأ قصصا."},
+   {"em":"🔍","t":"البحث","d":"أبحث عن معلومات تهم دراستي."},
+   {"em":"💬","t":"التواصل","d":"أتواصل مع أسرتي وأصدقائي."}]},
+ {"t":"أخطار الأنترنيت","v":"⚠️ غرباء · معلومات خاطئة · إدمان الشاشة","b":"للأنترنيت أخطار: فقد أجد معلومات خاطئة، أو أتعرض لكلام مؤذ، أو يطلب مني غريب معلومات شخصية، أو أقضي وقتا طويلا أمام الشاشة فأتعب وأهمل دراستي. لذلك يجب الحذر دائما.","tip":"لا تشارك اسمك الكامل أو عنوانك أو صورتك مع الغرباء أبدا.","hook":"تخيّل أن شخصا غريبا يطلب منك صورتك على الأنترنيت، ماذا تفعل؟",
+  "items":[
+   {"em":"❌","t":"معلومات خاطئة","d":"قد أجد معلومات خاطئة على الأنترنيت."},
+   {"em":"😔","t":"كلام مؤذٍ","d":"قد أتعرض لكلام مؤذ."},
+   {"em":"👤","t":"غريب يطلب معلومات","d":"قد يطلب مني غريب معلومات شخصية."},
+   {"em":"😴","t":"وقت طويل أمام الشاشة","d":"أقضي وقتا طويلا أمام الشاشة فأتعب وأهمل دراستي."}]},
+ {"t":"استعمال آمن","v":"⏰ وقت محدود · 👨‍👩‍👧 بإذن الأسرة · 🆘 أخبر الكبار","b":"أستعمل الأنترنيت بأمان: أحدد وقتا محدودا للشاشة، وأستعمله بحضور أسرتي أو بإذنها، ولا أفتح روابط مشبوهة، وأخبر أبي أو أمي فورا إذا رأيت شيئا يخيفني أو يزعجني.","tip":"","hook":"تخيّل أنك تضع قواعد لاستعمال الأنترنيت في بيتك، ماذا تكتب فيها؟",
+  "items":[
+   {"em":"⏰","t":"وقت محدود","d":"أحدد وقتا محدودا للشاشة."},
+   {"em":"👨‍👩‍👧","t":"بإذن الأسرة","d":"أستعمله بحضور أسرتي أو بإذنها."},
+   {"em":"🔗","t":"لا روابط مشبوهة","d":"لا أفتح روابط مشبوهة."},
+   {"em":"🆘","t":"أخبر الكبار","d":"أخبر أبي أو أمي فورا إذا رأيت شيئا يخيفني أو يزعجني."}]}
+];
+const R=[{"a":"التعلم والبحث والتواصل بحكمة","post":"هي من مزايا الأنترنيت.","o":["التعلم والبحث والتواصل بحكمة","السهر الطويل أمام الشاشة"]},
+ {"a":"أرفض وأخبر أسرتي فورا","post":"إذا طلب مني غريب معلوماتي الشخصية.","o":["أرفض وأخبر أسرتي فورا","أعطيه كل المعلومات"]}];
+const Q=[
+ {"q":"من مزايا الأنترنيت:","o":["السهر الطويل","إهمال الدراسة","الكلام المؤذي","التعلم والبحث والتواصل"],"a":3,"why":"الإجابة الصحيحة هي: التعلم والبحث والتواصل","h":"الإجابة الصحيحة هي: التعلم والبحث والتواصل"},
+ {"q":"ماذا أفعل إذا طلب مني غريب معلوماتي الشخصية؟","o":["أرفض وأخبر أسرتي","أعطيه كل المعلومات","أخبره بعنوان بيتي","أرسل له صورتي"],"a":0,"why":"الإجابة الصحيحة هي: أرفض وأخبر أسرتي","h":"الإجابة الصحيحة هي: أرفض وأخبر أسرتي"},
+ {"q":"لماذا يجب أن أحدد وقتا للشاشة؟","o":["لأخفي استعمالي","لأضيع وقتي","لأمنع نفسي من التعلم","لأحافظ على صحتي ودراستي"],"a":3,"why":"الإجابة الصحيحة هي: لأحافظ على صحتي ودراستي","h":"الجلوس الطويل أمام الشاشة يضر بالعينين والجسم."},
+ {"q":"ماذا أفعل إذا رأيت شيئا يخيفني على الأنترنيت؟","o":["أخبر أبي أو أمي فورا","أبحث عن مثله","أشاركه مع أصدقائي","أخفيه عن الجميع"],"a":0,"why":"الإجابة الصحيحة هي: أخبر أبي أو أمي فورا","h":"الكبار يساعدونك على تجاوز ما يخيفك."},
+ {"q":"كيف أتأكد من صحة معلومة وجدتها على الأنترنيت؟","o":["أحفظها دون تفكير","أقارنها بمصادر موثوقة وأسأل معلمي","أنشرها فورا","أصدق كل ما أقرأ"],"a":1,"why":"الإجابة الصحيحة هي: أقارنها بمصادر موثوقة وأسأل معلمي","h":"ليست كل المعلومات على الأنترنيت صحيحة."},
+ {"q":"ما الاستعمال الحكيم للأنترنيت؟","o":["اللعب طوال الليل","التحدث مع الغرباء","التعلم والبحث بوقت محدود وبإذن الأسرة","فتح كل الروابط"],"a":2,"why":"الإجابة الصحيحة هي: التعلم والبحث بوقت محدود وبإذن الأسرة","h":"الأنترنيت أداة نافعة إذا استعملتها بحكمة."}
+];
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تأمل جيداً ثم اضغط على الملاحظات الصحيحة.');
+ const o=[["الأنترنيت نافذة على العالم أتعلم منها",1],["أبحث فيها عن معلومات تهم دراستي",1],["أقضي فيها وقتا طويلا حتى أتعب وأهمل دراستي",0],["أشارك صوري ومعلوماتي مع الغرباء",0]];
+ return `<div class="card"><h1 class="c">💻 أعرف مزايا وأخطار الأنترنيت</h1><p class="c">أتعرّف مزايا الأنترنيت وأخطارها وأستعملها بأمان.</p><h2>الوضعية</h2><p><b>تخيّل أنك تستطيع أن تتعلم أي شيء وأنت في بيتك، كيف تفعل ذلك؟</b> اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1-3 الاستكشاف
+()=>expStage(0),
+()=>expStage(1),
+()=>expStage(2),
+// 4-6 التفسير
+()=>expPlain(0),
+()=>expPlain(1),
+()=>expPlain(2),
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج القاعدتين</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>✅ <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p><span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.o.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">الأنترنيت أداة نافعة إذا استعملتها بحكمة، ويجب الحذر دائما.</p></div>`},
+// 8-10 التقويم
+()=>quizPair(0),
+()=>quizPair(1),
+()=>quizPair(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++){const stg=S[k];if(stg&&stg.q)for(const key in stg.q)sc+=stg.q[key].sc||0}st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الاجتماعيات.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الأنترنيت أداة نافعة إذا استعملتها بحكمة، ويجب الحذر دائما.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==11||i==4||i==5||i==6)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الملاحظتين الصحيحتين. هيا نستكشف بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذه الملاحظة صحيحة؟',false)}}
+
+/* 1-3: الاستكشاف */
+function expStage(k){const x=EXP[k],s=st();s.g=s.g||{};
+ say('اضغط على كل بطاقة لتكتشف مضمونها.');
+ const det=s.sel==null?'<p class="msg">اضغط على بطاقة لترى مضمونها.</p>':`<div class="msg"><b>${x.items[s.sel].t}:</b> ${x.items[s.sel].d}</div>`;
+ return `<div class="card"><h2>نستكشف: ${x.t}</h2><p><b>${x.hook}</b></p><div class="grid4">${x.items.map((it,j)=>`<button class="sea${s.g[j]?' on':''}" onclick="sea(${j})"><span class="em">${it.em}</span>${it.t}</button>`).join('')}</div>${det}<div class="chips">${x.items.map((it,j)=>`<span class="chip${s.g[j]?' on':''}">${it.t}</span>`).join('')}</div></div>`}
+function sea(j){const s=st();s.sel=j;s.g[j]=1;render();
+ const total=EXP[i-1].items.length;
+ if(Object.keys(s.g).length==total){s.done=1;nav();say('أحسنت! اكتشفت كل البطاقات. هيا نكمل.')}
+ else say('بطاقة جميلة! اكتشف البطاقات الأخرى.')}
+
+/* 4-6: التفسير */
+function expPlain(k){const x=EXP[k];st().done=1;say('اقرأ جيداً، وتأمل ما تعلمته.');
+ return `<div class="card"><h2>نفسّر: ${x.t}</h2><div class="vis c">${x.v}</div><p><b>${x.hook}</b></p><p>${x.b}</p>${x.tip?`<p class="tip">${x.tip}</p>`:''}</div>`}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say('فكّر مرة أخرى في القاعدة.',false)}
+
+/* 8-10: التقويم (سؤالان في كل مرحلة) */
+function quizPair(p){const s=st();s.q=s.q||{};
+ const qs=[Q[2*p],Q[2*p+1]];
+ const doneBoth=qs.every((_,j)=>s.q[j]&&s.q[j].d);
+ if(doneBoth)s.done=1;
+ say(doneBoth?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.',!doneBoth?true:undefined);
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qs.map((q,j)=>{
+  const qs2=s.q[j]||(s.q[j]={w:[]});
+  const dis=k=>qs2.d||qs2.w.includes(k)?'disabled':'',cl=k=>(qs2.d&&k==q.a?' ok':'')+(qs2.w.includes(k)?' no':'');
+  return `<div class="qblock${qs2.d?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${j},${k})">${o}</button>`).join('')}</div>${qs2.fb?`<div class="fb ${qs2.fb.ok?'ok':'no'}">${qs2.fb.t}</div>`:''}</div>`}).join('')}</div>`}
+function ans(j,k){const q=Q[2*(i-8)+j],s=st();const qs2=s.q[j];if(qs2.d)return;
+ if(k==q.a){qs2.d=1;qs2.sc=1;qs2.fb={ok:1,t:'صحيح! '+q.why}}
+ else{qs2.bad=1;qs2.w.push(k);qs2.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عصور ما قبل التاريخ والعصور التاريخية – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.mini{width:84px;height:auto}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.arr{font-size:28px;color:var(--o);font-weight:bold}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.mini{width:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','نستكشف: مصادر الماضي','نستكشف: ترتيب العصور','نستكشف: قبل الكتابة أم بعدها؟','نفسّر: ما قبل التاريخ','نفسّر: اختراع الكتابة','نفسّر: العصور التاريخية','نستنتج','تقويم 1','تقويم 2','تقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+const caveMini=(c='pic')=>`<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M14 92 Q10 30 60 18 Q110 30 106 92z" fill="#78350f"/><path d="M30 92 Q28 48 60 40 Q92 48 90 92z" fill="#451a03"/><circle cx="52" cy="62" r="6" fill="#f97316"/><circle cx="68" cy="70" r="5" fill="#facc15"/><path d="M44 78 q8 -6 16 0" stroke="#f97316" stroke-width="3" fill="none"/></svg>`;
+const caveBig=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#fef3c7"/><path d="M20 190 Q10 60 160 30 Q310 60 300 190z" fill="#92400e"/><path d="M70 190 Q60 95 160 75 Q260 95 250 190z" fill="#451a03"/><circle cx="140" cy="120" r="10" fill="#f97316"/><circle cx="180" cy="140" r="8" fill="#facc15"/><path d="M120 160 q20 -14 40 0" stroke="#f97316" stroke-width="4" fill="none"/><path d="M200 110 l14 8 -14 8z" fill="#f97316"/></svg>`;
+const stone=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M30 80 L74 34" stroke="#92400e" stroke-width="9" stroke-linecap="round"/><path d="M64 18 q24 -4 30 16 q-6 16 -26 12 q-12 -10 -4 -28z" fill="#94a3b8" stroke="#475569" stroke-width="3"/></svg>`;
+const bone=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"><rect x="30" y="42" width="60" height="16" rx="8"/><circle cx="30" cy="43" r="9"/><circle cx="30" cy="57" r="9"/><circle cx="90" cy="43" r="9"/><circle cx="90" cy="57" r="9"/></g></svg>`;
+const book=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M20 26 q20 -8 40 0 q20 -8 40 0 v52 q-20 -8 -40 0 q-20 -8 -40 0z" fill="#fff" stroke="#2563eb" stroke-width="3"/><path d="M60 26v52" stroke="#2563eb" stroke-width="3"/>${[36,48,60].map(y=>L(28,y,52,y,'#93c5fd',2)).join('')}${[36,48,60].map(y=>L(68,y,92,y,'#93c5fd',2)).join('')}</svg>`;
+const scroll=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="26" y="18" width="68" height="64" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><rect x="20" y="14" width="10" height="72" rx="5" fill="#d97706"/><rect x="90" y="14" width="10" height="72" rx="5" fill="#d97706"/>${[32,44,56,68].map(y=>L(38,y,82,y,'#92400e',2)).join('')}</svg>`;
+const paper=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="22" y="16" width="76" height="68" rx="4" fill="#fff" stroke="#475569" stroke-width="3"/><rect x="30" y="24" width="60" height="12" fill="#475569"/>${[44,54,64,74].map(y=>L(30,y,90,y,'#94a3b8',2.5)).join('')}</svg>`;
+const tablet=(c='pic')=>`<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="34" y="12" width="52" height="76" rx="8" fill="#d6a860" stroke="#92400e" stroke-width="3"/>${[28,42,56,70].map(y=>`<path d="M44 ${y} l6 -5 M52 ${y} l6 -5 M60 ${y} l6 -5" stroke="#78350f" stroke-width="2.5" fill="none"/>`).join('')}</svg>`;
+function eraIcon(t,c='pic'){
+ if(t=='temple')return `<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M14 44 L60 18 L106 44z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="22" y="48" width="10" height="32" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="55" y="48" width="10" height="32" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="88" y="48" width="10" height="32" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="16" y="80" width="88" height="8" fill="#b45309"/></svg>`;
+ if(t=='castle')return `<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="22" y="34" width="20" height="48" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><rect x="78" y="34" width="20" height="48" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><rect x="22" y="52" width="76" height="30" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>${[22,32,78,88].map(x=>`<rect x="${x}" y="26" width="8" height="10" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>`).join('')}<path d="M52 82 v-14 a8 8 0 0 1 16 0 v14z" fill="#475569"/></svg>`;
+ if(t=='gear')return `<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><g transform="translate(60 50)">${[0,45,90,135,180,225,270,315].map(a=>`<rect x="-6" y="-34" width="12" height="14" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="2" transform="rotate(${a})"/>`).join('')}<circle r="26" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><circle r="10" fill="#f8fafc" stroke="#475569" stroke-width="3"/></g></svg>`;
+ return `<svg viewBox="0 0 120 100" class="${c}" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><circle cx="60" cy="50" r="32" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/><ellipse cx="60" cy="50" rx="14" ry="32" fill="none" stroke="#2563eb" stroke-width="2"/>${L(28,50,92,50,'#2563eb',2)}<path d="M44 34 q10 -8 18 0 q6 10 -4 14 q-14 4 -14 -14z" fill="#16a34a"/><path d="M52 62 q12 -4 18 6 q-2 10 -12 8 q-10 -6 -6 -14z" fill="#16a34a"/></svg>`;
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل زمنا لم تكن فيه كتابة ولا كتب. كيف نعرف أخبار الناس فيه؟');
+ const o=[['نعرف أخبارهم من الأدوات الحجرية التي تركوها',1],['نقرأ أخبارهم في الكتب القديمة',0],['نعرف أخبارهم من الرسوم على جدران الكهوف',1],['نشاهد أخبارهم في التلفاز',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>تخيّل زمنا لم تكن فيه كتابة ولا كتب، كيف نعرف أخبار الناس فيه؟ اضغط على كل إجابة صحيحة.</p><div class="row">${caveBig}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: مصادر الماضي
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('اضغط على الأشياء التي تخبرنا عن عصور ما قبل التاريخ.');
+ return `<div class="card"><h2>ما الذي يخبرنا عن الماضي البعيد؟</h2><p>قبل اختراع الكتابة لم يترك الناس كتابات. اضغط على كل شيء يخبرنا عن أخبارهم.</p><div class="grid3">${SRC.map((x,k)=>`<button class="pc${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="pick2(${k})">${x.svg}<div><b>${x.t}</b></div></button>`).join('')}</div></div>`},
+// 2 الاستكشاف 2: ترتيب العصور
+()=>{const s=st();s.n=s.n||0;s.picked=s.picked||[];say('اضغط على العصور بالترتيب، من الأقدم إلى الأحدث.');
+ return `<div class="card"><h2>رتّب العصور التاريخية</h2><p>العصور التاريخية أربعة. اضغط عليها بالترتيب من الأقدم إلى الأحدث.</p><div class="chips">${ERAS.map((e,k)=>`<span class="chip${k<s.n?' on':''}">${k<s.n?e:'؟'}</span>`).join('')}</div><div class="opts">${ERA_SHOW.map(e=>`<button class="opt" ${s.picked.includes(e)?'disabled':''} onclick="pickEra('${e}')">${eraIcon(ERA_ICON[e],'mini')} ${e}</button>`).join('')}</div>${s.fb?`<div class="fb no">${s.fb}</div>`:''}</div>`},
+// 3 الاستكشاف 3: قبل الكتابة أم بعدها
+()=>{const s=st();s.m=s.m||[0,0,0,0];s.sel=(s.sel===undefined?null:s.sel);say('اضغط على صورة، ثم اختر: هل كان هذا الشيء قبل اختراع الكتابة أم بعدها؟');
+ return `<div class="card"><h2>قبل الكتابة أم بعدها؟</h2><p>الكتابة هي الحد الفاصل. صنّف كل شيء في مكانه الصحيح.</p><div class="grid3">${CLS.map((c,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.sel===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="cI(${k})">${c.svg}</button><div class="cap">${s.m[k]?(c.c=='قبل'?'قبل الكتابة':'بعد الكتابة'):''}</div><p class="c" style="margin:0"><b>${c.t}</b></p></div>`).join('')}</div><div class="opts"><button class="opt" onclick="cW('قبل')">قبل اختراع الكتابة</button><button class="opt" onclick="cW('بعد')">بعد اختراع الكتابة</button></div>${s.fb?`<div class="fb no">${s.fb}</div>`:''}</div>`},
+// 4 التفسير 1: ما قبل التاريخ
+()=>{st().done=1;say('اقرأ جيداً: ماذا نعرف عن زمن ما قبل التاريخ؟');
+ return `<div class="card"><h2>ما قبل التاريخ</h2><p><b>تخيّل زمنا لم تكن فيه كتابة ولا كتب، كيف نعرف أخبار الناس فيه؟</b></p><div class="row">${caveBig}</div><p>عصور ما قبل التاريخ هي الفترة الطويلة التي عاش فيها الإنسان قبل اختراع الكتابة. نعرف أخبارها من الأدوات الحجرية والعظام والرسوم على جدران الكهوف، لأن الناس لم يتركوا كتابات.</p><p>🪨 أدوات حجرية · 🎨 رسوم الكهوف</p></div>`},
+// 5 التفسير 2: اختراع الكتابة
+()=>{st().done=1;say('ماذا غيّر اختراع الكتابة في حياة الإنسان؟');
+ return `<div class="card"><h2>اختراع الكتابة</h2><p><b>تخيّل أن الإنسان اخترع أخيرا طريقة لتسجيل أفكاره، ماذا تغيّر في حياته؟</b></p><div class="row">${tablet('st')}</div><p>باختراع الكتابة قبل نحو 3400 سنة قبل الميلاد بدأت العصور التاريخية، لأن الإنسان صار يكتب أخباره وقوانينه وتجارته. ومنذ ذلك الوقت صارت لدينا وثائق مكتوبة تحكي لنا الماضي.</p><p class="tip">الكتابة هي الحد الفاصل بين ما قبل التاريخ والتاريخ.</p></div>`},
+// 6 التفسير 3: العصور التاريخية
+()=>{st().done=1;say('احفظ العصور التاريخية الأربعة بالترتيب.');
+ return `<div class="card"><h2>العصور التاريخية</h2><p><b>تخيّل أنك ترتب صور الماضي في ألبوم كبير، كيف تقسّمها؟</b></p><p>تقسم العصور التاريخية إلى أربعة عصور: العصر القديم، والعصر الوسيط، والعصر الحديث، والعصر المعاصر الذي نعيش فيه. وكل عصر تميزه أحداث كبرى وتغيرات في حياة الناس.</p><div class="exp"><div>${eraIcon('temple')}<p><b>العصر القديم</b></p></div><div>${eraIcon('castle')}<p><b>العصر الوسيط</b></p></div><div>${eraIcon('gear')}<p><b>العصر الحديث</b></p></div><div>${eraIcon('globe')}<p><b>العصر المعاصر</b></p></div></div></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل القواعد الثلاث باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.opts.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الكتابة هي الحد الفاصل بين ما قبل التاريخ والتاريخ.</p></div>`},
+// 8-10 التقويم (سؤالان في كل مرحلة)
+()=>quizStage(0),
+()=>quizStage(1),
+()=>quizStage(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<=10;k++)for(const q of (S[k]?.qs||[]))sc+=q.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل عصور ما قبل التاريخ والعصور التاريخية.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الكتابة هي الحد الفاصل بين ما قبل التاريخ والتاريخ.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const SRC=[
+ {t:'أدوات حجرية',ok:1,svg:stone},
+ {t:'رسوم الكهوف',ok:1,svg:caveMini()},
+ {t:'عظام',ok:1,svg:bone},
+ {t:'كتاب',ok:0,svg:book},
+ {t:'قانون مكتوب',ok:0,svg:scroll},
+ {t:'جريدة',ok:0,svg:paper}
+];
+const ERAS=['القديم','الوسيط','الحديث','المعاصر'];
+const ERA_ICON={'القديم':'temple','الوسيط':'castle','الحديث':'gear','المعاصر':'globe'};
+const ERA_SHOW=['المعاصر','القديم','الحديث','الوسيط'];
+const CLS=[
+ {t:'أدوات حجرية',c:'قبل',svg:stone},
+ {t:'رسوم الكهوف',c:'قبل',svg:caveMini()},
+ {t:'وثائق مكتوبة',c:'بعد',svg:scroll},
+ {t:'قوانين مكتوبة',c:'بعد',svg:scroll}
+];
+const R=[
+ {pre:'عصور ما قبل التاريخ هي الفترة التي عاش فيها الإنسان',post:'اختراع الكتابة.',a:'قبل',opts:['قبل','بعد'],h:'«ما قبل التاريخ» تعني أن الكتابة لم تكن موجودة بعد.'},
+ {pre:'',post:'هي الحد الفاصل بين ما قبل التاريخ والتاريخ.',a:'الكتابة',opts:['الكتابة','الطباعة'],h:'باختراع الكتابة بدأت العصور التاريخية.'},
+ {pre:'العصور التاريخية أربعة: القديم والوسيط والحديث و',post:'الذي نعيش فيه.',a:'المعاصر',opts:['المعاصر','الوسيط'],h:'العصر الذي نعيش فيه الآن هو العصر المعاصر.'}
+];
+const Q=[
+ {q:'عصور ما قبل التاريخ هي الفترة:',o:['بعد اختراع الطباعة','قبل اختراع الكتابة','بعد اختراع الهاتف','في القرن العشرين'],a:1,why:'عصور ما قبل التاريخ هي الفترة الطويلة التي عاش فيها الإنسان قبل اختراع الكتابة.',h:'«ما قبل التاريخ» تعني قبل اختراع الكتابة.'},
+ {q:'كيف نعرف أخبار عصور ما قبل التاريخ؟',o:['من الأدوات الحجرية والرسوم على الكهوف','من التلفاز','من الرسائل الإلكترونية','من الجرائد اليومية'],a:0,why:'نعرف أخبارها من الأدوات الحجرية والعظام والرسوم على جدران الكهوف، لأن الناس لم يتركوا كتابات.',h:'فكّر في الأدوات الحجرية ورسوم الكهوف.'},
+ {q:'بدأت العصور التاريخية مع:',o:['بناء الأهرام','اختراع العجلة','اختراع الكتابة','اكتشاف النار'],a:2,why:'باختراع الكتابة قبل نحو 3400 سنة قبل الميلاد بدأت العصور التاريخية، لأن الإنسان صار يكتب أخباره.',h:'الكتابة سمحت للإنسان بتسجيل أخباره.'},
+ {q:'كم عدد العصور التاريخية الكبرى؟',o:['ثلاثة عصور','عصران','خمسة عصور','أربعة عصور'],a:3,why:'العصور التاريخية أربعة: العصر القديم، والعصر الوسيط، والعصر الحديث، والعصر المعاصر الذي نعيش فيه.',h:'هي: القديم والوسيط والحديث والمعاصر.'},
+ {q:'العصر الذي نعيش فيه الآن يسمى:',o:['العصر المعاصر','العصر الحديث','العصر الوسيط','العصر القديم'],a:0,why:'العصر المعاصر هو آخر العصور التاريخية وأقربها إلينا، وهو العصر الذي نعيش فيه الآن.',h:'إنه آخر العصور التاريخية وأقربها إلينا.'},
+ {q:'لماذا تعد الكتابة حدثا مهما في تاريخ الإنسان؟',o:['لأنها ألغت الكلام','لأنها منعت الرسم','لأنها حفظت أخبار الماضي ونقلتها إلينا','لأنها أوقفت الزراعة'],a:2,why:'بفضل الكتابة صارت لدينا وثائق مكتوبة عن الماضي، فحفظت أخبار الإنسان ونقلتها إلينا.',h:'بفضل الكتابة صارت لدينا وثائق مكتوبة عن الماضي.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=[4,5,6,11].includes(i)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! نعرف أخبارهم من الأدوات الحجرية والرسوم على الكهوف. هيا نستكشف أكثر.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('لا، في ذلك الزمن لم تكن هناك كتابة ولا تلفاز. فكّر مرة أخرى.',false)}}
+
+/* 2: مصادر الماضي */
+function pick2(k){const s=st(),it=SRC[k];
+ if(it.ok){if(!s.f.includes(k)){s.f.push(k);if(s.f.length==3){s.done=1;say('رائع! هذه هي مصادر معرفتنا بعصور ما قبل التاريخ.')}else say('صحيح! هذا مصدر من مصادر معرفتنا بالماضي البعيد.')}}
+ else if(!s.w.includes(k)){s.w.push(k);say('لا، هذا الشيء لم يكن موجوداً قبل اختراع الكتابة. فكّر مرة أخرى.',false)}
+ render()}
+
+/* 3: ترتيب العصور */
+function pickEra(e){const s=st();
+ if(e==ERAS[s.n||0]){s.n=(s.n||0)+1;s.picked.push(e);s.fb=null;
+  if(s.n==4){s.done=1;say('أحسنت! رتّبت العصور التاريخية الأربعة من الأقدم إلى الأحدث.')}
+  else say('صحيح! ما العصر الذي يأتي بعده؟')}
+ else{s.fb='ليس هذا ترتيب العصور. ابدأ بالعصر الأقدم.';say('ليس هذا ترتيب العصور. ابدأ بالعصر الأقدم.',false)}
+ render()}
+
+/* 4: قبل الكتابة أم بعدها */
+function cI(k){const s=st();s.sel=k;s.fb=null;render();say('هل كان هذا الشيء موجوداً قبل اختراع الكتابة أم بعدها؟')}
+function cW(c){const s=st(),it=CLS[s.sel];
+ if(s.sel==null){say('اضغط أولاً على صورة.',false);return}
+ if(it.c==c){s.m[s.sel]=1;s.sel=null;s.fb=null;if(s.m.every(x=>x)){s.done=1;say('أحسنت! فرّقت بين ما كان قبل الكتابة وما كان بعدها.')}else say('صحيح!')}
+ else{s.fb='ليس هذا صحيحاً. تذكّر: الكتابة هي الحد الفاصل بين ما قبل التاريخ والتاريخ.';say('ليس هذا صحيحاً. تذكّر: الكتابة هي الحد الفاصل.',false)}
+ render()}
+
+/* 8: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا القواعد الثلاث. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 9-11: التقويم */
+function quizStage(p){const s=st();s.qs=s.qs||[{w:[]},{w:[]}];
+ const allDone=s.qs.every(x=>x.d),anyBad=s.qs.some(x=>x.bad&&!x.d);
+ if(allDone)s.done=1;
+ say(allDone?'أحسنت! أجبت عن سؤالي هذه المرحلة.':anyBad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(anyBad&&!allDone));
+ let h='<div class="card"><h2>التطبيق والتقويم</h2>';
+ for(let j=0;j<2;j++){
+  const qi=2*p+j,q=Q[qi],qs=s.qs[j];
+  const dis=k=>qs.d||qs.w.includes(k)?'disabled':'',cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+  h+=`<p><b>${j+1}. ${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ansQ(${j},${k})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}`;
+ }
+ return h+'</div>'}
+function ansQ(j,k){const s=st(),qi=(i-8)*2+j,q=Q[qi],qs=s.qs[j];if(qs.d)return;
+ if(k==q.a){qs.d=1;if(!qs.bad)qs.sc=1;qs.fb={ok:1,t:'صحيح! '+q.why}}
+ else{qs.bad=1;qs.w.push(k);qs.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ if(s.qs.every(x=>x.d))s.done=1;
+ render()}
+
+render();
+</script>
+</body>
+</html>

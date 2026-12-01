@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قيام الدولة الإدريسية وانتشار الإسلام بالمغرب – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.num{display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;background:var(--g);color:#fff;font-weight:bold;margin-inline-end:8px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف: الخط الزمني','الاستكشاف: المطابقة','الاستكشاف: التواريخ','التفسير: وصول الإسلام','التفسير: قيام الدولة','التفسير: فاس مدينة العلم','الاستنتاج','تقويم 1','تقويم 2','تقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const mosque=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#dbeafe"/><path d="M100 18c-22 14-30 26-30 40h60c0-14-8-26-30-40z" fill="#16a34a"/><rect x="97" y="6" width="6" height="14" fill="#ca8a04"/><circle cx="100" cy="6" r="4" fill="#facc15"/><rect x="40" y="58" width="120" height="62" rx="6" fill="#fff" stroke="#2563eb" stroke-width="3"/><path d="M100 78a14 20 0 0 1 28 0v42h-28z" fill="#fde68a" stroke="#2563eb" stroke-width="3"/><path d="M58 86a10 14 0 0 1 20 0v34H58z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M122 86a10 14 0 0 1 20 0v34h-20z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="22" y="30" width="10" height="90" fill="#fff" stroke="#2563eb" stroke-width="3"/><path d="M27 14c-5 6-5 10 0 16" fill="none" stroke="#ca8a04" stroke-width="3"/><rect x="168" y="30" width="10" height="90" fill="#fff" stroke="#2563eb" stroke-width="3"/><path d="M173 14c-5 6-5 10 0 16" fill="none" stroke="#ca8a04" stroke-width="3"/></svg>`;
+const crown=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#fef3c7"/><path d="M50 96l-14-52 26 20 18-30 18 30 26-20-14 52z" fill="#facc15" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="34" r="7" fill="#dc2626"/><circle cx="62" cy="44" r="6" fill="#2563eb"/><circle cx="138" cy="44" r="6" fill="#16a34a"/><rect x="50" y="96" width="100" height="12" rx="4" fill="#f59e0b" stroke="#ca8a04" stroke-width="2"/><text x="100" y="130" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e">789م</text></svg>`;
+const book=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#dcfce7"/><path d="M100 40c-18-12-40-10-52 0v70c12-10 34-12 52 0 18-12 40-10 52 0V40c-12-10-34-12-52 0z" fill="#fff" stroke="#16a34a" stroke-width="3"/><path d="M100 40v70" stroke="#16a34a" stroke-width="3"/><path d="M62 58h26M62 74h26M112 58h26M112 74h26" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M100 18c-6 5-6 9 0 14 6-5 6-9 0-14z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><text x="100" y="132" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">جامع القرويين 859م</text></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. هيا نكتشف قيام الدولة الإدريسية معاً!');
+ const o=[['وصل الإسلام إلى المغرب في القرن 7 الميلادي',1],['وصل الإسلام إلى المغرب في القرن 10 الميلادي',0],['انتشر الإسلام بين الأمازيغ تدريجيا',1],['رفض الأمازيغ الإسلام ولم يعتنقه أحد',0],['اعتنق كثير من الأمازيغ الإسلام',1]];
+ return `<div class="card"><h1>قيام الدولة الإدريسية وانتشار الإسلام بالمغرب</h1><p>أتعرّف قيام الدولة الإدريسية وانتشار الإسلام بالمغرب.</p><div class="row">${mosque}</div><h2>الوضعية المشكلة</h2><p><b>تخيّل أن رسالة جديدة تصل إلى بلادك تحمل دينا جديدا، كيف يستقبلها الناس؟</b></p><p>اضغط على كل جملة صحيحة عن وصول الإسلام إلى المغرب.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف: الخط الزمني
+()=>{const s=st();s.next=s.next??0;s.picked=s.picked||[];s.wrong=s.wrong??-1;say('رتّب الأحداث من الأقدم إلى الأحدث. اضغط على الحدث الأقدم أولاً.');
+ return `<div class="card"><h2>نستكشف: الخط الزمني</h2><p>اضغط على الأحداث بالترتيب من الأقدم إلى الأحدث.</p><div class="opts">${TLORD.map((k,pos)=>{const done=s.picked.includes(k);return `<button class="opt${done?' ok':s.wrong===pos?' no':''}" ${done?'disabled':''} onclick="tl(${pos})">${done?`<span class="num">${s.picked.indexOf(k)+1}</span>`:''}${TL[k].t} — <b>${TL[k].d}</b></button>`}).join('')}</div><p class="tip">تلميح: انظر إلى التواريخ، الأقدم أولاً.</p></div>`},
+// 2 الاستكشاف: المطابقة
+()=>{const s=st();s.m=s.m||[0,0,0];s.si=s.si??null;say('اضغط على صورة شخص، ثم على العمل المناسب له.');
+ return `<div class="card"><h2>نستكشف: من فعل ماذا؟</h2><p>اضغط على اسم الشخص، ثم على العمل الذي قام به.</p><div class="grid3">${MT.map((m,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})" style="padding:14px 6px;font-size:17px">${m.n}</button><div class="cap">${s.m[k]?m.d:'؟'}</div></div>`).join('')}</div><div class="opts">${MTWS.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${MT[w].d}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`},
+// 3 الاستكشاف: التواريخ
+()=>{const s=st();s.d=s.d||[0,0,0];s.w=s.w||[[],[],[]];say('لكل حدث تاريخه. اضغط على السنة الصحيحة لكل حدث.');
+ return `<div class="card"><h2>نستكشف: التواريخ</h2>${DT.map((r,k)=>`<h3>${r.q}</h3><div class="opts">${r.o.map((o,j)=>`<button class="opt${s.d[k]&&j===r.a?' ok':s.w[k].includes(j)?' no':''}" ${s.d[k]||s.w[k].includes(j)?'disabled':''} onclick="dt(${k},${j})">${o}</button>`).join('')}</div>`).join('')}${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`},
+// 4 التفسير: وصول الإسلام
+()=>{st().done=1;say('اقرأ بتمعّن: كيف وصل الإسلام إلى المغرب؟');
+ return `<div class="card"><h2>نفسّر: وصول الإسلام إلى المغرب</h2><div class="row">${mosque}</div><p><b>تخيّل أن رسالة جديدة تصل إلى بلادك تحمل دينا جديدا، كيف يستقبلها الناس؟</b></p><p>وصل الإسلام إلى المغرب في القرن 7 الميلادي مع الفتوحات الإسلامية، وانتشر بين الأمازيغ تدريجيا. واعتنق كثير من الأمازيغ الإسلام، وشاركوا في نشره وفي بناء الحضارة الإسلامية.</p></div>`},
+// 5 التفسير: قيام الدولة
+()=>{st().done=1;say('من هو الرجل الصالح الذي بايعه أهل البلاد؟');
+ return `<div class="card"><h2>نفسّر: قيام الدولة الإدريسية</h2><div class="row">${crown}</div><p><b>تخيّل رجلا صالحا يأتي من بعيد فيستقبله أهل البلاد ويبايعونه ملكا، من هو؟</b></p><p>أسس إدريس الأول الدولة الإدريسية سنة 789م، بعدما بايعه الأمازيغ في وليلي. ثم بنى ابنه إدريس الثاني مدينة فاس سنة 808م، وجعلها عاصمة للدولة ومركزا للعلم والتجارة.</p><p class="tip">الدولة الإدريسية أول دولة إسلامية مستقلة في المغرب.</p></div>`},
+// 6 التفسير: فاس مدينة العلم
+()=>{st().done=1;say('لماذا صارت فاس منارة للعلم؟');
+ return `<div class="card"><h2>نفسّر: فاس مدينة العلم</h2><div class="row">${book}</div><p><b>تخيّل أنك تمشي في أزقة فاس القديمة، ماذا ترى فيها؟</b></p><p>ازدهرت فاس في عهد الأدارسة، فبنيت فيها المساجد والمدارس والأسواق، وأسست فاطمة الفهرية جامع القرويين سنة 859م، فصارت فاس منارة للعلم يقصدها الطلاب من كل البلاد.</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.full}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الدولة الإدريسية أول دولة إسلامية مستقلة في المغرب.</p></div>`},
+// 8-10 التقويم (سؤالان في كل مرحلة)
+...[0,1,2].map(n=>()=>quizPair(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=S[k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل التاريخ.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الدولة الإدريسية أول دولة إسلامية مستقلة في المغرب، وبنى إدريس الثاني مدينة فاس سنة 808م وجعلها عاصمة للدولة.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const TL=[
+ {t:'وصول الإسلام إلى المغرب',d:'القرن 7 الميلادي'},
+ {t:'قيام الدولة الإدريسية',d:'سنة 789م'},
+ {t:'بناء مدينة فاس',d:'سنة 808م'},
+ {t:'تأسيس جامع القرويين',d:'سنة 859م'}];
+const TLORD=[2,0,3,1];
+const MT=[
+ {n:'إدريس الأول',d:'أسس الدولة الإدريسية سنة 789م'},
+ {n:'إدريس الثاني',d:'بنى مدينة فاس سنة 808م وجعلها عاصمة'},
+ {n:'فاطمة الفهرية',d:'أسست جامع القرويين سنة 859م'}];
+const MTWS=[2,0,1];
+const DT=[
+ {q:'قيام الدولة الإدريسية',o:['سنة 808م','سنة 859م','سنة 789م'],a:2},
+ {q:'بناء مدينة فاس',o:['سنة 859م','سنة 808م','سنة 789م'],a:1},
+ {q:'تأسيس جامع القرويين',o:['سنة 789م','سنة 859م','سنة 808م'],a:1}];
+const R=[
+ {a:'أول',pre:'الدولة الإدريسية',post:'دولة إسلامية مستقلة في المغرب.',full:'الدولة الإدريسية <b>أول</b> دولة إسلامية مستقلة في المغرب.',ch:['أول','آخر'],h:'الدولة الإدريسية أول دولة إسلامية مستقلة في المغرب.'},
+ {a:'فاس',pre:'بنى إدريس الثاني مدينة',post:'سنة 808م، وجعلها عاصمة للدولة.',full:'بنى إدريس الثاني مدينة <b>فاس</b> سنة 808م، وجعلها عاصمة للدولة.',ch:['فاس','وليلي'],h:'بنى إدريس الثاني مدينة فاس سنة 808م.'}];
+const Q=[
+ {q:'متى قامت الدولة الإدريسية؟',o:['سنة 1269م','سنة 1060م','سنة 1666م','سنة 789م'],a:3,why:'أسس إدريس الأول الدولة الإدريسية سنة 789م.'},
+ {q:'من أسس الدولة الإدريسية؟',o:['يوسف بن تاشفين','عبد المؤمن بن علي','إدريس الأول','مولاي رشيد'],a:2,why:'أسس إدريس الأول الدولة الإدريسية سنة 789م.'},
+ {q:'من بنى مدينة فاس وجعلها عاصمة؟',o:['إدريس الثاني','أبو يوسف يعقوب','إدريس الأول','أحمد المنصور'],a:0,h:'هو ابن مؤسس الدولة.',why:'بنى إدريس الثاني مدينة فاس سنة 808م، وجعلها عاصمة للدولة.'},
+ {q:'متى بنيت مدينة فاس؟',o:['سنة 1060م','سنة 789م','سنة 859م','سنة 808م'],a:3,h:'بعد قيام الدولة بتسع عشرة سنة.',why:'بنى إدريس الثاني مدينة فاس سنة 808م.'},
+ {q:'من أسست جامع القرويين؟',o:['فاطمة الفهرية','خناتة بنت بكار','السيدة الحرة','زينب النفزاوية'],a:0,h:'امرأة صالحة أنفقت مالها في بناء الجامع.',why:'أسست فاطمة الفهرية جامع القرويين سنة 859م.'},
+ {q:'لماذا تعد الدولة الإدريسية مهمة في تاريخ المغرب؟',o:['لأنها بنت الأهرام','لأنها أول دولة إسلامية مستقلة في المغرب','لأنها اخترعت الطباعة','لأنها احتلت أوروبا'],a:1,h:'قبلها كان المغرب تابعا للخلافة في المشرق.',why:'الدولة الإدريسية أول دولة إسلامية مستقلة في المغرب.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('رائع! عرفت كيف وصل الإسلام إلى المغرب. هيا نرتّب الأحداث.')}else say('جملة صحيحة! هل من جملة صحيحة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذا صحيح فعلاً؟',false)}}
+
+/* 1: الخط الزمني */
+function tl(pos){const s=st(),k=TLORD[pos];
+ if(k===s.next){s.picked.push(k);s.next++;s.wrong=-1;render();
+  if(s.next==4){s.done=1;nav();say('أحسنت! رتّبت الأحداث من الأقدم إلى الأحدث.')}
+  else say('صحيح! ما الحدث التالي؟')}
+ else{s.wrong=pos;render();say('ليس هذا الحدث الآن. فكّر في التاريخ الأقدم.',false)}}
+
+/* 2: المطابقة */
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر العمل المناسب لهذا الشخص.')}
+function pW(w){const s=st();
+ if(s.si==null){say('اضغط أولاً على اسم شخص.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;s.fb=null;
+  if(s.m.every(x=>x)){s.done=1;render();nav();say('أحسنت! عرفت كل شخص وعمله. هيا نتعلّم التواريخ.')}
+  else render()}
+ else{s.fb={ok:0,t:'ليس هذا العمل. تلميح: '+MT[w].d};render();say('حاول مرة أخرى.',false)}}
+
+/* 3: التواريخ */
+function dt(k,j){const s=st(),r=DT[k];
+ if(j==r.a){s.d[k]=1;s.fb={ok:1,t:'صحيح! '+r.q+' — '+r.o[j]+'.'};render();
+  if(s.d.every(x=>x)){s.done=1;nav();say('أحسنت! عرفت تواريخ الأحداث. هيا نفسّر الدرس.')}
+  else say('صحيح! أكمل باقي التواريخ.')}
+ else{s.w[k].push(j);s.fb={ok:0,t:'ليست هذه السنة. فكّر في ترتيب الأحداث.'};render();say('حاول مرة أخرى.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا خلاصة الدرس. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم (سؤالان في كل مرحلة) */
+function qBlock(n,qi){const q=Q[2*n+qi],s=st(),qs=s.qs[qi];
+ const dis=k=>qs.d||qs.w.includes(k)?'disabled':'',cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+ return `<p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${k},${qi})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}`}
+function quizPair(n){const s=st();s.qs=s.qs||[{d:0,w:[],bad:0,fb:null},{d:0,w:[],bad:0,fb:null}];
+ say(s.qs.every(x=>x.d)?'أحسنت يا بطل!':s.qs.some(x=>x.bad)?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.qs.some(x=>x.bad)&&!s.qs.every(x=>x.d)));
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qBlock(n,0)}${qBlock(n,1)}</div>`}
+function ans(k,qi){const n=i-8,q=Q[2*n+qi],s=st(),qs=s.qs[qi];if(qs.d)return;
+ if(k==q.a){qs.d=1;qs.fb={ok:1,t:'صحيح! '+q.why};s.sc=(s.sc||0)+1;
+  if(s.qs.every(x=>x.d)){s.done=1}}
+ else{qs.bad=1;qs.w.push(k);qs.fb={ok:0,t:q.h?'ليست هذه الإجابة. تلميح: '+q.h:'ليست هذه الإجابة. فكّر مرة أخرى.'}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

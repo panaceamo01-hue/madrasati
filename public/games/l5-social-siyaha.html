@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السياحة: رافعة لتنمية المغرب – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.qblock{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.qblock.done{border:3px solid var(--g);background:#f0fdf4}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف 1','الاستكشاف 2','الاستكشاف 3','التفسير 1','التفسير 2','التفسير 3','الاستنتاج','تقويم 1','تقويم 2','تقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const city=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#dbeafe"/><circle cx="98" cy="20" r="10" fill="#facc15"/><rect x="14" y="48" width="26" height="42" fill="#b45309"/><rect x="46" y="36" width="30" height="54" fill="#92400e"/><path d="M46 36a15 15 0 0 1 30 0z" fill="#16a34a"/><rect x="82" y="52" width="24" height="38" fill="#b45309"/><rect x="92" y="30" width="5" height="24" fill="#92400e"/><rect x="0" y="90" width="120" height="10" fill="#86efac"/></svg>`;
+const beach=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#bae6fd"/><circle cx="96" cy="20" r="11" fill="#facc15"/><path d="M0 62q15-10 30 0t30 0 30 0 30 0v38H0z" fill="#38bdf8"/><path d="M0 76q15-10 30 0t30 0 30 0 30 0v24H0z" fill="#0284c7"/><path d="M28 30h44l-22-16z" fill="#f97316"/><line x1="50" y1="30" x2="50" y2="62" stroke="#92400e" stroke-width="3"/><rect x="0" y="90" width="120" height="10" fill="#fde68a"/></svg>`;
+const desert=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#fef3c7"/><circle cx="92" cy="22" r="12" fill="#f59e0b"/><path d="M0 70q30-22 60 0t60 0v30H0z" fill="#fbbf24"/><path d="M0 84q30-18 60 0t60 0v16H0z" fill="#d97706"/><path d="M28 62q6-10 12 0q6 10 12 0" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="52" r="4" fill="#92400e"/></svg>`;
+const mountain=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#dbeafe"/><path d="M8 88L42 28l18 30 12-16 24 46z" fill="#64748b"/><path d="M42 28l10 16-8 4-6-6-6 6-4-4z" fill="#fff"/><path d="M72 42l7 12-6 3-5-5-4 4-3-3z" fill="#fff"/><rect x="0" y="88" width="120" height="12" fill="#86efac"/></svg>`;
+const museum=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M14 44L60 20l46 24z" fill="#7c3aed"/><rect x="22" y="46" width="76" height="8" fill="#7c3aed"/><rect x="28" y="54" width="8" height="28" fill="#a78bfa"/><rect x="56" y="54" width="8" height="28" fill="#a78bfa"/><rect x="84" y="54" width="8" height="28" fill="#a78bfa"/><rect x="18" y="82" width="84" height="8" fill="#7c3aed"/></svg>`;
+const hotel=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="34" y="16" width="52" height="74" fill="#38bdf8"/><rect x="42" y="26" width="10" height="10" fill="#fef9c3"/><rect x="58" y="26" width="10" height="10" fill="#fef9c3"/><rect x="74" y="26" width="10" height="10" fill="#fef9c3"/><rect x="42" y="44" width="10" height="10" fill="#fef9c3"/><rect x="58" y="44" width="10" height="10" fill="#fef9c3"/><rect x="74" y="44" width="10" height="10" fill="#fef9c3"/><rect x="54" y="70" width="12" height="20" fill="#92400e"/></svg>`;
+const restaurant=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="20" y="30" width="80" height="60" fill="#fde68a"/><path d="M20 30h80l-8-14H28z" fill="#dc2626"/><rect x="48" y="52" width="24" height="6" rx="3" fill="#fff"/><circle cx="60" cy="66" r="10" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="54" y="84" width="12" height="6" fill="#92400e"/></svg>`;
+const craft=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><path d="M50 22h20l-3 8h-14z" fill="#b45309"/><path d="M42 30h36c0 22-8 34-18 34s-18-12-18-34z" fill="#d97706"/><path d="M46 40h28" stroke="#92400e" stroke-width="3"/><rect x="52" y="64" width="16" height="6" fill="#92400e"/><rect x="46" y="70" width="28" height="6" rx="3" fill="#92400e"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];s.need=3;s.msgOk='رائع! عرفت لماذا يزور السياح المغرب. هيا نستكشف أين يذهبون.';s.msgMore='جواب صحيح! هل من جواب آخر؟';s.msgNo='فكّر مرة أخرى: هل هذا سبب حقيقي لزيارة المغرب؟';
+ say('أهلاً يا بطل! أنا بومة الاجتماعيات. هيا نكتشف السياحة في المغرب معاً!');
+ const o=[['لمدنها التاريخية مثل فاس ومراكش',1],['لشواطئها الجميلة مثل أكادير والصويرة',1],['لجبالها وصحرائها ومطبخها ولباسها التقليدي',1],['لأن المغرب ليس فيه ما يزوره السياح',0],['لأن أهله لا يرحبون بالضيوف',0],['لأن مدنه بلا تاريخ ولا تراث',0]];
+ return `<div class="card"><h2>الوضعية المشكلة</h2><p>سائح من بعيد يسألك: <b>لماذا أزور المغرب؟ ماذا تجيبه؟</b></p><p>اضغط على كل جواب صحيح.</p><div class="row">${city}${beach}${desert}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: أين يذهب السياح؟
+()=>{const s=st();s.m=s.m||[0,0,0,0];say('اضغط على مكان، ثم على ما يفعله السائح فيه.');
+ return `<div class="card"><h2>نستكشف: أين يذهب السياح؟</h2><p>اضغط على مكان، ثم على ما يفعله السائح فيه.</p><div class="grid2">${MT.it.map((o,k)=>`<div><button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${o[0]}<br><b>${o[1]}</b></button><div class="cap">${s.m[k]?MT.W[k]:'؟'}</div></div>`).join('')}</div><div class="opts">${MT.ws.map(w=>`<button class="opt${s.m[w]?' ok':''}" ${s.m[w]?'disabled':''} onclick="pW(${w})">${MT.W[w]}</button>`).join('')}</div></div>`},
+// 2 الاستكشاف 2: أنواع السياحة
+()=>{const s=st();s.d=s.d||[0,0,0,0];s.w=s.w||[];say('اقرأ كل موقف، ثم اضغط على نوع السياحة المناسب له.');
+ return `<div class="card"><h2>نستكشف: أنواع السياحة</h2><p>لكل موقف نوع سياحة يناسبه. اضغط على النوع الصحيح.</p>${SC.map((sc,k)=>`<div class="qblock${s.d[k]?' done':''}"><p><b>${sc.q}</b></p><div class="opts">${TYPES.map((t,w)=>`<button class="opt${s.d[k]&&w===sc.a?' ok':s.w.includes(k+'-'+w)?' no':''}" ${s.d[k]||s.w.includes(k+'-'+w)?'disabled':''} onclick="scen(${k},${w})">${t}</button>`).join('')}</div></div>`).join('')}</div>`},
+// 3 الاستكشاف 3: فوائد السياحة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];s.need=3;s.msgOk='أحسنت! عرفت كيف تساعد السياحة على التنمية. هيا نفسّر ما اكتشفناه.';s.msgMore='فائدة صحيحة! هل من فائدة أخرى؟';s.msgNo='فكّر مرة أخرى: هل تساعد السياحة بهذا على التنمية؟';
+ say('سائح يشتري من دكان في مدينتك. من يستفيد من ذلك؟ ابحث عن الفوائد.');
+ const o=[['توفر فرص الشغل في الفنادق والمطاعم والنقل والحرف',1],['تدر العملة الصعبة على البلاد',1],['تشجع على الحفاظ على التراث والعمارة التقليدية',1],['تغلق الفنادق والمطاعم',0],['تمنع التجارة',0],['توقف النقل',0]];
+ return `<div class="card"><h2>نستكشف: فوائد السياحة</h2><p>اضغط على كل فائدة من فوائد السياحة على التنمية.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ جيداً: لماذا يزور السياح المغرب؟');
+ return `<div class="card"><h2>نفسّر: لماذا يزور السياح المغرب؟</h2><p>يزور السياح المغرب لمدنه التاريخية مثل فاس ومراكش، وشواطئه الجميلة مثل أكادير والصويرة، وجباله وصحرائه، ومطبخه ولباسه التقليدي، وحسن ضيافة أهله.</p><div class="exp"><figure>${city}<figcaption>مدن تاريخية: فاس ومراكش</figcaption></figure><figure>${beach}<figcaption>شواطئ جميلة: أكادير والصويرة</figcaption></figure><figure>${desert}<figcaption>جبال وصحراء</figcaption></figure></div><p class="tip">السائح يسأل عن المغرب، فنجيبه بما فيه من مدن وشواطئ وجبال وصحراء وتراث وضيافة.</p></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('لاحظ: لكل منطقة نوع سياحة يناسبها.');
+ return `<div class="card"><h2>نفسّر: أنواع السياحة</h2><p>أنواع السياحة في المغرب متنوعة: السياحة الثقافية لزيارة المدن التاريخية والمتاحف، والسياحة الشاطئية للاستجمام، والسياحة الجبلية للمشي والتزلج، والسياحة الصحراوية لركوب الجمال ومشاهدة الكثبان.</p><div class="exp"><div>${museum}<p><b class="b">السياحة الثقافية</b>: زيارة المدن التاريخية والمتاحف</p></div><div>${beach}<p><b class="b">السياحة الشاطئية</b>: الاستجمام على الشاطئ</p></div><div>${mountain}<p><b class="b">السياحة الجبلية</b>: المشي والتزلج</p></div><div>${desert}<p><b class="b">السياحة الصحراوية</b>: ركوب الجمال ومشاهدة الكثبان</p></div></div><p class="tip">كل منطقة في المغرب لها نوع سياحة يناسبها.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('افهم: كيف تصبح السياحة رافعة للتنمية؟');
+ return `<div class="card"><h2>نفسّر: السياحة رافعة للتنمية</h2><p>السياحة توفر فرص الشغل في الفنادق والمطاعم والنقل والحرف، وتدر العملة الصعبة على البلاد، وتشجع على الحفاظ على التراث والعمارة التقليدية. لذلك تعد السياحة رافعة لتنمية المغرب.</p><div class="exp"><figure>${hotel}<figcaption>الفنادق: فرص شغل</figcaption></figure><figure>${restaurant}<figcaption>المطاعم: فرص شغل</figcaption></figure><figure>${craft}<figcaption>الحرف: فرص شغل وحفاظ على التراث</figcaption></figure></div><p class="tip">السائح ينفق ماله في الفنادق والمطاعم والأسواق، فيستفيد أهل المدينة كلهم.</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل الخلاصتين باختيار العبارة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b>${r.a}</b>.</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span></p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">السياحة في المغرب متنوعة: ثقافية وشاطئية وجبلية وصحراوية، وهي رافعة للتنمية.</p></div>`},
+...Array.from({length:3},(_,n)=>()=>quizStage(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)for(const q of (S[k]?.qs||[]))sc+=q.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل السياحة في المغرب.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">السياحة في المغرب متنوعة: ثقافية وشاطئية وجبلية وصحراوية، وهي رافعة للتنمية.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const MT={it:[[city,'فاس'],[beach,'أكادير'],[desert,'الصحراء'],[mountain,'الجبل']],
+ W:['يزور المدينة التاريخية وجامع القرويين','يستجم على الشاطئ','يركب الجمال ويشاهد الكثبان الرملية','يمشي ويتزلج'],
+ ws:[2,0,3,1],
+ why:'السائح في فاس يزور المدينة التاريخية وجامع القرويين، وفي أكادير يستجم على الشاطئ، وفي الصحراء يركب الجمال ويشاهد الكثبان الرملية، وفي الجبل يمشي ويتزلج.',
+ h:'تذكّر: لكل مكان ما يفعله السائح فيه.'};
+const TYPES=['السياحة الثقافية','السياحة الشاطئية','السياحة الجبلية','السياحة الصحراوية'];
+const SC=[
+ {q:'سائح يزور متحفاً في مدينة قديمة. أي نوع سياحة؟',a:0},
+ {q:'سائح يستجم على شاطئ أكادير. أي نوع سياحة؟',a:1},
+ {q:'سائح يمشي في الجبال. أي نوع سياحة؟',a:2},
+ {q:'سائح يركب الجمال في الصحراء. أي نوع سياحة؟',a:3}
+];
+const R=[
+ {pre:'السياحة الثقافية تعني زيارة',a:'المدن التاريخية والمتاحف',ch:['المدن التاريخية والمتاحف','الشواطئ فقط'],h:'السياحة الثقافية تهتم بالتاريخ والتراث والفن.'},
+ {pre:'السياحة رافعة لتنمية المغرب لأنها',a:'توفر فرص الشغل وتدر العملة الصعبة',ch:['توفر فرص الشغل وتدر العملة الصعبة','تغلق الفنادق وتمنع التجارة'],h:'السائح ينفق ماله في الفنادق والمطاعم والأسواق.'}
+];
+const Q=[
+ {q:'لماذا يزور السياح مدينة فاس؟',o:['لثلوجها الدائمة','لصحرائها','لمدينتها التاريخية وجامع القرويين','لشواطئها الرملية'],a:2,why:'يزور السياح فاس لمدينتها التاريخية وجامع القرويين.'},
+ {q:'من المدن الشاطئية السياحية في المغرب:',o:['أكادير والصويرة','بني ملال وخنيفرة','وجدة وبركان','فاس ومكناس'],a:0,why:'أكادير والصويرة مدينتان شاطئيتان، وشواطئ المغرب جميلة.'},
+ {q:'السياحة الثقافية تعني زيارة:',o:['المطارات فقط','المعامل فقط','المدن التاريخية والمتاحف','الشواطئ فقط'],a:2,h:'تهتم بالتاريخ والتراث والفن.',why:'السياحة الثقافية لزيارة المدن التاريخية والمتاحف.'},
+ {q:'ماذا يفعل السائح في الصحراء المغربية؟',o:['يزور الغابات','يسبح في البحر','يتزلج على الجليد','يركب الجمال ويشاهد الكثبان الرملية'],a:3,h:'الصحراء أرض رملية واسعة.',why:'السياحة الصحراوية لركوب الجمال ومشاهدة الكثبان الرملية.'},
+ {q:'كيف تساعد السياحة على التنمية؟',o:['تغلق الفنادق','تمنع التجارة','توقف النقل','توفر فرص الشغل وتدر العملة الصعبة'],a:3,h:'السائح ينفق ماله في الفنادق والمطاعم والأسواق.',why:'السياحة توفر فرص الشغل في الفنادق والمطاعم والنقل والحرف، وتدر العملة الصعبة على البلاد.'},
+ {q:'لماذا يجب أن نحافظ على التراث من أجل السياحة؟',o:['لأن التراث يمنع السياحة','لأن التراث بلا قيمة','لأن السياح يأتون لرؤية التراث الأصيل','لأن السياح يكرهون التراث'],a:2,h:'المدن القديمة والعمارة التقليدية تجذب السياح.',why:'السياح يأتون لرؤية التراث الأصيل، والسياحة تشجع على الحفاظ على التراث والعمارة التقليدية.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0 و3: الملاحظة والفوائد */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==s.need){s.done=1;nav();say(s.msgOk)}else say(s.msgMore)}
+ else{s.w.push(k);render();say(s.msgNo,false)}}
+
+/* 1: مطابقة الأماكن */
+function pI(k){const s=st();s.si=k;render();say('اختر ما يفعله السائح في هذا المكان.')}
+function pW(w){const s=st();
+ if(s.si==null){say('اضغط أولاً على مكان.',false);return}
+ if(w==s.si){s.m[w]=1;s.si=null;if(s.m.every(x=>x)){s.done=1;say('أحسنت! عرفت أين يذهب السياح وماذا يفعلون.')}else say('صحيح! بقيت أماكن أخرى.')}
+ else say(MT.h,false);
+ render()}
+
+/* 2: أنواع السياحة */
+function scen(k,w){const s=st();
+ if(w==SC[k].a){s.d[k]=1;render();if(s.d.every(x=>x)){s.done=1;nav();say('أحسنت! عرفت أنواع السياحة الأربع.')}else say('صحيح! بقيت مواقف أخرى.')}
+ else{s.w.push(k+'-'+w);render();say('ليس هذا النوع. تذكّر: الثقافية للمدن التاريخية والمتاحف، والشاطئية للاستجمام، والجبلية للمشي والتزلج، والصحراوية لركوب الجمال ومشاهدة الكثبان.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا الخلاصتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت خلاصة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم (سؤالان في كل مرحلة) */
+function quizStage(n){const s=st();s.qs=s.qs||[{w:[],d:0,bad:0,sc:0},{w:[],d:0,bad:0,sc:0}];
+ say(s.qs[0].d&&s.qs[1].d?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.');
+ const blocks=[0,1].map(j=>{const q=Q[n*2+j],qs=s.qs[j];
+  const dis=k=>qs.d||qs.w.includes(k)?'disabled':'',cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+  return `<div class="qblock${qs.d?' done':''}"><p><b>${j+1}. ${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans2(${j},${k})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}</div>`}).join('');
+ if(s.qs[0].d&&s.qs[1].d)s.done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${blocks}</div>`}
+function ans2(j,k){const q=Q[(i-8)*2+j],qs=st().qs[j];if(qs.d)return;
+ if(k==q.a){qs.d=1;if(!qs.bad)qs.sc=1;qs.fb={ok:1,t:'صحيح! '+q.why}}
+ else{qs.bad=1;qs.w.push(k);qs.fb={ok:0,t:'ليست هذه الإجابة.'+(q.h?' تلميح: '+q.h:' فكّر مرة أخرى.')}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

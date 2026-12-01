@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المغرب القديم: الفينيقيون والأمازيغ – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.opt.sel{border-color:var(--b);background:#dbeafe}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:520px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.fact{background:#fff;border:3px solid #cbd5e1;border-radius:16px;padding:12px;cursor:pointer;font-weight:bold;text-align:center;min-height:64px;display:flex;align-items:center;justify-content:center}
+.fact.open{border-color:var(--g);background:#f0fdf4;color:#14532d;cursor:default}
+.basket{flex:1;min-width:220px;border:3px dashed #94a3b8;border-radius:16px;padding:10px;text-align:center;background:#f8fafc}
+.basket h3{margin:.1em 0}
+.basket .in{font-weight:bold;color:#14532d}
+.qblock{border:3px solid #dbeafe;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qblock.done{border-color:var(--g)}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const mountain=`<svg viewBox="0 0 200 120" class="st" role="img"><rect width="200" height="120" rx="14" fill="#dbeafe"/><circle cx="170" cy="24" r="14" fill="#facc15"/><path d="M0 120L60 30l40 55 35-40 65 75z" fill="#94a3b8"/><path d="M60 30l12 18-8 6-6-8-8 8z" fill="#fff"/><rect x="20" y="88" width="34" height="24" rx="3" fill="#fb923c"/><path d="M16 88l21-14 21 14z" fill="#dc2626"/><rect x="150" y="92" width="30" height="20" rx="3" fill="#fbbf24"/></svg>`;
+const ship=`<svg viewBox="0 0 200 120" class="st" role="img"><rect width="200" height="120" rx="14" fill="#bfdbfe"/><path d="M0 88q25-10 50 0t50 0 50 0 50 0v32H0z" fill="#2563eb"/><path d="M40 88h120l-14 22H54z" fill="#92400e"/><rect x="96" y="18" width="6" height="70" fill="#78350f"/><path d="M104 20l52 62H104z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M96 30L58 78h38z" fill="#fde68a" stroke="#d97706" stroke-width="2"/></svg>`;
+const exchange=`<svg viewBox="0 0 200 120" class="st" role="img"><rect width="200" height="120" rx="14" fill="#fef9c3"/><path d="M30 55h50m0 0l-12-10m12 10l-12 10" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 75H120m0 0l12-10m-12 10l12 10" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 78h24l-4 22H32z" fill="#f97316"/><circle cx="172" cy="40" r="12" fill="#facc15"/><path d="M172 52v-14M164 44l8-6 8 6" stroke="#ca8a04" stroke-width="3" fill="none"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل اللعبة */
+const scr=[
+// 1 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تزور قرية أمازيغية قديمة في الجبال، ماذا ترى فيها؟');
+ const o=[['الجبال',1],['الزراعة',1],['تربية الماشية',1],['السفن القادمة من الشام',0],['المراكز التجارية على الساحل',0]];
+ return `<div class="card"><h2>الوضعية</h2><p>تخيّل أنك تزور قرية أمازيغية قديمة في الجبال، ماذا ترى فيها؟ اضغط على كل ما يمكن أن تراه في القرية.</p><div class="row">${mountain}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div><p class="cap">وجدت ${s.f.length} من 3</p></div>`},
+// 2 الاستكشاف 1: من الأمازيغ؟
+()=>{const s=st();s.f=s.f||[];say('اضغط على كل بطاقة لتكتشف من هم الأمازيغ.');
+ const F=['السكان الأوائل للمغرب','عاشوا فيه منذ آلاف السنين','اشتغلوا بالزراعة وتربية الماشية','سكنوا الجبال والسهول والواحات','تكلموا اللغة الأمازيغية'];
+ return `<div class="card"><h2>نستكشف: من الأمازيغ؟</h2><p>اضغط على البطاقات واحدة واحدة.</p><div class="exp">${F.map((f,k)=>`<div class="fact${s.f.includes(k)?' open':''}" onclick="fact(${k})">${s.f.includes(k)?f:'؟ اضغط لتكتشف'}</div>`).join('')}</div><p class="cap">اكتشفت ${s.f.length} من 5</p></div>`},
+// 3 الاستكشاف 2: قدوم الفينيقيين
+()=>{const s=st();s.f=s.f||[];say('اضغط على النقاط الثلاث على الساحل لتكتشف المدن التي أسسها الفينيقيون.');
+ const C=[['ليكسوس',60,128],['طنجة',180,128],['سبتة',300,128]];
+ const dots=C.map((c,k)=>{const on=s.f.includes(k);return `<g onclick="city(${k})" style="cursor:pointer"><circle cx="${c[1]}" cy="${c[2]}" r="13" fill="${on?'#16a34a':'#f97316'}" stroke="#fff" stroke-width="3"/><text x="${c[1]}" y="${c[2]+5}" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">${on?'✓':'؟'}</text><text x="${c[1]}" y="${c[2]+32}" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e293b">${on?c[0]:''}</text></g>`}).join('');
+ return `<div class="card"><h2>نستكشف: قدوم الفينيقيين</h2><p>الفينيقيون تجار بحريون قدموا من الشام في القرن 12 قبل الميلاد. أين أسسوا مراكزهم التجارية؟ اضغط على النقاط الثلاث على الساحل.</p><svg viewBox="0 0 360 170" class="st" role="img"><rect width="360" height="100" rx="14" fill="#60a5fa"/><path d="M0 30q30-8 60 0t60 0 60 0 60 0 60 0 60 0V0H0z" fill="#93c5fd"/><g><path d="M120 62h90l-10 16H130z" fill="#92400e"/><rect x="162" y="14" width="4" height="48" fill="#78350f"/><path d="M168 16l36 44h-36z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/></g><rect y="100" width="360" height="70" fill="#fde68a"/><text x="18" y="118" font-size="14" font-weight="bold" fill="#92400e">ساحل المغرب</text><text x="300" y="118" font-size="14" font-weight="bold" fill="#92400e">الشام ←</text>${dots}</svg><p class="cap">وجدت ${s.f.length} من 3 مدن</p></div>`},
+// 4 الاستكشاف 3: التبادل
+()=>{const s=st();s.p=s.p||{};s.sel=s.sel??null;say('اضغط على بضاعة، ثم اضغط على السلة المناسبة لها.');
+ const G=[['الأواني',0],['الأقمشة',0],['النبيذ',0],['المعادن',1],['المنتجات الزراعية',1]];
+ const placed=b=>G.map((g,k)=>s.p[k]===b?`<span class="chip" style="border-color:#16a34a;background:#dcfce7">${g[0]}</span>`:'').join('');
+ const left=G.map((g,k)=>s.p[k]===undefined?`<button class="opt${s.sel===k?' sel':''}" onclick="pick(${k})">${g[0]}</button>`:'').join('');
+ return `<div class="card"><h2>نستكشف: تبادل وتأثير</h2><p>تبادل الفينيقيون والأمازيغ البضائع والمعارف. صنّف كل بضاعة في مكانها الصحيح.</p><div class="opts">${left}</div><div class="row"><div class="basket"><h3>جلب الفينيقيون إلى المغرب</h3><div class="chips">${placed(0)||'<span class="chip">؟</span>'}</div><button style="margin-top:8px" onclick="drop(0)">ضع هنا</button></div><div class="basket"><h3>أخذ الفينيقيون من المغرب</h3><div class="chips">${placed(1)||'<span class="chip">؟</span>'}</div><button style="margin-top:8px" onclick="drop(1)">ضع هنا</button></div></div>${Object.keys(s.p).length===5?`<p class="tip">وتعلم الأمازيغ منهم الكتابة وبعض الحرف، وتأسست مدن تجارية مزدهرة.</p>`:''}</div>`},
+// 5 التفسير 1
+()=>{st().done=1;say('الأمازيغ هم السكان الأوائل للمغرب.');
+ return `<div class="card"><h2>نفسّر: من الأمازيغ؟</h2><div class="row">${mountain}</div><p>الأمازيغ هم <b>السكان الأوائل للمغرب</b>، عاشوا فيه منذ آلاف السنين.</p><p>اشتغلوا بالزراعة وتربية الماشية، وسكنوا الجبال والسهول والواحات، وتكلموا اللغة الأمازيغية.</p></div>`},
+// 6 التفسير 2
+()=>{st().done=1;say('جاء الفينيقيون أولاً للتجارة، لا للاحتلال.');
+ return `<div class="card"><h2>نفسّر: قدوم الفينيقيين</h2><div class="row">${ship}</div><p>الفينيقيون <b>تجار بحريون</b> قدموا من <b>الشام</b> في <b>القرن 12 قبل الميلاد</b>.</p><p>وأسسوا مراكز تجارية على سواحل المغرب، مثل ليكسوس وطنجة وسبتة، ليتاجروا مع الأمازيغ في المعادن والمنتجات الزراعية.</p><p class="tip">جاء الفينيقيون أولا للتجارة، لا للاحتلال.</p></div>`},
+// 7 التفسير 3
+()=>{st().done=1;say('التبادل لم يكن في البضائع فقط، بل في المعارف أيضاً.');
+ return `<div class="card"><h2>نفسّر: تبادل وتأثير</h2><div class="row">${exchange}</div><p>تبادل الفينيقيون والأمازيغ البضائع والمعارف:</p><p>جلب الفينيقيون <b>الأواني والأقمشة والنبيذ</b>، وأخذوا من المغرب <b>المعادن والمنتجات الزراعية</b>.</p><p>وتعلم الأمازيغ منهم <b>الكتابة وبعض الحرف</b>، وتأسست مدن تجارية مزدهرة.</p></div>`},
+// 8 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل الخلاصة باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.full}</p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">الفينيقيون والأمازيغ: تجارة وتبادل، لا احتلال.</p></div>`},
+// 9-11 التقويم
+()=>qstage(0),()=>qstage(1),()=>qstage(2),
+// 12 النتيجة
+()=>{let sc=0;for(let k=0;k<6;k++)sc+=QS[k]||0;st().done=1;
+ const m=sc===6?'ممتاز! أنت بطل المغرب القديم.':sc>=4?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الأمازيغ هم السكان الأوائل للمغرب، وجاء الفينيقيون من الشام في القرن 12 قبل الميلاد للتجارة والتبادل.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم — مطابقة لبيانات الدرس حرفياً */
+const R=[
+ {a:'السكان الأوائل',pre:'الأمازيغ هم ',post:' للمغرب.',full:'الأمازيغ هم السكان الأوائل للمغرب.',ch:['السكان الأوائل','تجار بحريون'],h:'الأمازيغ عاشوا في المغرب منذ آلاف السنين.'},
+ {a:'الشام',pre:'قدم الفينيقيون من ',post:' في القرن 12 قبل الميلاد.',full:'قدم الفينيقيون من الشام في القرن 12 قبل الميلاد.',ch:['الشام','أوروبا الشمالية'],h:'الفينيقيون تجار بحريون قدموا من الشام.'},
+ {a:'الكتابة وبعض الحرف',pre:'تعلم الأمازيغ من الفينيقيين ',post:'.',full:'تعلم الأمازيغ من الفينيقيين الكتابة وبعض الحرف.',ch:['الكتابة وبعض الحرف','بناء ناطحات السحاب'],h:'التبادل لم يكن في البضائع فقط، بل في المعارف أيضا.'}
+];
+const Q=[
+ {q:'السكان الأوائل للمغرب هم:',o:['الإسبان','الأمازيغ','العرب','الرومان'],a:1},
+ {q:'الفينيقيون قدموا إلى المغرب من:',o:['أمريكا','الشام','أوروبا الشمالية','الهند'],a:1},
+ {q:'متى قدم الفينيقيون إلى سواحل المغرب؟',o:['في القرن 20 الميلادي','في القرن 16 الميلادي','في القرن 12 قبل الميلاد','في القرن 5 الميلادي'],a:2,h:'قدموا قبل الميلاد بقرون طويلة.'},
+ {q:'من المدن التي أسسها الفينيقيون في المغرب:',o:['الرباط والدار البيضاء','مراكش وفاس','ليكسوس وطنجة','أكادير والعيون'],a:2,h:'كانت مراكز تجارية على الساحل.'},
+ {q:'ماذا جلب الفينيقيون إلى المغرب؟',o:['السيارات','الأواني والأقمشة','الهواتف','الطائرات'],a:1,h:'كانوا تجارا يحملون بضائع بحرية.'},
+ {q:'ماذا تعلم الأمازيغ من الفينيقيين؟',o:['الكتابة وبعض الحرف','بناء ناطحات السحاب','استعمال الكهرباء','ركوب الطائرة'],a:0,h:'التبادل لم يكن في البضائع فقط، بل في المعارف أيضا.'}
+];
+const QS={};
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];for(const k in QS)delete QS[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('رائع! هذه قرية أمازيغية قديمة. هيا نكتشف من هم الأمازيغ.')}else say('صحيح! هل من شيء آخر تراه في القرية؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: هل نرى السفن والمراكز التجارية في قرية جبلية قديمة؟',false)}}
+
+/* 2: الاستكشاف 1 */
+function fact(k){const s=st();if(s.f.includes(k))return;s.f.push(k);if(s.f.length==5){s.done=1;render();nav();say('أحسنت! عرفت الآن من هم الأمازيغ.')}else render()}
+
+/* 3: الاستكشاف 2 */
+function city(k){const s=st();if(s.f.includes(k))return;s.f.push(k);if(s.f.length==3){s.done=1;render();nav();say('أحسنت! هذه هي المدن الثلاث: ليكسوس وطنجة وسبتة.')}else render()}
+
+/* 4: الاستكشاف 3 */
+function pick(k){const s=st();s.sel=k;render()}
+function drop(b){const s=st();if(s.sel===null){say('اضغط أولاً على بضاعة.',false);return}
+ const G=[0,0,0,1,1];
+ if(G[s.sel]===b){s.p[s.sel]=b;s.sel=null;if(Object.keys(s.p).length===5){s.done=1;render();nav();say('أحسنت! صنّفت كل البضائع. والآن تعلم الأمازيغ الكتابة وبعض الحرف.')}else render()}
+ else{say('ليست هذه السلة المناسبة. فكّر: هل جلب الفينيقيون هذه البضاعة أم أخذوها من المغرب؟',false)}}
+
+/* 8: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا خلاصة الدرس. هيا نختبر أنفسنا.')}else say('صحيح! بقيت جملة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 9-11: التقويم */
+function qstage(n){const s=st();s.a=s.a||{};s.w=s.w||{};s.fb=s.fb||{};
+ say('فكّر جيداً ثم أجب.');
+ const qi1=2*n,qi2=2*n+1;
+ const block=qi=>{const q=Q[qi],a=s.a[qi];
+  const cl=k=>(a&&a.done&&k==q.a?' ok':'')+((s.w[qi]||[]).includes(k)?' no':'');
+  const dis=k=>a&&a.done||(s.w[qi]||[]).includes(k)?'disabled':'';
+  return `<div class="qblock${a&&a.done?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${s.fb[qi]?`<div class="fb ${s.fb[qi].ok?'ok':'no'}">${s.fb[qi].t}</div>`:''}</div>`};
+ if(s.a[qi1]&&s.a[qi1].done&&s.a[qi2]&&s.a[qi2].done)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${block(qi1)}${block(qi2)}</div>`}
+function ans(qi,k){const q=Q[qi],s=st();const a=s.a[qi];if(a&&a.done)return;
+ const good=['صحيح! الأمازيغ هم السكان الأوائل للمغرب.','صحيح! الفينيقيون قدموا إلى المغرب من الشام.','صحيح! قدم الفينيقيون في القرن 12 قبل الميلاد.','صحيح! ليكسوس وطنجة من المدن التي أسسها الفينيقيون.','صحيح! جلب الفينيقيون الأواني والأقمشة.','صحيح! تعلم الأمازيغ من الفينيقيين الكتابة وبعض الحرف.'];
+ const retry=['فكّر: من هم السكان الأوائل للمغرب؟','فكّر: من أين قدم الفينيقيون إلى المغرب؟'];
+ if(k==q.a){s.a[qi]={done:1,bad:!!(s.w[qi]&&s.w[qi].length)};if(!s.a[qi].bad)QS[qi]=1;s.fb[qi]={ok:1,t:good[qi]}}
+ else{s.w[qi]=s.w[qi]||[];s.w[qi].push(k);s.fb[qi]={ok:0,t:'ليست هذه الإجابة. تلميح: '+(q.h||retry[qi])}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

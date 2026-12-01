@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الواجهتان البحريتان – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.sel{border-color:var(--b);background:#dbeafe}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:520px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.z{cursor:pointer}
+.zlab{font-size:13px;font-weight:bold;fill:#1e293b}
+.num{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;font-weight:bold;line-height:28px;margin-top:4px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف 1','الاستكشاف 2','الاستكشاف 3','التفسير 1','التفسير 2','التفسير 3','الاستنتاج','تقويم 1','تقويم 2','تقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+function seaMap(lab){
+ return `<svg viewBox="0 0 360 220" class="st" role="img"><rect width="360" height="220" rx="14" fill="#bae6fd"/><rect x="0" y="0" width="360" height="30" fill="#38bdf8"/><rect x="0" y="30" width="42" height="190" fill="#38bdf8"/><path d="M10 14q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><polygon points="90,44 300,36 338,80 322,150 280,196 200,210 120,196 70,150 48,96" fill="#fde68a" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="50" r="4" fill="#dc2626"/><text x="160" y="54" font-size="12" font-weight="bold" fill="#1e293b">طنجة</text><circle cx="82" cy="152" r="4" fill="#dc2626"/><text x="92" y="156" font-size="12" font-weight="bold" fill="#1e293b">أكادير</text><text x="322" y="18" font-size="12" font-weight="bold" fill="#fff">↑ الشمال</text><text transform="translate(16,196) rotate(-90)" font-size="12" font-weight="bold" fill="#fff">الغرب ←</text>${lab?'<text x="200" y="21" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">البحر المتوسط</text><text transform="translate(30,130) rotate(-90)" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">المحيط الأطلسي</text>':''}</svg>`;
+}
+function fishPic(){
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#bae6fd"/><path d="M8 14q10-6 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g><ellipse cx="45" cy="48" rx="20" ry="10" fill="#38bdf8"/><polygon points="63,48 78,38 78,58" fill="#0284c7"/><circle cx="32" cy="46" r="2.5" fill="#1e293b"/></g><g><ellipse cx="80" cy="72" rx="16" ry="8" fill="#f97316"/><polygon points="94,72 106,64 106,80" fill="#ea580c"/><circle cx="70" cy="70" r="2" fill="#1e293b"/></g><g><circle cx="28" cy="76" r="9" fill="#a78bfa"/><path d="M22 84q-3 8 2 10M28 85q0 8 5 9M34 84q3 8 8 7" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><circle cx="25" cy="74" r="1.8" fill="#1e293b"/><circle cx="31" cy="74" r="1.8" fill="#1e293b"/></g></svg>`;
+}
+function boatPic(){
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#e0f2fe"/><circle cx="100" cy="16" r="10" fill="#facc15"/><path d="M60 66 L60 22 L92 66 Z" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><path d="M56 66 L56 34 L30 66 Z" fill="#fde047" stroke="#d97706" stroke-width="2.5"/>${L(60,18,60,68,'#92400e',3)}<path d="M22 66 L98 66 L88 82 L32 82 Z" fill="#92400e"/><path d="M8 90q10-6 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/><g><ellipse cx="88" cy="92" rx="9" ry="4.5" fill="#38bdf8"/><polygon points="96,92 103,88 103,96" fill="#0284c7"/></g></svg>`;
+}
+function portPic(){
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#e0f2fe"/><circle cx="100" cy="16" r="10" fill="#facc15"/><path d="M14 74 L106 74 L96 90 L24 90 Z" fill="#334155"/><rect x="26" y="52" width="22" height="22" fill="#ef4444"/><rect x="50" y="52" width="22" height="22" fill="#22c55e"/><rect x="74" y="52" width="22" height="22" fill="#f59e0b"/>${L(20,52,20,20,'#64748b',3)}${L(20,20,100,20,'#64748b',3)}${L(100,20,100,44,'#64748b',3)}<rect x="94" y="44" width="12" height="10" fill="#f59e0b"/><path d="M6 94q10-5 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* بيانات الاستنتاج والتقويم */
+const R=[
+ {a:'البحر المتوسط',q:'واجهة المغرب في الشمال على',w:'المحيط الأطلسي',h:'في الشمال يقع البحر المتوسط.'},
+ {a:'المحيط الأطلسي',q:'واجهة المغرب في الغرب على',w:'البحر الأحمر',h:'في الغرب يقع المحيط الأطلسي.'},
+ {a:'بوابة',q:'الموانئ',w:'جدار',h:'الموانئ بوابة المغرب إلى العالم.',post:' المغرب إلى العالم.'}];
+const Q=[
+ {q:'ما الواجهتان البحريتان للمغرب؟',o:['بحر قزوين والبحر الأسود','المحيط الهادئ والبحر الميت','البحر الأحمر والمحيط الهندي','البحر المتوسط والمحيط الأطلسي'],a:3,why:'للمغرب واجهة على البحر المتوسط في الشمال، وواجهة على المحيط الأطلسي في الغرب.',h:'واجهة في الشمال على البحر، وواجهة في الغرب على المحيط.'},
+ {q:'كم يبلغ طول سواحل المغرب تقريبا؟',o:['نحو 3500 كيلومتر','نحو 500 كيلومتر','نحو 100 كيلومتر','نحو 10000 كيلومتر'],a:0,why:'يبلغ طول سواحل المغرب نحو 3500 كيلومتر، وهي من أطول السواحل في إفريقيا.',h:'تذكر ما تعلمته عن طول سواحل المغرب.'},
+ {q:'من الأسماك التي يصطادها المغاربة:',o:['السردين والتونة','أسماك النيل','أسماك البحيرات','الحيتان فقط'],a:0,why:'يصطاد المغاربة السردين والتونة والأخطبوط وأنواعا كثيرة من السمك.',h:'سمك صغير مشهور يصدر إلى كثير من الدول.'},
+ {q:'من موانئ الصيد الكبرى في المغرب:',o:['مراكش وبني ملال','فاس ومكناس','أكادير والعيون','وجدة والناظور'],a:2,why:'من موانئ الصيد الكبرى: أكادير والعيون والدار البيضاء وطنجة.',h:'مدن ساحلية في الجنوب.'},
+ {q:'ما أكبر موانئ المغرب؟',o:['ميناء مراكش','ميناء فاس','ميناء مكناس','ميناء طنجة المتوسط'],a:3,why:'ميناء طنجة المتوسط من أكبر موانئ إفريقيا.',h:'ميناء كبير في شمال المغرب قرب مضيق جبل طارق.'},
+ {q:'ما فائدة الموانئ للمغرب؟',o:['بناء المدن في البحر','تصدير البضائع واستيرادها','منع السفن من القدوم','تجفيف البحر'],a:1,why:'الموانئ بوابة المغرب إلى العالم، فمنها تصدر البضائع وتستورد.',h:'الميناء بوابة البلاد إلى العالم.'}
+];
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. هيا نكتشف الواجهتين البحريتين للمغرب معاً!');
+ const o=[['يعطيانها سواحل طويلة وثروة سمكية وموانئ',1],['يعطيانها صحراء جافة فقط',0],['يمنعان السفن من القدوم',0],['يجففان البحر',0]];
+ return `<div class="card"><h1 class="c">الواجهتان البحريتان</h1><p class="c">أتعرّف الواجهتين البحريتين للمغرب وأهميتهما.</p><h2>الوضعية المشكلة</h2><p>تخيّل أن بلادك تطل على بحرين كبيرين، ماذا يعطيانها؟ اضغط على الإجابة الصحيحة.</p><div class="row">${seaMap(0)}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: الواجهتان على الخريطة
+()=>{const s=st();s.z=s.z||{};s.msg=s.msg||'اضغط على كل مساحة مائية في الخريطة لتكتشفها.';say('اضغط على البحر في الشمال، وعلى المحيط في الغرب.');
+ const hit=(k,x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" stroke="${s.z[k]?'#16a34a':'transparent'}" stroke-width="3"/>`;
+ return `<div class="card"><h2>نستكشف: الواجهتان على الخريطة</h2><p>اضغط على كل مساحة مائية في الخريطة لتكتشف ما هي.</p><svg viewBox="0 0 360 220" class="st" role="img"><rect width="360" height="220" rx="14" fill="#bae6fd"/><rect x="0" y="0" width="360" height="30" fill="#38bdf8"/><rect x="0" y="30" width="42" height="190" fill="#38bdf8"/><path d="M10 14q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><polygon points="90,44 300,36 338,80 322,150 280,196 200,210 120,196 70,150 48,96" fill="#fde68a" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="50" r="4" fill="#dc2626"/><text x="160" y="54" font-size="12" font-weight="bold" fill="#1e293b">طنجة</text><circle cx="82" cy="152" r="4" fill="#dc2626"/><text x="92" y="156" font-size="12" font-weight="bold" fill="#1e293b">أكادير</text><text x="322" y="18" font-size="12" font-weight="bold" fill="#fff">↑ الشمال</text><text transform="translate(16,196) rotate(-90)" font-size="12" font-weight="bold" fill="#fff">الغرب ←</text>
+ <g class="z" onclick="zone('m')"><rect x="42" y="0" width="318" height="30" fill="transparent"/>${hit('m',42,0,318,30)}<text x="200" y="21" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">${s.z.m?'البحر المتوسط':'؟'}</text></g>
+ <g class="z" onclick="zone('a')"><rect x="0" y="30" width="42" height="190" fill="transparent"/>${hit('a',0,30,42,190)}<text transform="translate(30,130) rotate(-90)" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">${s.z.a?'المحيط الأطلسي':'؟'}</text></g>
+ <g class="z" onclick="zone('l')"><polygon points="90,44 300,36 338,80 322,150 280,196 200,210 120,196 70,150 48,96" fill="transparent"/></g>
+ </svg><div class="msg">${s.msg}</div><div class="chips"><span class="chip${s.z.m?' on':''}">البحر المتوسط</span><span class="chip${s.z.a?' on':''}">المحيط الأطلسي</span></div></div>`},
+// 2 الاستكشاف 2: ماذا يصطاد المغاربة؟
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];s.need=3;say('اضغط على كل ما يصطاده المغاربة من البحر.');
+ const o=[['السردين',1],['التونة',1],['الأخطبوط',1],['أسماك النيل',0],['الحيتان فقط',0]];
+ return `<div class="card"><h2>نستكشف: ماذا يصطاد المغاربة؟</h2><p>اضغط على كل ما يصطاده المغاربة من البحر. هناك 3 إجابات صحيحة.</p><div class="row">${fishPic()}${boatPic()}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="pick(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 3 الاستكشاف 3: موانئ الصيد الكبرى
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];s.need=4;say('اضغط على كل ميناء من موانئ الصيد الكبرى.');
+ const o=[['أكادير',1],['العيون',1],['الدار البيضاء',1],['طنجة',1],['مراكش',0],['فاس',0]];
+ return `<div class="card"><h2>نستكشف: موانئ الصيد الكبرى</h2><p>اضغط على كل ميناء من موانئ الصيد الكبرى. هناك 4 إجابات صحيحة.</p><div class="row">${portPic()}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="pick(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 4 التفسير 1: واجهتان بحريتان
+()=>{st().done=1;say('اقرأ عن الواجهتين البحريتين، وانظر إلى الخريطة.');
+ return `<div class="card"><h2>نفسّر: واجهتان بحريتان</h2><div class="row">${seaMap(1)}</div><p>للمغرب واجهتان بحريتان: واجهة على البحر المتوسط في الشمال، وواجهة على المحيط الأطلسي في الغرب. ويبلغ طول سواحله نحو 3500 كيلومتر، وهي من أطول السواحل في إفريقيا.</p><p class="tip">🌊 متوسط شمالاً · أطلسي غرباً · 3500 كم</p></div>`},
+// 5 التفسير 2: الصيد البحري
+()=>{st().done=1;say('ما الذي يعطيه البحر للمغرب؟ اقرأ عن الصيد البحري.');
+ return `<div class="card"><h2>نفسّر: الصيد البحري</h2><div class="row">${boatPic()}${fishPic()}</div><p>البحر مصدر مهم للثروة السمكية، فيصطاد المغاربة السردين والتونة والأخطبوط وأنواعا كثيرة من السمك. ومن موانئ الصيد الكبرى: أكادير والعيون والدار البيضاء وطنجة.</p><p class="tip">المغرب من أكبر مصدري السردين في العالم.</p></div>`},
+// 6 التفسير 3: الموانئ والتجارة
+()=>{st().done=1;say('لماذا الموانئ مهمة؟ اقرأ عن الموانئ والتجارة.');
+ return `<div class="card"><h2>نفسّر: الموانئ والتجارة</h2><div class="row">${portPic()}</div><p>الموانئ بوابة المغرب إلى العالم، فمنها تصدر البضائع وتستورد. ومن أكبر الموانئ: ميناء طنجة المتوسط، وهو من أكبر موانئ إفريقيا، وميناء الدار البيضاء، وميناء أكادير.</p><p class="tip">⚓ طنجة المتوسط · الدار البيضاء · أكادير</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل الخلاصة باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج الخلاصة</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.q} <b>${r.a}</b>${r.post||''}.</p></div>`:`<div class="rule"><p>${r.q} <span class="blank">؟؟؟</span>${r.post||''}.</p><div class="row">${[r.a,r.w].map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: طول سواحل المغرب نحو 3500 كيلومتر، وهي من أطول السواحل في إفريقيا.</p></div>`},
+// 8-10 التقويم
+()=>qstage(0),
+()=>qstage(1),
+()=>qstage(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=0;k<6;k++)sc+=S['q'+k]?.sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الواجهتين البحريتين.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">للمغرب واجهتان بحريتان: البحر المتوسط في الشمال والمحيط الأطلسي في الغرب، وطول سواحله نحو 3500 كيلومتر، والبحر مصدر للثروة السمكية، والموانئ بوابة المغرب إلى العالم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==4||i==5||i==6||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);s.done=1;render();say('رائع! البحران يعطيان بلادك سواحل طويلة وثروة سمكية وموانئ. هيا نستكشف الواجهتين.')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: ماذا يعطي البحران لبلادك؟',false)}}
+
+/* 1: الخريطة */
+function zone(k){const s=st();s.z=s.z||{};
+ if(k=='l'){s.msg='هذه يابسة، وليست بحراً. ابحث عن الماء في الشمال والغرب.';render();say('هذه يابسة. أين الماء؟',false);return}
+ if(k=='m'){s.z.m=1;s.msg='البحر المتوسط: واجهة المغرب في الشمال.'}
+ if(k=='a'){s.z.a=1;s.msg='المحيط الأطلسي: واجهة المغرب في الغرب.'}
+ if(s.z.m&&s.z.a){s.done=1;render();say('رائع! اكتشفت الواجهتين البحريتين. هيا نرى ماذا يعطي البحر.')}
+ else{render();say('اكتشفت واجهة! بقيت واجهة أخرى.')}}
+/* 2-3: الاختيار المتعدد */
+function pick(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==s.need){s.done=1;nav();say('أحسنت! وجدت كل الإجابات الصحيحة.')}else say('صحيح! هل من إجابة أخرى؟')}
+ else{s.w.push(k);render();say('ليست هذه من الإجابات الصحيحة. فكّر مرة أخرى.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]&&s.r[2]){s.done=1;nav();say('أحسنت! استنتجنا الخلاصة. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة أخرى.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم */
+function qBlock(qi){const q=Q[qi],s=S['q'+qi]||(S['q'+qi]={});s.w=s.w||[];
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ return `<div class="card"><h2>التطبيق والتقويم</h2><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`}
+function qstage(n){const a=S['q'+(2*n)]||{},b=S['q'+(2*n+1)]||{};if(a.d&&b.d)st().done=1;say('فكّر جيداً ثم أجب.');
+ return qBlock(2*n)+qBlock(2*n+1)}
+function ans(qi,k){const q=Q[qi],s=S['q'+qi]||(S['q'+qi]={});if(s.d)return;s.w=s.w||[];
+ if(k==q.a){s.d=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+ else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

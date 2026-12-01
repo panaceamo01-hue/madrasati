@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفلاحة والثروة النباتية والحيوانية – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.vis{font-size:20px;text-align:center;font-weight:bold;background:#f0fdf4;border-radius:12px;padding:6px 10px;margin:8px 0}
+.qbox{border:3px solid #bfdbfe;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qbox.done{border-color:var(--g);background:#f0fdf4}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* رسومات */
+const field=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#bae6fd"/><circle cx="270" cy="34" r="22" fill="#facc15"/><rect y="110" width="320" height="90" fill="#86efac"/><path d="M0 110 Q80 90 160 110 T320 110 V200 H0 Z" fill="#4ade80"/><g stroke="#ca8a04" stroke-width="4" stroke-linecap="round">${[40,70,100,130,160].map(x=>L(x,150,x,185,'#ca8a04',4)).join('')}${[40,70,100,130,160].map(x=>`<path d="M${x} 150 q-8 -8 0 -16 M${x} 150 q8 -8 0 -16" fill="none" stroke="#eab308" stroke-width="4"/>`).join('')}</g><g><rect x="215" y="90" width="10" height="60" fill="#92400e"/><circle cx="220" cy="80" r="34" fill="#16a34a"/><circle cx="198" cy="92" r="18" fill="#15803d"/><circle cx="242" cy="92" r="18" fill="#15803d"/><circle cx="212" cy="72" r="5" fill="#1e293b"/><circle cx="230" cy="76" r="5" fill="#1e293b"/></g><g><circle cx="60" cy="60" r="8" fill="#f97316"/><circle cx="80" cy="52" r="8" fill="#f97316"/><circle cx="70" cy="70" r="8" fill="#f97316"/><path d="M70 78 L70 110" stroke="#92400e" stroke-width="5"/></g></svg>`;
+const forest=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#dcfce7"/><rect y="150" width="320" height="50" fill="#86efac"/><g>${[50,130,210,280].map((x,k)=>`<g><rect x="${x-6}" y="110" width="12" height="45" fill="#92400e"/><path d="M${x} 30 L${x+34} 112 L${x-34} 112 Z" fill="${k%2?'#15803d':'#166534'}"/></g>`).join('')}</g><circle cx="30" cy="30" r="16" fill="#facc15"/><path d="M20 170 q20 -14 40 0 q20 14 40 0" fill="none" stroke="#3b82f6" stroke-width="4"/></svg>`;
+const farm=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#fef3c7"/><rect y="130" width="320" height="70" fill="#86efac"/><g><rect x="40" y="90" width="90" height="55" rx="16" fill="#fff"/><circle cx="130" cy="95" r="24" fill="#fff"/><circle cx="138" cy="90" r="3" fill="#1e293b"/><path d="M52 145 v12 M78 145 v12 M108 145 v12" stroke="#fff" stroke-width="8"/><path d="M40 100 q-12 4 -10 16" fill="none" stroke="#fff" stroke-width="8"/></g><g><ellipse cx="220" cy="125" rx="42" ry="26" fill="#f8fafc"/><circle cx="258" cy="108" r="20" fill="#f8fafc"/><circle cx="264" cy="104" r="3" fill="#1e293b"/><path d="M196 120 q-14 2 -12 14" fill="none" stroke="#f8fafc" stroke-width="7"/><path d="M210 148 v10 M240 148 v10" stroke="#f8fafc" stroke-width="7"/></g><g><ellipse cx="300" cy="60" rx="14" ry="10" fill="#facc15"/><circle cx="300" cy="48" r="9" fill="#facc15"/><path d="M292 42 q-8 -8 0 -12 M308 42 q8 -8 0 -12" stroke="#facc15" stroke-width="3" fill="none"/><path d="M300 52 l6 8 -6 6 -6 -6z" fill="#1e293b"/></g></svg>`;
+const wheat=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#fef9c3"/>${L(60,95,60,30,'#ca8a04',5)}<g fill="#eab308">${[0,1,2,3].map(k=>`<ellipse cx="60" cy="${38+k*12}" rx="7" ry="11" transform="rotate(${k%2?25:-25} 60 ${38+k*12})"/>`).join('')}</g></svg>`;
+const olive=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f0fdf4"/><rect x="55" y="55" width="10" height="35" fill="#92400e"/><circle cx="60" cy="42" r="30" fill="#16a34a"/><circle cx="40" cy="52" r="16" fill="#15803d"/><circle cx="80" cy="52" r="16" fill="#15803d"/><circle cx="48" cy="60" r="5" fill="#1e293b"/><circle cx="70" cy="56" r="5" fill="#1e293b"/></svg>`;
+const cedar=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#dcfce7"/><rect x="54" y="70" width="12" height="22" fill="#92400e"/><path d="M60 12 L92 72 L28 72 Z" fill="#166534"/><path d="M60 30 L84 70 L36 70 Z" fill="#15803d"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.w=s.w||[];say('تخيّل أنك تزور حقلا أخضر فيه قمح وزيتون وخضروات. من زرعها؟');
+ const o=['الفلاح','الغابة','النحل','الماشية'];
+ return `<div class="card"><h2>الوضعية</h2><p><b>تخيّل أنك تزور حقلا أخضر فيه قمح وزيتون وخضروات، من زرعها؟</b></p><div class="row">${field}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.d&&k==0?' ok':''}${s.w.includes(k)?' no':''}" ${s.d||s.w.includes(k)?'disabled':''} onclick="sit(${k})">${x}</button>`).join('')}</div><p>اضغط على الجواب الصحيح.</p></div>`},
+// 1 الاستكشاف 1: المحاصيل
+()=>{const s=st();s.f=s.f||[];say('اضغط على كل محصول لتكتشف إلى أي مجموعة ينتمي.');
+ return `<div class="card"><h2>نستكشف: ماذا نزرع في المغرب؟</h2><p>اضغط على كل بطاقة لتكتشف مجموعتها. بقي ${6-s.f.length} من 6.</p><div class="grid3">${CROPS.map((c,k)=>`<div><button class="pc${s.f.includes(k)?' ok':''}" ${s.f.includes(k)?'disabled':''} onclick="crop(${k})" aria-label="${c.n}">${c.n}</button><div class="cap">${s.f.includes(k)?c.g:''}</div></div>`).join('')}</div><p class="tip">الحبوب مثل القمح والشعير، والخضروات والفواكه، والزيتون والحوامض.</p></div>`},
+// 2 الاستكشاف 2: السهول
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أين تزرع الحبوب؟ اضغط على السهول الخصبة.');
+ return `<div class="card"><h2>نستكشف: أين تزرع الحبوب؟</h2><p>اضغط على السهول الخصبة الثلاثة التي تزرع فيها الحبوب. بقي ${3-s.f.length} من 3.</p><div class="opts">${PLAINS.map((p,k)=>`<button class="opt${s.f.includes(k)?' ok':''}${s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="plain(${k})">${s.f.includes(k)?p.n+' — '+p.d:p.n}</button>`).join('')}</div></div>`},
+// 3 الاستكشاف 3: الغابة والضيعة
+()=>{const s=st();s.f=s.f||[];say('اضغط على كل شجرة وكل حيوان لتكتشف ماذا يعطينا.');
+ return `<div class="card"><h2>نستكشف: الغابة والضيعة</h2><p>اضغط على كل بطاقة لتكتشف فائدتها. بقي ${ITEMS.length-s.f.length} من ${ITEMS.length}.</p><h3>🌲 أشجار الغابة</h3><div class="grid3">${ITEMS.slice(0,3).map((c,k)=>`<div><button class="pc${s.f.includes(k)?' ok':''}" ${s.f.includes(k)?'disabled':''} onclick="item(${k})">${c.n}</button><div class="cap">${s.f.includes(k)?c.d:''}</div></div>`).join('')}</div><h3>🐄 حيوانات الضيعة</h3><div class="grid3">${ITEMS.slice(3).map((c,k)=>`<div><button class="pc${s.f.includes(k+3)?' ok':''}" ${s.f.includes(k+3)?'disabled':''} onclick="item(${k+3})">${c.n}</button><div class="cap">${s.f.includes(k+3)?c.d:''}</div></div>`).join('')}</div></div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('الفلاحة نشاط مهم في المغرب. اقرأ وانظر إلى الحقل.');
+ return `<div class="card"><h2>نفسّر: الفلاحة في المغرب</h2><div class="row">${field}</div><p>الفلاحة نشاط مهم في المغرب، يعمل فيها كثير من المغاربة. وتزرع الحبوب مثل القمح والشعير، والخضروات والفواكه، والزيتون والحوامض، في السهول الخصبة مثل سهل الغرب وسوس وتادلة.</p><div class="vis">🌾 قمح · 🫒 زيتون · 🍊 حوامض</div><div class="exp"><div>${wheat}<p>القمح من الحبوب</p></div><div>${olive}<p>الزيتون من محاصيل المغرب</p></div></div></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('الغابة ثروة نباتية مهمة. اقرأ ماذا تعطينا.');
+ return `<div class="card"><h2>نفسّر: الثروة النباتية</h2><div class="row">${forest}</div><p>من الثروة النباتية في المغرب الغابات، مثل غابات الأرز في الأطلس المتوسط وغابات البلوط والعرعار. وتحمي الغابات التربة من الانجراف، وتعطي الخشب، وتوفر مأوى للحيوانات.</p><div class="vis">🌲 أرز · بلوط · عرعار</div><div class="exp"><div>${cedar}<p>الأرز في الأطلس المتوسط</p></div></div><p class="tip">الغابة ثروة يجب أن نحميها من الحرائق والقطع العشوائي.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('الثروة الحيوانية تعطينا كثيرا من الخيرات. اقرأ.');
+ return `<div class="card"><h2>نفسّر: الثروة الحيوانية</h2><div class="row">${farm}</div><p>الثروة الحيوانية تشمل الأبقار والأغنام والماعز والإبل والدجاج، وهي تعطينا الحليب واللحم والبيض والصوف. وتكثر تربية الماشية في السهول والجبال، وتربية النحل في المناطق الغنية بالأزهار.</p><div class="vis">🐄 أبقار · 🐑 أغنام · 🐝 نحل</div></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0];say('أكمل الخلاصات باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${RULES.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre} <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>${r.pre} <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.o.map((w,j)=>`<button class="opt" onclick="rl(${k},${j})">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: الفلاحة والغابة والماشية ثروات يجب أن نحافظ عليها.</p></div>`},
+// 8-10 التقويم
+()=>quiz(0),
+()=>quiz(1),
+()=>quiz(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=(S[k]?.qs||[]).reduce((t,q)=>t+(q.sc||0),0);st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل الفلاحة والثروة النباتية والحيوانية.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">الفلاحة نشاط مهم في المغرب، والغابة تحمي التربة وتعطي الخشب، والماشية تعطينا الحليب واللحم والبيض والصوف.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const CROPS=[{n:'🌾 القمح',g:'من الحبوب'},{n:'🌾 الشعير',g:'من الحبوب'},{n:'🫒 الزيتون',g:'زيتون وحوامض'},{n:'🍊 الحوامض',g:'زيتون وحوامض'},{n:'🥕 الخضروات',g:'خضروات وفواكه'},{n:'🍎 الفواكه',g:'خضروات وفواكه'}];
+const PLAINS=[{n:'سهل الغرب',d:'سهل خصب تزرع فيه الحبوب والخضروات',ok:1},{n:'سهل سوس',d:'سهل خصب مشهور بزراعة الحوامض',ok:1},{n:'سهل تادلة',d:'سهل خصب تزرع فيه الحبوب',ok:1},{n:'الصحراء',d:'',ok:0}];
+const ITEMS=[{n:'🌲 الأرز',d:'غابات الأطلس المتوسط'},{n:'🌳 البلوط',d:'من أشجار غابات المغرب'},{n:'🌲 العرعار',d:'من أشجار غابات المغرب'},{n:'🐄 الأبقار',d:'تعطينا الحليب واللحم'},{n:'🐑 الأغنام',d:'تعطينا اللحم والصوف'},{n:'🐝 النحل',d:'يعيش في المناطق الغنية بالأزهار'}];
+const RULES=[
+ {pre:'تُزرع الحبوب مثل القمح والشعير في',post:'.',o:['السهول الخصبة','قمم الجبال الثلجية','قاع البحر'],a:'السهول الخصبة',h:'الحبوب تحتاج أرضا خصبة وماء.'},
+ {pre:'تحمي الغابات',post:'من الانجراف.',o:['التربة','الأنهار','البيوت'],a:'التربة',h:'الغابة تحمي التربة من الانجراف.'},
+ {pre:'تعطينا الثروة الحيوانية',post:'.',o:['الحليب واللحم والبيض والصوف','الذهب والفضة','الخشب والفحم'],a:'الحليب واللحم والبيض والصوف',h:'منتجات تأتي من الحيوانات التي نربيها.'}
+];
+const Q=[
+ {q:'من المحاصيل التي يزرعها المغرب:',o:['الأرز والشاي فقط','القمح والشعير والزيتون','الموز والأناناس','القهوة والكاكاو'],a:1,h:'القمح والشعير من الحبوب، والزيتون من محاصيل المغرب.'},
+ {q:'أين تزرع الحبوب في المغرب؟',o:['في قمم الجبال الثلجية','في الكثبان الرملية','في السهول الخصبة','في قاع البحر'],a:2,h:'الحبوب تحتاج أرضا خصبة وماء.'},
+ {q:'من أشجار غابات المغرب:',o:['المطاط','الصنوبر الاستوائي','النخيل فقط','الأرز والبلوط'],a:3,h:'تنمو في جبال الأطلس المتوسط الباردة.'},
+ {q:'ماذا تعطينا الثروة الحيوانية؟',o:['الذهب والفضة','الحليب واللحم والبيض والصوف','الخشب والفحم','الحديد والنحاس'],a:1,h:'منتجات تأتي من الحيوانات التي نربيها.'},
+ {q:'لماذا تعد الغابة ثروة مهمة؟',o:['لأنها تحمي التربة وتعطي الخشب وتؤوي الحيوانات','لأنها تجفف الأنهار','لأنها تمنع الزراعة','لأنها تمنع المطر'],a:0,h:'للغابة فوائد كثيرة للإنسان والطبيعة.'},
+ {q:'ما السهل المشهور بزراعة الحوامض في المغرب؟',o:['سهل سوس','سهل الصحراء','سهل القمر','سهل الجليد'],a:0,h:'في جنوب غرب المغرب قرب أكادير.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الوضعية */
+function sit(k){const s=st();if(s.d)return;
+ if(k==0){s.d=1;s.done=1;render();say('صحيح! الفلاح هو من يزرع الحقل ويعتني به. هيا نستكشف.')}
+ else{s.w.push(k);render();say('ليس هذا الجواب. من يعمل في الحقل ويزرع القمح؟',false)}}
+
+/* 1: المحاصيل */
+function crop(k){const s=st();if(s.f.includes(k))return;s.f.push(k);
+ if(s.f.length==6){s.done=1;render();say('أحسنت! عرفت محاصيل المغرب. أين تزرع الحبوب؟')}
+ else render()}
+
+/* 2: السهول */
+function plain(k){const s=st();if(s.f.includes(k)||s.w.includes(k))return;
+ if(PLAINS[k].ok){s.f.push(k);if(s.f.length==3){s.done=1;render();say('أحسنت! السهول الخصبة هي أرض الزراعة في المغرب.')}else render()}
+ else{s.w.push(k);render();say('الصحراء ليست سهلا خصبا للزراعة. أين تزرع الحبوب؟',false)}}
+
+/* 3: الغابة والضيعة */
+function item(k){const s=st();if(s.f.includes(k))return;s.f.push(k);
+ if(s.f.length==ITEMS.length){s.done=1;render();say('أحسنت! عرفت أشجار الغابة وحيوانات الضيعة. هيا نفسّر.')}
+ else render()}
+
+/* 7: الاستنتاج */
+function rl(k,j){const s=st(),r=RULES[k];
+ if(r.o[j]==r.a){s.r[k]=1;render();if(s.r.every(x=>x)){s.done=1;nav();say('أحسنت! استنتجنا خلاصة الدرس. هيا نختبر أنفسنا.')}else say('صحيح! بقيت خلاصة أخرى.')}
+ else say(r.h,false)}
+
+/* 8-10: التقويم */
+function quiz(p){const s=st();s.qs=s.qs||[{w:[],d:0,sc:0,fb:null},{w:[],d:0,sc:0,fb:null}];
+ say(s.qs.some(q=>q.d)?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.');
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${[0,1].map(j=>{const q=Q[p*2+j],qs=s.qs[j];
+  const cl=k=>(qs.d&&k==q.a?' ok':'')+(qs.w.includes(k)?' no':'');
+  const dis=k=>qs.d||qs.w.includes(k)?'disabled':'';
+  return `<div class="qbox${qs.d?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${j},${k})">${o}</button>`).join('')}</div>${qs.fb?`<div class="fb ${qs.fb.ok?'ok':'no'}">${qs.fb.t}</div>`:''}</div>`}).join('')}</div>`}
+function ans(j,k){const s=st(),q=Q[(i-8)*2+j],qs=s.qs[j];if(qs.d)return;
+ if(k==q.a){qs.d=1;qs.sc=1;qs.fb={ok:1,t:'صحيح! أحسنت.'};if(s.qs.every(x=>x.d)){s.done=1;say('أحسنت! أجبت عن السؤالين.')}else say('صحيح! بقي سؤال واحد في هذه المرحلة.')}
+ else{qs.w.push(k);qs.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h};say('حاول مرة أخرى، أنت قادر!',false)}
+ render()}
+
+render();
+</script>
+</body>
+</html>

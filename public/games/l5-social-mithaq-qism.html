@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أشارك في وضع ميثاق القسم – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.mascot .who{text-align:center;flex:none}
+.mascot .who b{display:block;font-size:13px;color:#7c3aed}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.tl{display:grid;gap:10px;margin:10px 0}
+.ev{background:#fff;border:3px solid #cbd5e1;border-radius:14px;padding:10px 14px;font-weight:bold;text-align:right;box-shadow:none}
+.ev.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.ev.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.num{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--b);color:#fff;margin-left:8px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <div class="who">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <b>الاجتماعيات</b>
+  </div>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+const charterPic=`<svg viewBox="0 0 200 160" class="st" role="img"><rect width="200" height="160" rx="14" fill="#fef3c7"/><rect x="45" y="14" width="110" height="132" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="3"/><rect x="45" y="14" width="110" height="16" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="100" y="42" font-size="13" font-weight="bold" text-anchor="middle" fill="#92400e">ميثاق القسم</text><line x1="60" y1="56" x2="140" y2="56" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="70" x2="140" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="84" x2="120" y2="84" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M62 108q6-8 12 0t12 0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M96 108q6-8 12 0t12 0" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/><circle cx="140" cy="124" r="11" fill="#dc2626"/><circle cx="140" cy="124" r="6" fill="#fca5a5"/><path d="M30 60l10 6-10 6z" fill="#b45309"/><path d="M170 60l-10 6 10 6z" fill="#b45309"/></svg>`;
+const classPic=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#eff6ff"/><rect x="30" y="14" width="140" height="44" rx="6" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="100" y="42" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e3a8a">قواعد القسم</text><circle cx="55" cy="84" r="12" fill="#fbbf24"/><circle cx="100" cy="80" r="13" fill="#38bdf8"/><circle cx="145" cy="84" r="12" fill="#f472b6"/><path d="M38 126a17 17 0 0134 0z" fill="#f59e0b"/><path d="M82 126a18 18 0 0136 0z" fill="#2563eb"/><path d="M128 126a17 17 0 0134 0z" fill="#db2777"/></svg>`;
+const signPic=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#f0fdf4"/><rect x="35" y="20" width="130" height="100" rx="6" fill="#fff" stroke="#16a34a" stroke-width="3"/><line x1="50" y1="44" x2="150" y2="44" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="58" x2="150" y2="58" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="72" x2="120" y2="72" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M55 100q8-12 14 0t14 0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M95 100q8-12 14 0t14 0" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/><path d="M140 92l6 6 12-14" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const shieldPic=`<svg viewBox="0 0 120 120" class="pic" role="img"><rect width="120" height="120" rx="14" fill="#eff6ff"/><path d="M60 14l38 14v30c0 26-16 42-38 50-22-8-38-24-38-50V28z" fill="#dbeafe" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/><path d="M44 60l12 12 22-26" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const rulesPic=`<svg viewBox="0 0 200 120" class="st" role="img"><rect width="200" height="120" rx="14" fill="#fffbeb"/><rect x="16" y="16" width="56" height="88" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><rect x="72" y="16" width="56" height="88" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><rect x="128" y="16" width="56" height="88" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="44" y="52" font-size="26" text-anchor="middle">🤝</text><text x="100" y="52" font-size="26" text-anchor="middle">🧹</text><text x="156" y="52" font-size="26" text-anchor="middle">👂</text><text x="44" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">احترام</text><text x="100" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#14532d">نظافة</text><text x="156" y="82" font-size="11" font-weight="bold" text-anchor="middle" fill="#92400e">إنصات</text></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك وقسمك تتفقون على قواعد يعيش بها الجميع في سلام، ماذا تسمى هذه القواعد؟');
+ const o=[['قواعد يتفق عليها التلاميذ والمعلم',1],['أوامر يضعها المعلم وحده',0],['قواعد مكتوبة يعيش بها الجميع في سلام',1],['قواعد لا يعرفها أحد',0]];
+ return `<div class="card"><h1>أشارك في وضع ميثاق القسم</h1><p>أشارك في وضع ميثاق القسم وألتزم بقواعده.</p><div class="row"><figure>${charterPic}<figcaption>ميثاق القسم: حقوق وواجبات</figcaption></figure></div><h2>الوضعية المشكلة</h2><p>اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف: ترتيب خطوات وضع الميثاق
+()=>{const s=st();s.p=s.p||[];s.w=s.w||[];s.n=s.n||0;say('رتّب خطوات وضع الميثاق بالضغط عليها بالترتيب الصحيح.');
+ const order=[2,4,0,3,1];
+ return `<div class="card"><h2>نستكشف: كيف نضع الميثاق؟</h2><p>اضغط على الخطوات بالترتيب: ما الخطوة الأولى؟</p><div class="tl">${order.map((ev,k)=>`<button class="ev${s.p.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.p.includes(k)||s.w.includes(k)?'disabled':''} onclick="evPick(${k},${ev})"><span class="num">${s.p.includes(k)?s.p.indexOf(k)+1:'؟'}</span>${EV[ev]}</button>`).join('')}</div><div class="msg">${s.n==5?'أحسنت! رتّبت خطوات وضع الميثاق ترتيباً صحيحاً.':s.msg||'ابدأ بالخطوة الأولى.'}</div></div>`},
+// 2 الاستكشاف: المطابقة
+()=>{const s=st();s.m=s.m||[0,0,0];s.si=s.si??null;say('اضغط على القاعدة، ثم على الوصف المناسب لها.');
+ const deeds=[1,2,0];
+ return `<div class="card"><h2>نستكشف: كل قاعدة ووصفها</h2><p>طابق كل قاعدة بوصفها.</p><div class="row"><figure>${rulesPic}<figcaption>قواعد ميثاق القسم</figcaption></figure></div><div class="grid3">${PLACES.map((p,k)=>`<button class="pc${s.m[k]?' ok':''}${s.si===k?' sel':''}" ${s.m[k]?'disabled':''} onclick="pI(${k})">${p}</button>`).join('')}</div><div class="opts">${deeds.map(d=>`<button class="opt${s.m[d]?' ok':''}" ${s.m[d]?'disabled':''} onclick="pW(${d})">${DESCS[d]}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`},
+// 3 الاستكشاف: الالتزام بالميثاق
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('ماذا يعني الالتزام بالميثاق؟ اضغط على كل ملاحظة صحيحة.');
+ const o=[['أحترم قواعد الميثاق كل يوم',1],['أخالف القاعدة مثل زميلي',0],['أذكّر زميلي بالقاعدة بلطف',1],['أسخر من زميلي أمام الجميع',0],['أقبل العقوبة المتفق عليها عند المخالفة',1],['الميثاق يجعل القسم مكانا آمنا ومريحا للتعلم',1]];
+ return `<div class="card"><h2>نستكشف: ألتزم بالميثاق</h2><p>اضغط على كل ملاحظة صحيحة عن الالتزام بالميثاق.</p><div class="row"><figure>${shieldPic}<figcaption>الميثاق يجعل القسم مكانا آمنا</figcaption></figure></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="deeds(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ جيداً: ما ميثاق القسم؟');
+ return `<div class="card"><h2>نفسّر: ما ميثاق القسم؟</h2><div class="row"><figure>${charterPic}<figcaption>📜 ميثاق القسم: حقوق وواجبات</figcaption></figure></div><p>ميثاق القسم هو اتفاق مكتوب بين التلاميذ والمعلم، يحدد حقوق كل واحد وواجباته، وقواعد العيش المشترك في القسم، مثل احترام الآخرين، والمحافظة على نظافة القسم، والإنصات عند الكلام.</p></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('كيف نضع الميثاق معا؟ اقرأ الخطوات.');
+ return `<div class="card"><h2>نفسّر: كيف نضع الميثاق؟</h2><div class="row"><figure>${signPic}<figcaption>🤝 اقتراح · نقاش · اتفاق · توقيع</figcaption></figure></div><p>نضع الميثاق معا: يقترح كل تلميذ قاعدة يراها مهمة، ونناقش الاقتراحات، ونختار القواعد المتفق عليها، ونكتبها في وثيقة، ويوقع عليها الجميع. وهكذا يصبح الميثاق ملكا للجميع.</p><p class="tip">القاعدة التي نشارك في وضعها نلتزم بها أكثر.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('ماذا يعني أن ألتزم بالميثاق؟ اقرأ جيداً.');
+ return `<div class="card"><h2>نفسّر: ألتزم بالميثاق</h2><div class="row"><figure>${shieldPic}<figcaption>✅ التزم · ذكّر بلطف · تقبّل العقوبة</figcaption></figure></div><p>الالتزام بالميثاق يعني احترام قواعده كل يوم، وتذكير الآخرين بها بلطف، وقبول العقوبة المتفق عليها عند المخالفة. والميثاق يجعل القسم مكانا آمنا ومريحا للتعلم.</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0,0];say('أكمل الجمل باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre}<b>${r.a}</b>${r.post}</p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.opts.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: ميثاق القسم اتفاق مكتوب بين التلاميذ والمعلم، نضعه معا، ونلتزم بقواعده كل يوم.</p></div>`},
+...[8,9,10].map(n=>()=>quizStage(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=0;k<6;k++)sc+=QS[k].sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل ميثاق القسم.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">ميثاق القسم اتفاق مكتوب بين التلاميذ والمعلم، نضعه معا، ونلتزم بقواعده كل يوم، فيجعل قسمنا مكانا آمنا ومريحا للتعلم.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const EV=['يقترح كل تلميذ قاعدة يراها مهمة','نناقش الاقتراحات','نختار القواعد المتفق عليها','نكتبها في وثيقة','يوقع عليها الجميع'];
+const PLACES=['احترام الآخرين','المحافظة على نظافة القسم','الإنصات عند الكلام'];
+const DESCS=['أعامل زملائي بلطف ولا أسخر من أحد','أرمي النفايات في سلة المهملات','أستمع إلى من يتكلم ولا أقاطعه'];
+const R=[
+ {pre:'ميثاق القسم هو ',a:'اتفاق مكتوب بين التلاميذ والمعلم',post:' يحدد حقوق كل واحد وواجباته.',opts:['اتفاق مكتوب بين التلاميذ والمعلم','امتحان في آخر السنة'],h:'ميثاق القسم هو اتفاق مكتوب بين التلاميذ والمعلم.'},
+ {pre:'نضع الميثاق ',a:'معا: التلاميذ والمعلم',post:'.',opts:['معا: التلاميذ والمعلم','المعلم وحده'],h:'نضع الميثاق معا: التلاميذ والمعلم.'},
+ {pre:'الالتزام بالميثاق يعني ',a:'احترام قواعده كل يوم',post:'.',opts:['احترام قواعده كل يوم','نسيان قواعده'],h:'الالتزام بالميثاق يعني احترام قواعده كل يوم.'},
+ {pre:'الميثاق يجعل القسم ',a:'مكانا آمنا ومريحا للتعلم',post:'.',opts:['مكانا آمنا ومريحا للتعلم','مكانا للعب فقط'],h:'الميثاق يجعل القسم مكانا آمنا ومريحا للتعلم.'}
+];
+const Q=[
+ {q:'ميثاق القسم هو:',o:['لعبة في الساحة','كتاب للقراءة','اتفاق مكتوب يحدد حقوق التلاميذ وواجباتهم','امتحان في آخر السنة'],a:2,why:'ميثاق القسم هو اتفاق مكتوب بين التلاميذ والمعلم، يحدد حقوق كل واحد وواجباته.',h:'الميثاق وثيقة مكتوبة نتفق عليها جميعا.'},
+ {q:'من يشارك في وضع ميثاق القسم؟',o:['الآباء وحدهم','المعلم وحده','التلاميذ والمعلم معا','المدير وحده'],a:2,why:'نضع الميثاق معا: التلاميذ والمعلم، وهكذا يصبح الميثاق ملكا للجميع.',h:'الميثاق ملك للجميع.'},
+ {q:'من قواعد ميثاق القسم:',o:['مقاطعة المعلم','احترام الآخرين والإنصات عند الكلام','الكلام بصوت مرتفع دائما','رمي النفايات في القسم'],a:1,why:'من قواعد ميثاق القسم احترام الآخرين والإنصات عند الكلام.',h:'القاعدة الجيدة تساعد الجميع على التعلم.'},
+ {q:'لماذا نوقع على الميثاق؟',o:['لنكتب أسماءنا فقط','لنلتزم بقواعده جميعا','لنتخلص من القواعد','لنزين جدران القسم'],a:1,why:'نوقع على الميثاق لنلتزم بقواعده جميعا.',h:'التوقيع يعني الموافقة والالتزام.'},
+ {q:'ماذا أفعل إذا خالف زميلي قاعدة من الميثاق؟',o:['أخالف القاعدة مثله','أسخر منه أمام الجميع','أتشاجر معه','أذكره بها بلطف'],a:3,why:'أذكّر زميلي بالقاعدة بلطف، فالتذكير اللطيف أفضل من الشجار.',h:'التذكير اللطيف أفضل من الشجار.'},
+ {q:'ما فائدة ميثاق القسم؟',o:['يجعل القسم مكانا للعب فقط','يجعل القسم مكانا آمنا ومريحا للتعلم','يمنع التلاميذ من الكلام نهائيا','يلغي دور المعلم'],a:1,why:'الميثاق يجعل القسم مكانا آمنا ومريحا للتعلم.',h:'القواعد الواضحة تجعل الجميع يشعر بالأمان.'}
+];
+const QS=[{},{},{},{},{},{}];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];for(let k=0;k<6;k++)QS[k]={};go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];if(i>=8&&i<=10){const a=2*(i-8);QS[a]={};QS[a+1]={}}render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أن الميثاق قواعد يتفق عليها التلاميذ والمعلم، ومكتوبة يعيش بها الجميع في سلام. هيا نستكشف.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذا صحيح؟',false)}}
+
+/* 1: ترتيب خطوات وضع الميثاق */
+function evPick(k,ev){const s=st();
+ if(ev===s.n){s.p.push(k);s.n++;s.msg='صحيح! ما الخطوة التالية؟';if(s.n==5){s.done=1;say('أحسنت! رتّبت خطوات وضع الميثاق ترتيباً صحيحاً.')}render();if(s.done)nav()}
+ else{s.w.push(k);s.msg='ليست هذه الخطوة الآن. فكّر: ما الخطوة الأولى؟';render();say('ليس بعد. ما الخطوة الأولى؟',false)}}
+
+/* 2: المطابقة */
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر الوصف المناسب لهذه القاعدة.')}
+function pW(d){const s=st();
+ if(s.si==null){say('اضغط أولاً على قاعدة.',false);return}
+ if(d==s.si){s.m[d]=1;s.si=null;s.fb=null;if(s.m.every(x=>x)){s.done=1;render();nav();say('أحسنت! طابقت كل قاعدة بوصفها.')}else render()}
+ else{s.fb={ok:0,t:'ليس هذا الوصف. فكّر مرة أخرى.'};render();say('ليس هذا الوصف. حاول مرة أخرى.',false)}}
+
+/* 3: الالتزام بالميثاق */
+function deeds(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==4){s.done=1;nav();say('رائع! عرفت ما يعني الالتزام بالميثاق. هيا نفسّر.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('هل هذا صحيح عن الالتزام بالميثاق؟',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r.every(x=>x)){s.done=1;nav();say('أحسنت! استنتجنا خلاصة الدرس. هيا نختبر أنفسنا.')}else say('صحيح! أكمل الجمل الباقية.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم */
+function qBlock(qi){const q=Q[qi],s=QS[qi];s.w=s.w||[];
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ return `<p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}`}
+function quizStage(n){const a=2*(n-8),b=a+1;const s=st();
+ say(QS[a].d?'أحسنت يا بطل!':QS[a].bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(QS[a].bad&&!QS[a].d));
+ if(QS[a].d&&QS[b].d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qBlock(a)}${qBlock(b)}</div>`}
+function ans(qi,k){const q=Q[qi],s=QS[qi];if(s.d)return;
+ if(k==q.a){s.d=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+ else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

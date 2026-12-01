@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المغرب ما قبل التاريخ: الإنسان ونمط عيشه – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.opt.ok{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.qbox{border:3px solid #bfdbfe;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qbox.done{border-color:var(--g);background:#f0fdf4}
+.stepnum{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--o);color:#fff;font-weight:bold;margin-inline-end:8px}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','استكشاف 1','استكشاف 2','استكشاف 3','تفسير 1','تفسير 2','تفسير 3','الاستنتاج','تقويم 1','تقويم 2','تقويم 3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const cave=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#fef3c7"/><path d="M10 140V70Q60 10 100 10t90 60v70z" fill="#a16207"/><path d="M55 140V80Q80 45 100 45t45 35v60z" fill="#451a03"/><circle cx="82" cy="95" r="7" fill="#fde68a"/><path d="M75 118h14l-3 12h-8z" fill="#fde68a"/><path d="M70 128h20" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/><path d="M20 140l14-18 14 18zM150 140l14-18 14 18z" fill="#78716c"/></svg>`;
+const skull=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#f8fafc"/><ellipse cx="100" cy="70" rx="52" ry="48" fill="#e7d6b8" stroke="#92400e" stroke-width="3"/><circle cx="80" cy="62" r="11" fill="#451a03"/><circle cx="120" cy="62" r="11" fill="#451a03"/><path d="M92 84h16l-8 12z" fill="#92400e"/><rect x="82" y="102" width="36" height="6" rx="3" fill="#fff"/><path d="M60 34q40-22 80 0" fill="none" stroke="#92400e" stroke-width="3"/></svg>`;
+const hunt=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#dcfce7"/><path d="M0 118h200v22H0z" fill="#86efac"/><path d="M40 60q30-22 60 0t60 0" fill="none" stroke="#92400e" stroke-width="4"/><path d="M40 60l60-4M100 56l-8 8M100 56l-8-8" stroke="#92400e" stroke-width="3" fill="none"/><path d="M150 92q10-16 24-6 4 12-8 16-14 2-16-10z" fill="#b45309"/><circle cx="168" cy="88" r="3" fill="#1e293b"/><path d="M152 100l-4 10M164 102l2 10" stroke="#b45309" stroke-width="3"/></svg>`;
+const fire=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#fef3c7"/><path d="M60 118h80l-8 12H68z" fill="#92400e"/><path d="M100 30q26 30 20 58-4 22-20 22t-20-22q-6-28 20-58z" fill="#f97316"/><path d="M100 58q14 16 11 32-2 14-11 14t-11-14q-3-16 11-32z" fill="#facc15"/><path d="M40 118h120" stroke="#78716c" stroke-width="4" stroke-linecap="round"/></svg>`;
+const pot=`<svg viewBox="0 0 200 140" class="st" role="img"><rect width="200" height="140" rx="14" fill="#fef3c7"/><path d="M70 40h60l6 14q22 10 16 34-6 26-30 32H78q-24-6-30-32-6-24 16-34z" fill="#c2703d" stroke="#92400e" stroke-width="3"/><path d="M66 62h68" stroke="#92400e" stroke-width="3"/><path d="M70 40h60" stroke="#92400e" stroke-width="4"/><circle cx="100" cy="88" r="10" fill="#fde68a"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('تخيّل أنك تعيش قبل مئات آلاف السنين في المغرب، كيف كان شكل حياتك؟');
+ const o=[['يعيش في الكهوف والمغارات',1],['يعيش في ناطحات السحاب',0],['يصطاد الحيوانات ويجمع الثمار',1],['يعيش في المدن الكبرى',0]];
+ return `<div class="card"><h2>الوضعية</h2><p><b>تخيّل أنك تعيش قبل مئات آلاف السنين في المغرب، كيف كان شكل حياتك؟</b></p><p>اضغط على كل ملاحظة صحيحة عن حياة الإنسان الأول.</p><div class="row">${cave}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 استكشاف 1: إنسان جبل إغود
+()=>{const s=st();s.rev=s.rev||[];say('اضغط على كل بطاقة لتكتشف من هو إنسان جبل إغود.');
+ const c=[['متى عاش؟','قبل نحو 300 ألف سنة'],['ما أهميته؟','من أقدم بقايا الإنسان العاقل في العالم'],['أين كان يعيش؟','في الكهوف والمغارات']];
+ return `<div class="card"><h2>نستكشف: إنسان جبل إغود</h2><p>عاش الإنسان في المغرب منذ زمن بعيد جدا، وعثر العلماء على بقايا إنسان جبل إغود. اضغط على البطاقات الثلاث لتكتشف حقيقته.</p><div class="row">${skull}</div><div class="opts">${c.map((x,k)=>`<button class="opt${s.rev.includes(k)?' ok':''}" ${s.rev.includes(k)?'disabled':''} onclick="rev(${k})">${s.rev.includes(k)?'<b>'+x[0]+'</b> '+x[1]:x[0]+'  ؟'}</button>`).join('')}</div></div>`},
+// 2 استكشاف 2: الصيد والجمع
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('كيف كان الإنسان الأول يحصل على طعامه؟ اضغط على الأفعال الصحيحة.');
+ const o=[['يصطاد الحيوانات البرية بأدوات حجرية حادة',1],['يجمع الفواكه والجذور',1],['يسكن في بيت ثابت',0],['يتنقل من مكان إلى آخر بحثا عن الماء والغذاء',1]];
+ return `<div class="card"><h2>نستكشف: الصيد والجمع</h2><p>كان الإنسان الأول يعيش على الصيد وجمع الثمار. اضغط على كل فعل صحيح من أفعاله.</p><div class="row">${hunt}</div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs3(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 3 استكشاف 3: ترتيب التغيرات
+()=>{const s=st();s.seq=s.seq||[];say('ماذا حدث أولاً؟ اضغط على التغيرات بالترتيب الصحيح.');
+ const steps=[['اكتشف النار',0],['تعلم الزراعة وتربية الحيوانات',1],['استقر قرب الحقول والمياه',2],['بنى القرى الأولى وصنع الأواني الفخارية',3]];
+ const disp=[3,0,2,1];
+ return `<div class="card"><h2>نستكشف: ماذا تغيّر في حياة الإنسان؟</h2><p>اكتشف الإنسان النار، ثم تعلم الزراعة، فاستقر وبنى القرى. اضغط على التغيرات بالترتيب الذي حدثت فيه.</p><div class="row">${fire}${pot}</div><div class="opts">${disp.map(d=>{const x=steps[d],done=s.seq.includes(d);return `<button class="opt${done?' ok':''}" ${done?'disabled':''} onclick="ord(${d})">${done?'<span class="stepnum">'+(s.seq.indexOf(d)+1)+'</span>':''}${x[0]}</button>`}).join('')}</div></div>`},
+// 4 تفسير 1
+()=>{st().done=1;say('اقرأ جيداً: من هو إنسان جبل إغود؟');
+ return `<div class="card"><h2>نفسّر: الإنسان الأول في المغرب</h2><div class="row">${skull}</div><p>عاش الإنسان في المغرب منذ زمن بعيد جدا، وعثر العلماء على بقايا إنسان جبل إغود الذي عاش قبل نحو 300 ألف سنة، وهو من أقدم بقايا الإنسان العاقل في العالم. وكان يعيش في الكهوف والمغارات.</p><p class="tip">300 ألف سنة: زمن بعيد جدا قبل أن تُبنى المدن والقرى.</p></div>`},
+// 5 تفسير 2
+()=>{st().done=1;say('كيف كان الإنسان الأول يعيش كل يوم؟');
+ return `<div class="card"><h2>نفسّر: الصيد والجمع</h2><div class="row">${hunt}</div><p>كان الإنسان الأول يعيش على الصيد وجمع الثمار، فيصطاد الحيوانات البرية بأدوات حجرية حادة، ويجمع الفواكه والجذور. وكان يتنقل من مكان إلى آخر بحثا عن الماء والغذاء، فلم يكن له بيت ثابت.</p><p class="tip">سُمّي هذا النمط عيشا متنقلا، لأن الإنسان لم يستقر في مكان واحد.</p></div>`},
+// 6 تفسير 3
+()=>{st().done=1;say('ماذا غيّرت النار والزراعة في حياة الإنسان؟');
+ return `<div class="card"><h2>نفسّر: اكتشاف النار والزراعة</h2><div class="row">${fire}${pot}</div><p>اكتشف الإنسان النار فاستعملها للتدفئة والطهي وإخافة الحيوانات، ثم تعلم الزراعة وتربية الحيوانات، فاستقر قرب الحقول والمياه، وبنى القرى الأولى، وصنع الأواني الفخارية.</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل الخلاصتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>الإنسان الأول <b>${r.a}</b> ${r.post}</p></div>`:`<div class="rule"><p>الإنسان الأول <span class="blank">؟؟؟</span> ${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: أولا كان الإنسان يعيش على الصيد وجمع الثمار ويتنقل، ثم اكتشف النار والزراعة فاستقر وبنى القرى.</p></div>`},
+// 8-10 التقويم
+()=>quizPair(0),
+()=>quizPair(1),
+()=>quizPair(2),
+// 11 النتيجة
+()=>{let sc=0;for(let k=0;k<6;k++)sc+=S['q'+k]?1:0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل المغرب ما قبل التاريخ.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">عاش الإنسان الأول في المغرب قبل نحو 300 ألف سنة على الصيد وجمع الثمار، ثم اكتشف النار والزراعة فاستقر قرب الحقول وبنى القرى.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[{a:'كان يعيش على الصيد وجمع الثمار',post:'ويتنقل بحثا عن الماء والغذاء، ولم يكن له بيت ثابت.',ch:['كان يعيش على الصيد وجمع الثمار','كان يعيش على التجارة البحرية'],h:'كان الإنسان الأول يصطاد الحيوانات ويجمع الفواكه والجذور.'},
+ {a:'بعد أن تعلم الزراعة، استقر قرب الحقول وبنى القرى',post:'وصنع الأواني الفخارية.',ch:['بعد أن تعلم الزراعة، استقر قرب الحقول وبنى القرى','بعد أن تعلم الزراعة، صار يتنقل أكثر من قبل'],h:'الزراعة تحتاج إلى البقاء قرب الأرض.'}];
+const Q=[
+ {q:'من أقدم بقايا الإنسان في المغرب؟',o:['إنسان المدينة','إنسان جبل إغود','إنسان الصحراء','إنسان الكهف الحديث'],a:1,h:'عثر العلماء على بقاياه في جبل إغود.',why:'عثر العلماء على بقايا إنسان جبل إغود الذي عاش قبل نحو 300 ألف سنة، وهو من أقدم بقايا الإنسان العاقل في العالم.'},
+ {q:'كان الإنسان الأول يعيش على:',o:['التجارة البحرية','الصناعة في المعامل','الزراعة في الحقول الكبيرة','الصيد وجمع الثمار'],a:3,h:'كان يصطاد الحيوانات ويجمع الفواكه والجذور.',why:'كان الإنسان الأول يعيش على الصيد وجمع الثمار، فيصطاد الحيوانات البرية بأدوات حجرية حادة، ويجمع الفواكه والجذور.'},
+ {q:'أين كان يعيش الإنسان الأول في المغرب؟',o:['في ناطحات السحاب','في المدن الكبرى','في الكهوف والمغارات','في القصور'],a:2,h:'كان يلجأ إلى الأماكن الطبيعية التي تحميه.',why:'كان الإنسان الأول يعيش في الكهوف والمغارات.'},
+ {q:'ما الأدوات التي صنعها الإنسان الأول؟',o:['أدوات من البلاستيك','أدوات من الحديد','أدوات حجرية حادة','آلات كهربائية'],a:2,h:'الحجر كان المادة المتوفرة لديه.',why:'كان يصطاد الحيوانات البرية بأدوات حجرية حادة.'},
+ {q:'ماذا غيّر اكتشاف الزراعة في حياة الإنسان؟',o:['ترك تربية الحيوانات','صار يتنقل أكثر من قبل','تخلى عن النار','استقر قرب الحقول وبنى القرى'],a:3,h:'الزراعة تحتاج إلى البقاء قرب الأرض.',why:'تعلم الزراعة وتربية الحيوانات، فاستقر قرب الحقول والمياه، وبنى القرى الأولى.'},
+ {q:'ما فائدة النار للإنسان الأول؟',o:['التدفئة والطهي وإخافة الحيوانات','السباحة في البحر','صنع الملابس الجاهزة','بناء السفن'],a:0,h:'النار دفء ونور وحماية وطعام مطهو.',why:'استعمل النار للتدفئة والطهي وإخافة الحيوانات.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==4||i==5||i==6||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت كيف كانت حياة الإنسان الأول. هيا نستكشف.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل كان الإنسان الأول يعيش هكذا؟',false)}}
+
+/* 1: بطاقات الاكتشاف */
+function rev(k){const s=st();s.rev.push(k);render();
+ if(s.rev.length==3){s.done=1;nav();say('أحسنت! اكتشفت إنسان جبل إغود.')}else say('اكتشاف جميل! بقيت بطاقة أخرى.')}
+
+/* 2: الصيد والجمع */
+function obs3(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==3){s.done=1;nav();say('رائع! عرفت كيف كان الإنسان الأول يحصل على طعامه.')}else say('فعل صحيح! هل من فعل آخر؟')}
+ else{s.w.push(k);render();say('فكّر: هل كان للإنسان الأول بيت ثابت؟',false)}}
+
+/* 3: ترتيب التغيرات */
+function ord(d){const s=st();
+ if(d==s.seq.length){s.seq.push(d);render();if(s.seq.length==4){s.done=1;nav();say('أحسنت! رتّبت التغيرات كما حدثت.')}else say('صحيح! ما التغيّر التالي؟')}
+ else say('ليس بعد: ما الذي حدث قبل هذا التغيّر؟',false)}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا الخلاصة. هيا نختبر أنفسنا.')}else say('صحيح! بقيت خلاصة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم (سؤالان في كل مرحلة، 6 أسئلة في المجموع) */
+function quizPair(p){const s=st();s.bad=s.bad||{};s.wrong=s.wrong||{};s.fb=s.fb||{};
+ const a=p*2,b=p*2+1;let doneQ=0;
+ const box=qi=>{const q=Q[qi],ok=S['q'+qi],wr=s.wrong[qi]||[];
+  if(ok)doneQ++;
+  const cl=k=>(ok&&k==q.a?' ok':'')+(wr.includes(k)?' no':'');
+  const dis=k=>ok||wr.includes(k)?'disabled':'';
+  return `<div class="qbox${ok?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${s.fb[qi]?`<div class="fb ${s.fb[qi].ok?'ok':'no'}">${s.fb[qi].t}</div>`:''}</div>`};
+ say(s.bad[a]||s.bad[b]?'حاول مرة أخرى، أنت قادر!':(S['q'+a]||S['q'+b])?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.',!((s.bad[a]||s.bad[b])&&!(S['q'+a]&&S['q'+b])));
+ if(doneQ==2)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${box(a)}${box(b)}</div>`}
+function ans(qi,k){const q=Q[qi],s=st();if(S['q'+qi])return;
+ if(k==q.a){if(!s.bad[qi])S['q'+qi]=1;s.fb[qi]={ok:1,t:'صحيح! '+q.why}}
+ else{s.bad[qi]=1;(s.wrong[qi]=s.wrong[qi]||[]).push(k);s.fb[qi]={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>

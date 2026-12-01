@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المغرب القديم: الاحتلال الروماني والمقاومة الأمازيغية – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.mapreg{cursor:pointer}
+.mapreg text{pointer-events:none}
+.qblock{border:3px solid #e2e8f0;border-radius:16px;padding:10px 12px;margin:12px 0}
+.qblock.done{border-color:var(--g);background:#f0fdf4}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','التقويم 1/3','التقويم 2/3','التقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const L=(x1,y1,x2,y2,c,w=4,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+
+/* رسومات */
+const ship=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#bae6fd"/><circle cx="270" cy="35" r="20" fill="#fde047"/><path d="M0 130 Q40 118 80 130 T160 130 T240 130 T320 130 V200 H0 Z" fill="#38bdf8"/><path d="M0 155 Q40 145 80 155 T160 155 T240 155 T320 155 V200 H0 Z" fill="#0284c7"/><path d="M120 150 L200 150 L190 172 L130 172 Z" fill="#92400e"/><line x1="160" y1="150" x2="160" y2="70" stroke="#78350f" stroke-width="5"/><path d="M160 72 L205 140 L160 140 Z" fill="#f8fafc" stroke="#dc2626" stroke-width="3"/><path d="M160 72 L125 140 L160 140 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><path d="M160 70 L185 82 L160 90 Z" fill="#dc2626"/><path d="M20 200 L20 150 L70 150 L70 200 Z" fill="#a16207"/><path d="M15 150 L75 150 L45 128 Z" fill="#dc2626"/></svg>`;
+function mapSVG(clickable,s){
+ const n=s&&s.n,so=s&&s.s;
+ const fillN=n?'#dcfce7':'#fca5a5',fillS=so?'#dcfce7':'#bbf7d0';
+ const strokeN=n?'#16a34a':'#dc2626',strokeS=so?'#16a34a':'#16a34a';
+ return `<svg viewBox="0 0 200 270" class="st" style="max-width:260px" role="img"><rect width="200" height="270" rx="14" fill="#e0f2fe"/>
+ <g ${clickable?'class="mapreg" onclick="mapClick(\'n\')"':''}><polygon points="95,10 125,20 150,47 160,82 157,117 58,117 60,57 75,27" fill="${fillN}" stroke="${strokeN}" stroke-width="3"/><text x="105" y="60" font-size="15" font-weight="bold" fill="#7f1d1d" text-anchor="middle">الشمال</text><text x="105" y="82" font-size="12" font-weight="bold" fill="#7f1d1d" text-anchor="middle">${clickable?(n?'موريطانيا الطنجية':'اضغط هنا'):'موريطانيا الطنجية'}</text></g>
+ <g ${clickable?'class="mapreg" onclick="mapClick(\'s\')"':''}><polygon points="58,117 157,117 145,162 135,202 120,247 100,254 85,222 70,182 60,142" fill="${fillS}" stroke="${strokeS}" stroke-width="3"/><text x="105" y="175" font-size="15" font-weight="bold" fill="#14532d" text-anchor="middle">الجنوب والجبال</text><text x="105" y="197" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">${clickable?(so?'أرض حرة':'اضغط هنا'):'أرض حرة'}</text></g>
+ ${clickable?'':L(58,117,157,117,'#92400e',4,'stroke-dasharray="8 6"')}
+ <text x="100" y="14" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle"></text></svg>`;
+}
+const heroSVG=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#fef3c7"/><circle cx="60" cy="34" r="16" fill="#fcd34d" stroke="#92400e" stroke-width="3"/><path d="M44 34a16 16 0 0 1 32 0z" fill="#92400e"/><circle cx="54" cy="34" r="3" fill="#1e293b"/><circle cx="66" cy="34" r="3" fill="#1e293b"/><path d="M44 52 L76 52 L70 92 L50 92 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><circle cx="60" cy="70" r="12" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><path d="M60 62l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#fde047"/>${L(92,20,104,88,'#92400e',4)}<path d="M104 14l8 10-8 4z" fill="#94a3b8"/></svg>`;
+const cityIcon=k=>{
+ const inner={
+  col:`<path d="M20 30 L60 12 L100 30 Z" fill="#dc2626"/><rect x="26" y="34" width="8" height="48" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="56" y="34" width="8" height="48" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="86" y="34" width="8" height="48" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="18" y="84" width="84" height="8" fill="#92400e"/>`,
+  sea:`<path d="M0 55 Q15 45 30 55 T60 55 T90 55 T120 55" fill="none" stroke="#0284c7" stroke-width="5"/><path d="M0 75 Q15 65 30 75 T60 75 T90 75 T120 75" fill="none" stroke="#38bdf8" stroke-width="5"/><path d="M45 18 L75 18 L70 50 L50 50 Z" fill="#92400e"/><path d="M60 18 L85 45 L60 45 Z" fill="#f8fafc" stroke="#dc2626" stroke-width="2"/>`,
+  palm:`<path d="M58 95 Q60 60 56 40" fill="none" stroke="#92400e" stroke-width="5"/><path d="M56 42 Q30 20 18 32 Q40 38 56 46" fill="#16a34a"/><path d="M56 42 Q82 18 96 30 Q74 38 56 46" fill="#22c55e"/><path d="M56 42 Q56 14 66 10 Q60 30 58 44" fill="#16a34a"/>`,
+  gate:`<rect x="25" y="30" width="70" height="62" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="3"/><path d="M45 92 L45 55 Q60 40 75 55 L75 92 Z" fill="#7c2d12"/><path d="M20 30 L60 12 L100 30 Z" fill="#16a34a"/>`,
+  sun:`<circle cx="60" cy="48" r="20" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return L(60+Math.cos(r)*26,48+Math.sin(r)*26,60+Math.cos(r)*34,48+Math.sin(r)*34,'#f59e0b',4)}).join('')}<path d="M15 85 Q35 75 55 85 T95 85 T120 85" fill="none" stroke="#0284c7" stroke-width="4"/>`,
+  bld:`<rect x="18" y="40" width="26" height="52" fill="#94a3b8"/><rect x="50" y="24" width="26" height="68" fill="#64748b"/><rect x="82" y="48" width="22" height="44" fill="#94a3b8"/>${[24,32,56,64,88].map(x=>`<rect x="${x}" y="50" width="6" height="6" fill="#fde047"/>`).join('')}`
+ }[k];
+ return `<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/>${inner}</svg>`;
+};
+const temple=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#fef3c7"/><path d="M40 80 L160 30 L280 80 Z" fill="#dc2626"/><rect x="60" y="84" width="16" height="80" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="110" y="84" width="16" height="80" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="160" y="84" width="16" height="80" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="210" y="84" width="16" height="80" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="260" y="84" width="16" height="80" fill="#f8fafc" stroke="#92400e" stroke-width="2"/><rect x="50" y="164" width="220" height="14" fill="#92400e"/><circle cx="160" cy="58" r="10" fill="#fde047"/></svg>`;
+const mountains=`<svg viewBox="0 0 320 200" class="st" role="img"><rect width="320" height="200" rx="14" fill="#dbeafe"/><circle cx="270" cy="35" r="18" fill="#fde047"/><path d="M10 170 L90 60 L150 170 Z" fill="#94a3b8"/><path d="M90 60 L115 95 L100 95 L90 80 L80 95 L65 95 Z" fill="#f8fafc"/><path d="M110 170 L200 40 L280 170 Z" fill="#64748b"/><path d="M200 40 L222 78 L208 78 L200 64 L192 78 L178 78 Z" fill="#f8fafc"/><path d="M150 170 L250 170 L250 190 L150 190 Z" fill="#16a34a"/><circle cx="160" cy="130" r="22" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/><path d="M160 114l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8 11-1.6z" fill="#fde047"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const hooks={};
+const scr=[
+// 0 الوضعية
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. هيا نكتشف قصة المغرب القديم معاً!');
+ const o=[['أترك الجيش يحكم بلادي بلا مقاومة',0],['أدافع عن أرضي وأقاوم الجيش',1],['أهرب وأترك بلادي',0],['أقف مع أبطال بلادي للدفاع عنها',1]];
+ return `<div class="card"><h1>المغرب القديم: الاحتلال الروماني والمقاومة الأمازيغية</h1><p>أتعرّف الاحتلال الروماني للمغرب ومقاومة الأمازيغ له.</p><div class="row">${ship}</div><h2>الوضعية</h2><p><b>تخيّل جيشا قويا قادما من وراء البحر يريد أن يحكم بلادك، ماذا تفعل؟</b></p><p>اضغط على كل جواب صحيح.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف 1: الخريطة
+()=>{const s=st();say('اضغط على الشمال ثم على الجنوب والجبال في الخريطة، وانظر ماذا حدث في كل جزء.');
+ return `<div class="card"><h2>نستكشف الخريطة</h2><p>بعد احتلال الرومان للمغرب، لم يصبح المغرب كله محتلاً. اضغط على كل جزء من الخريطة لتكتشف مصيره.</p><div class="row">${mapSVG(true,s)}</div><div class="msg">${s.n&&s.s?'أحسنت! الشمال محتل، والجنوب والجبال حرة.':s.n?'الشمال: هنا حكم الرومان، وسموا الجزء الشمالي موريطانيا الطنجية، وعاصمتها طنجة. اضغط الآن على الجنوب والجبال.':s.s?'الجنوب والجبال: بقيت حرة تحت حكم القبائل الأمازيغية. اضغط الآن على الشمال.':'اضغط على الشمال أولاً.'}</div></div>`},
+// 2 الاستكشاف 2: البطل
+()=>{const s=st();s.w=s.w||[];say('من قاد المقاومة الأمازيغية ضد الرومان؟ اضغط على البطل.');
+ const h=[['الإسكندر',0],['بوكوس',0],['يوبا الثاني',0],['إديمون',1]];
+ return `<div class="card"><h2>نستكشف الأبطال</h2><p>قاد المقاومة أبطال شجعان. اضغط على البطل الذي قاد المقاومة الأمازيغية ضد الرومان.</p><div class="grid3">${h.map((x,k)=>`<button class="pc${s.d&&k==3?' ok':s.w.includes(k)?' no':''}" ${s.d||s.w.includes(k)?'disabled':''} onclick="hero(${k},${x[1]})">${heroSVG}<br>${x[0]}</button>`).join('')}</div>${s.d?'<div class="fb ok">صحيح! إديمون ثار ضد الرومان بعد مقتل الملك بطليموس.</div>':''}</div>`},
+// 3 الاستكشاف 3: المدن
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('في أي مدينتين بنى الرومان آثارا؟ اضغط عليهما.');
+ const c=[['وليلي','col',1],['مراكش','palm',0],['طنجة','sea',1],['فاس','gate',0],['أكادير','sun',0],['الدار البيضاء','bld',0]];
+ return `<div class="card"><h2>نستكشف المدن</h2><p>بنى الرومان مدنا وطرقا ومعابد في المغرب. اضغط على المدينتين اللتين بنى فيهما الرومان آثارا.</p><div class="grid3">${c.map((x,k)=>`<button class="pc${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="city(${k},${x[2]})">${cityIcon(x[1])}<br>${x[0]}</button>`).join('')}</div>${s.f.length==2?'<div class="fb ok">صحيح! بنى الرومان آثارا في وليلي وطنجة.</div>':''}</div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ جيداً: متى احتل الرومان المغرب؟ وماذا سموا الشمال؟');
+ return `<div class="card"><h2>نفسّر: احتلال روما للمغرب</h2><div class="row">${temple}</div><p>بعد مقتل الملك بطليموس سنة 40 ميلادية، احتل الرومان المغرب، وسموا الجزء الشمالي منه موريطانيا الطنجية، وعاصمتها طنجة. وبنوا مدنا وطرقا ومعابد، مثل وليلي وطنجة.</p><p class="tip">🏛️ روما تحتل المغرب سنة 40 م</p></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('الأمازيغ لم يستسلموا أبداً. اقرأ كيف قاوموا.');
+ return `<div class="card"><h2>نفسّر: المقاومة الأمازيغية</h2><div class="row">${mountains}</div><p>لم يستسلم الأمازيغ للرومان، بل قاوموا الاحتلال في الجبال والصحاري. قاد المقاومة أبطال مثل إديمون، الذي ثار ضد الرومان بعد مقتل الملك بطليموس، واستمرت الثورات زمنا طويلا.</p><p class="tip">المقاومة الأمازيغية منعت الرومان من السيطرة على كل المغرب.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('انظر إلى الخريطة: أين توقف حكم الرومان؟');
+ return `<div class="card"><h2>نفسّر: حدود الاحتلال</h2><div class="row">${mapSVG(false)}</div><p>لم يستطع الرومان احتلال المغرب كله، فاقتصر حكمهم على الشمال والسهول الساحلية، وبنوا أسوارا وحصونا لحماية مناطقهم. أما الجنوب والجبال فبقيت حرة تحت حكم القبائل الأمازيغية.</p><p class="tip">🗺️ الشمال محتل · الجنوب والجبال حرة</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.full}</p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.ch.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: المقاومة الأمازيغية منعت الرومان من السيطرة على كل المغرب.</p></div>`},
+...Array.from({length:3},(_,n)=>()=>quizPair(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=8;k<11;k++)sc+=(S[k]?.q0||0)+(S[k]?.q1||0);st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل التاريخ.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المقاومة الأمازيغية منعت الرومان من السيطرة على كل المغرب.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستنتاج والتقويم */
+const R=[
+ {pre:'احتل الرومان المغرب سنة 40 ميلادية، وسموا الجزء الشمالي منه ',post:'.',ch:['موريطانيا الطنجية','مملكة سبأ','إمبراطورية فارس'],a:'موريطانيا الطنجية',full:'احتل الرومان المغرب سنة 40 ميلادية، وسموا الجزء الشمالي منه <b>موريطانيا الطنجية</b>.',h:'تذكّر: سمّى الرومان الجزء الشمالي من المغرب موريطانيا الطنجية، وعاصمتها طنجة.'},
+ {pre:'لم يستطع الرومان احتلال المغرب كله، فبقي الجنوب والجبال ',post:'.',ch:['حرة تحت حكم القبائل الأمازيغية','محتلة','خالية من السكان'],a:'حرة تحت حكم القبائل الأمازيغية',full:'لم يستطع الرومان احتلال المغرب كله، فبقي الجنوب والجبال <b>حرة تحت حكم القبائل الأمازيغية</b>.',h:'تذكّر: الجنوب والجبال بقيت حرة تحت حكم القبائل الأمازيغية.'}
+];
+const Q=[
+ {q:'متى احتل الرومان المغرب؟',o:['سنة 1912 ميلادية','سنة 1666 ميلادية','سنة 40 ميلادية','سنة 789 ميلادية'],a:2,why:'بعد مقتل الملك بطليموس سنة 40 ميلادية، احتل الرومان المغرب.',h:'تذكّر: احتل الرومان المغرب بعد مقتل الملك بطليموس سنة 40 ميلادية.'},
+ {q:'ما اسم الجزء الشمالي الذي حكمه الرومان؟',o:['مملكة موريطانيا','مملكة سبأ','موريطانيا الطنجية','إمبراطورية فارس'],a:2,why:'سمّى الرومان الجزء الشمالي من المغرب موريطانيا الطنجية، وعاصمتها طنجة.',h:'تذكّر: سمّى الرومان الجزء الشمالي من المغرب موريطانيا الطنجية.'},
+ {q:'من قاد المقاومة الأمازيغية ضد الرومان؟',o:['الإسكندر','إديمون','يوبا الثاني','بوكوس'],a:1,why:'قاد إديمون المقاومة الأمازيغية، وثار ضد الرومان بعد مقتل الملك بطليموس.',h:'ثار بعد مقتل الملك بطليموس.'},
+ {q:'ما عاصمة موريطانيا الطنجية؟',o:['طنجة','مراكش','فاس','الدار البيضاء'],a:0,why:'عاصمة موريطانيا الطنجية هي طنجة.',h:'مدينة ساحلية في أقصى الشمال.'},
+ {q:'لماذا لم يحتل الرومان المغرب كله؟',o:['لأن المغرب كان خاليا','لأنهم لم يعرفوا الطريق','بسبب المقاومة الأمازيغية في الجبال والجنوب','لأنهم فضلوا البقاء في روما'],a:2,why:'قاومت القبائل الأمازيغية في الجبال والجنوب، فلم يستطع الرومان احتلال المغرب كله.',h:'القبائل الأمازيغية دافعت عن أرضها بقوة.'},
+ {q:'من المدن التي بنى فيها الرومان آثارا في المغرب؟',o:['أكادير والعيون','وليلي وطنجة','وجدة والناظور','فاس ومكناس'],a:1,why:'بنى الرومان مدنا وطرقا ومعابد، مثل وليلي وطنجة.',h:'وليلي مدينة أثرية مشهورة قرب مكناس.'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();hooks[i]&&hooks[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==4||i==5||i==6||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! هكذا فعل الأمازيغ: قاوموا ودافعوا عن أرضهم. هيا نستكشف.')}else say('جواب صحيح! هل من جواب آخر؟')}
+ else{s.w.push(k);render();say('فكّر مرة أخرى: ماذا يفعل الشجعان حين يأتي جيش يحتل بلادهم؟',false)}}
+
+/* 1: الخريطة */
+function mapClick(p){const s=st();s[p]=1;render();if(s.n&&s.s){s.done=1;nav();say('أحسنت! اكتشفت حدود الاحتلال. هيا نتعرف على الأبطال.')}}
+
+/* 2: البطل */
+function hero(k,ok){const s=st();
+ if(ok){s.d=1;s.done=1;render();nav();say('صحيح! إديمون بطل المقاومة الأمازيغية.')}
+ else{s.w.push(k);render();say('ليس هذا البطل. تلميح: ثار بعد مقتل الملك بطليموس.',false)}}
+
+/* 3: المدن */
+function city(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! وليلي وطنجة مدينتان بنى فيهما الرومان آثارا. هيا نفسّر ما اكتشفناه.')}}
+ else{s.w.push(k);render();say('ليست هذه المدينة. تلميح: وليلي مدينة أثرية مشهورة قرب مكناس.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا الخلاصة. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم (سؤالان في كل مرحلة) */
+function quizPair(p){const s=st();s.w=s.w||[[],[]];
+ const one=(qi)=>{const q=Q[2*p+qi],ok=s['q'+qi],w=s.w[qi];
+  return `<div class="qblock${ok?' done':''}"><p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${ok&&k==q.a?' ok':w.includes(k)?' no':''}" ${ok||w.includes(k)?'disabled':''} onclick="ans2(${qi},${k})">${o}</button>`).join('')}</div>${ok?`<div class="fb ok">صحيح! ${q.why}</div>`:s['fb'+qi]?`<div class="fb no">${s['fb'+qi]}</div>`:''}</div>`};
+ say(s.q0&&s.q1?'أحسنت يا بطل!':'فكّر جيداً ثم أجب.',!(s.q0||s.q1));
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${one(0)}${one(1)}</div>`}
+function ans2(qi,k){const q=Q[2*(i-8)+qi],s=st();
+ if(s['q'+qi])return;
+ if(k==q.a){s['q'+qi]=1;s['fb'+qi]=null;if(s.q0&&s.q1){s.done=1;say('أحسنت يا بطل! أجبت عن السؤالين.')}else say('صحيح! بقي سؤال واحد في هذه المرحلة.')}
+ else{s.w[qi].push(k);s['fb'+qi]='ليست هذه الإجابة. تلميح: '+q.h;say('حاول مرة أخرى، أنت قادر!',false)}
+ render()}
+
+render();
+</script>
+</body>
+</html>

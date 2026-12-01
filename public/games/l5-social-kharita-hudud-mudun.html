@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مميزات وطني: الخريطة، الحدود والمدن – المستوى الخامس ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.row figure{margin:0;flex:1 1 240px;text-align:center;font-size:16px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.pic,.st{width:100%;max-width:200px;height:auto;display:block;margin:auto}
+.st{max-width:340px}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4;display:flex;align-items:center;gap:12px}
+.rule .mini{width:110px;flex:none}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.zone{cursor:pointer}
+.zone rect,.zone circle{fill:transparent;stroke:#94a3b8;stroke-width:2;stroke-dasharray:5 4}
+.zone text{font-size:13px;font-weight:bold;fill:#475569}
+.zone.on rect,.zone.on circle{fill:#dcfce7;stroke:#16a34a;stroke-dasharray:none}
+.zone.on text{fill:#14532d}
+.city{display:inline-block;background:#eff6ff;border:3px solid #93c5fd;border-radius:14px;padding:6px 14px;margin:4px;font-weight:bold;color:#1e3a8a}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.rule .mini{width:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const S={},$=q=>document.querySelector(q);
+const names=['الوضعية المشكلة','الاستكشاف 1/3','الاستكشاف 2/3','الاستكشاف 3/3','التفسير 1/3','التفسير 2/3','التفسير 3/3','الاستنتاج','تقويم 1/3','تقويم 2/3','تقويم 3/3','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+
+/* رسومات */
+const land='M110 50L180 28L250 40L300 80L310 130L280 180L240 235L180 250L130 215L100 145L95 90Z';
+const mapPic=`<svg viewBox="0 0 360 300" class="st" role="img"><rect width="360" height="300" rx="14" fill="#dbeafe"/><path d="${land}" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/><text x="250" y="20" font-size="13" font-weight="bold" fill="#1e3a8a">البحر المتوسط</text><text x="10" y="150" font-size="13" font-weight="bold" fill="#1e3a8a" transform="rotate(-90 10 150)">المحيط الأطلسي</text><text x="316" y="150" font-size="13" font-weight="bold" fill="#7f1d1d" transform="rotate(90 316 150)">الجزائر</text><text x="150" y="290" font-size="13" font-weight="bold" fill="#7f1d1d">موريتانيا</text><circle cx="108" cy="50" r="6" fill="#f97316"/><text x="8" y="34" font-size="12" font-weight="bold" fill="#7c2d12">مضيق جبل طارق</text><text x="30" y="16" font-size="12" font-weight="bold" fill="#475569">إسبانيا</text><circle cx="205" cy="120" r="6" fill="#2563eb"/><text x="216" y="124" font-size="12" font-weight="bold" fill="#1e3a8a">الرباط</text><circle cx="180" cy="150" r="6" fill="#f97316"/><text x="150" y="172" font-size="12" font-weight="bold" fill="#7c2d12">الدار البيضاء</text></svg>`;
+const flag=`<svg viewBox="0 0 120 100" class="pic" role="img"><rect width="120" height="100" rx="10" fill="#f8fafc"/><rect x="30" y="14" width="66" height="44" rx="4" fill="#c1272d"/><path d="M63 24l4.6 9.4 10.4 1.2-7.7 6.9 2.1 10.2L63 46.8l-9.4 4.9 2.1-10.2-7.7-6.9 10.4-1.2z" fill="none" stroke="#006233" stroke-width="2.5" stroke-linejoin="round"/><rect x="26" y="14" width="5" height="76" rx="2" fill="#92400e"/></svg>`;
+const star=f=>`<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="${f?'#facc15':'#e2e8f0'}" stroke="${f?'#ca8a04':'#cbd5e1'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+/* مراحل الدرس */
+const scr=[
+// 0 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('أهلاً يا بطل! أنا بومة الاجتماعيات. تخيّل أنك تنظر إلى المغرب من السماء، ما شكله وأين يقع؟');
+ const o=[['المغرب يقع في أقصى شمال غرب إفريقيا',1],['المغرب يطل على البحر المتوسط شمالا والمحيط الأطلسي غربا',1],['عاصمة المغرب هي الدار البيضاء',0],['المغرب يقع في شرق آسيا',0]];
+ return `<div class="card"><h1>مميزات وطني: الخريطة، الحدود والمدن</h1><p>أتعرّف خريطة المغرب وحدوده ومدنه الكبرى.</p><div class="row"><figure>${mapPic}<figcaption>خريطة مبسطة للمغرب</figcaption></figure></div><h2>الوضعية المشكلة</h2><p>تخيّل أنك تنظر إلى المغرب من السماء، ما شكله وأين يقع؟ اضغط على كل ملاحظة صحيحة.</p><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="obs(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 1 الاستكشاف: مطابقة الاتجاهات
+()=>{const s=st();s.m=s.m||[0,0,0,0];s.si=s.si??null;say('اضغط على جهة، ثم على ما يحدّ المغرب من تلك الجهة.');
+ const nb=[1,2,0,3];
+ return `<div class="card"><h2>نستكشف: حدود المغرب في الاتجاهات الأربع</h2><p>طابق كل جهة بما يحدّ المغرب منها.</p><div class="grid3"><button class="pc${s.m[0]?' ok':''}${s.si===0?' sel':''}" ${s.m[0]?'disabled':''} onclick="pI(0)">الشمال</button><button class="pc${s.m[1]?' ok':''}${s.si===1?' sel':''}" ${s.m[1]?'disabled':''} onclick="pI(1)">الغرب</button><button class="pc${s.m[2]?' ok':''}${s.si===2?' sel':''}" ${s.m[2]?'disabled':''} onclick="pI(2)">الشرق</button><button class="pc${s.m[3]?' ok':''}${s.si===3?' sel':''}" ${s.m[3]?'disabled':''} onclick="pI(3)">الجنوب</button></div><div class="opts">${nb.map(d=>`<button class="opt${s.m[d]?' ok':''}" ${s.m[d]?'disabled':''} onclick="pW(${d})">${NB[d]}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}</div>`},
+// 2 الاستكشاف: مدن المغرب
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('ماذا تعرف عن مدن المغرب الكبرى؟ اضغط على كل عبارة صحيحة.');
+ const o=[['الدار البيضاء هي العاصمة الاقتصادية للمغرب',1],['الرباط هي العاصمة الإدارية للمغرب',1],['فاس ومراكش مدينتان تاريخيتان',1],['طنجة في الشمال',1],['أكادير في الصحراء',0],['العيون في الشمال',0]];
+ return `<div class="card"><h2>نستكشف: مدن المغرب الكبرى</h2><p>اضغط على كل عبارة صحيحة عن مدن المغرب.</p><div class="row"><span class="city">الدار البيضاء</span><span class="city">الرباط</span><span class="city">فاس</span><span class="city">مراكش</span><span class="city">طنجة</span><span class="city">أكادير</span><span class="city">العيون</span></div><div class="opts">${o.map((x,k)=>`<button class="opt${s.f.includes(k)?' ok':s.w.includes(k)?' no':''}" ${s.f.includes(k)||s.w.includes(k)?'disabled':''} onclick="cities(${k},${x[1]})">${x[0]}</button>`).join('')}</div></div>`},
+// 3 الاستكشاف: الخريطة التفاعلية
+()=>{const s=st();s.n=s.n||0;s.found=s.found||{};const t=TARGETS[s.n];
+ say(s.n==5?'أحسنت! عرفت كل حدود المغرب على الخريطة.':'اضغط على: '+t.label+' في الخريطة.');
+ return `<div class="card"><h2>نستكشف: أين يقع كل شيء على الخريطة؟</h2><p>${s.n==5?'أحسنت! وجدت كل الحدود على الخريطة.':'اضغط على <b>'+t.label+'</b> في الخريطة.'}</p><svg viewBox="0 0 360 300" class="st" role="img"><rect width="360" height="300" rx="14" fill="#dbeafe"/><path d="${land}" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/>${ZONES.map(z=>`<g class="zone${s.found[z.k]?' on':''}" onclick="mapPick('${z.k}')">${z.shape}<text x="${z.tx}" y="${z.ty}"${z.rot?` transform="rotate(${z.rot} ${z.tx} ${z.ty})"`:''}>${z.label}</text></g>`).join('')}<circle cx="205" cy="120" r="6" fill="#2563eb"/><text x="216" y="124" font-size="12" font-weight="bold" fill="#1e3a8a">الرباط</text><circle cx="180" cy="150" r="6" fill="#f97316"/><text x="150" y="172" font-size="12" font-weight="bold" fill="#7c2d12">الدار البيضاء</text></svg><div class="msg">${s.msg||'ابدأ بالبحر المتوسط في الشمال.'}</div><div class="chips">${TARGETS.map(x=>`<span class="chip${s.found[x.k]?' on':''}">${x.label}</span>`).join('')}</div></div>`},
+// 4 التفسير 1
+()=>{st().done=1;say('اقرأ جيداً: أين يقع المغرب وما عاصمته وأكبر مدنه؟');
+ return `<div class="card"><h2>نفسّر: خريطة المغرب</h2><div class="row"><figure>${mapPic}<figcaption>المغرب في شمال غرب إفريقيا</figcaption></figure></div><p>يقع المغرب في أقصى شمال غرب إفريقيا، ويطل على البحر المتوسط شمالا والمحيط الأطلسي غربا. ومساحته نحو 710 آلاف كيلومتر مربع، وعاصمته الرباط، وأكبر مدنه الدار البيضاء.</p></div>`},
+// 5 التفسير 2
+()=>{st().done=1;say('تخيّل أنك تسافر حول المغرب، ما الدول والبحار التي تلقاها؟');
+ return `<div class="card"><h2>نفسّر: حدود المغرب</h2><div class="row"><figure>${mapPic}<figcaption>متوسط · أطلسي · الجزائر · موريتانيا</figcaption></figure></div><p>يحد المغرب من الشمال البحر المتوسط، ومن الغرب المحيط الأطلسي، ومن الشرق الجزائر، ومن الجنوب موريتانيا. ويفصله عن إسبانيا مضيق جبل طارق، وهو ممر بحري ضيق.</p><p class="tip">مضيق جبل طارق يفصل المغرب عن أوروبا بمسافة قصيرة.</p></div>`},
+// 6 التفسير 3
+()=>{st().done=1;say('ماذا تجد في كل مدينة من مدن المغرب الكبرى؟ اقرأ ولاحظ.');
+ return `<div class="card"><h2>نفسّر: مدن المغرب</h2><div class="row"><span class="city">الدار البيضاء</span><span class="city">الرباط</span><span class="city">فاس</span><span class="city">مراكش</span><span class="city">طنجة</span><span class="city">أكادير</span><span class="city">العيون</span></div><p>من مدن المغرب الكبرى: الدار البيضاء العاصمة الاقتصادية، والرباط العاصمة الإدارية، وفاس ومراكش المدينتان التاريخيتان، وطنجة في الشمال، وأكادير في الجنوب، والعيون في الصحراء.</p></div>`},
+// 7 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0,0,0];say('أكمل الجمل باختيار الكلمة المناسبة.');
+ return `<div class="card"><h2>نستنتج</h2>${R.map((r,k)=>s.r[k]?`<div class="rule ok"><p>${r.pre}<b>${r.a}</b>${r.post}</p></div>`:`<div class="rule"><p>${r.pre}<span class="blank">؟؟؟</span>${r.post}</p><div class="row">${r.opts.map(w=>`<button class="opt" onclick="rl(${k},'${w}')">${w}</button>`).join('')}</div></div>`).join('')}<p class="tip">تذكّر: المغرب في أقصى شمال غرب إفريقيا، وعاصمته الرباط وأكبر مدنه الدار البيضاء.</p></div>`},
+...[8,9,10].map(n=>()=>quizStage(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=0;k<6;k++)sc+=QS[k].sc||0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل خريطة المغرب.':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return `<div class="card c"><h1>النتيجة النهائية</h1><div class="row">${[...Array(6)].map((_,k)=>star(k<sc)).join('')}</div><p class="score">${sc} / 6</p><p>${m}</p><p class="tip">المغرب في أقصى شمال غرب إفريقيا، يحدّه البحر المتوسط والمحيط الأطلسي والجزائر وموريتانيا، وعاصمته الرباط وأكبر مدنه الدار البيضاء.</p><button class="big" onclick="reset()">العب من جديد</button></div>`}
+];
+
+/* بيانات الاستكشاف والاستنتاج والتقويم */
+const NB=['البحر المتوسط','المحيط الأطلسي','الجزائر','موريتانيا'];
+const TARGETS=[
+ {k:'med',label:'البحر المتوسط'},
+ {k:'atl',label:'المحيط الأطلسي'},
+ {k:'alg',label:'الجزائر'},
+ {k:'mau',label:'موريتانيا'},
+ {k:'strait',label:'مضيق جبل طارق'}
+];
+const ZONES=[
+ {k:'med',label:'البحر المتوسط',shape:'<rect x="140" y="2" width="218" height="24" rx="6"/>',tx:250,ty:20},
+ {k:'atl',label:'المحيط الأطلسي',shape:'<rect x="2" y="100" width="72" height="130" rx="6"/>',tx:14,ty:165,rot:-90},
+ {k:'alg',label:'الجزائر',shape:'<rect x="314" y="90" width="44" height="110" rx="6"/>',tx:336,ty:145,rot:90},
+ {k:'mau',label:'موريتانيا',shape:'<rect x="110" y="272" width="180" height="26" rx="6"/>',tx:150,ty:290},
+ {k:'strait',label:'مضيق جبل طارق',shape:'<circle cx="108" cy="50" r="14"/>',tx:8,ty:34}
+];
+const R=[
+ {pre:'يقع المغرب في ',a:'أقصى شمال غرب إفريقيا',post:'.',opts:['أقصى شمال غرب إفريقيا','شرق آسيا'],h:'يقع المغرب في أقصى شمال غرب إفريقيا.'},
+ {pre:'يحد المغرب من الشرق دولة ',a:'الجزائر',post:'.',opts:['الجزائر','مصر'],h:'الجزائر تحد المغرب من الشرق.'},
+ {pre:'عاصمة المغرب هي ',a:'الرباط',post:'.',opts:['الرباط','الدار البيضاء'],h:'عاصمة المغرب هي الرباط.'},
+ {pre:'أكبر مدن المغرب ',a:'الدار البيضاء',post:'.',opts:['الدار البيضاء','فاس'],h:'أكبر مدن المغرب الدار البيضاء.'}
+];
+const Q=[
+ {q:'أين يقع المغرب؟',o:['في شمال أمريكا','في شرق آسيا','في جنوب أوروبا','في أقصى شمال غرب إفريقيا'],a:3,why:'يقع المغرب في أقصى شمال غرب إفريقيا.',h:'المغرب في أقصى شمال غرب إفريقيا.'},
+ {q:'ما عاصمة المغرب؟',o:['الدار البيضاء','الرباط','فاس','مراكش'],a:1,why:'عاصمة المغرب هي الرباط.',h:'عاصمة المغرب هي الرباط.'},
+ {q:'ما أكبر مدن المغرب؟',o:['الناظور','وجدة','العيون','الدار البيضاء'],a:3,why:'أكبر مدن المغرب الدار البيضاء، وهي العاصمة الاقتصادية للمغرب.',h:'هي العاصمة الاقتصادية للمغرب.'},
+ {q:'ما الدولة التي تحد المغرب من الشرق؟',o:['مصر','ليبيا','الجزائر','تونس'],a:2,why:'الجزائر تحد المغرب من الشرق.',h:'دولة عربية جارة في الشرق.'},
+ {q:'ما المضيق الذي يفصل المغرب عن إسبانيا؟',o:['مضيق هرمز','مضيق باب المندب','مضيق جبل طارق','مضيق البوسفور'],a:2,why:'مضيق جبل طارق يفصل المغرب عن إسبانيا.',h:'ممر بحري ضيق بين المغرب وإسبانيا.'},
+ {q:'ما الدولة التي تحد المغرب من الجنوب؟',o:['النيجر','موريتانيا','مالي','السنغال'],a:1,why:'موريتانيا تحد المغرب من الجنوب.',h:'دولة عربية في جنوب المغرب.'}
+];
+const QS=[{},{},{},{},{},{}];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i>=4&&i<=6)||i==11?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];for(let k=0;k<6;k++)QS[k]={};go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];if(i>=8&&i<=10){const a=2*(i-8);QS[a]={};QS[a+1]={}}render()};
+
+/* 0: الوضعية */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت أين يقع المغرب وما يطل عليه. هيا نستكشف.')}else say('ملاحظة صحيحة! هل من ملاحظة أخرى؟')}
+ else{s.w.push(k);render();say('انظر مرة أخرى: هل هذا صحيح؟',false)}}
+
+/* 1: مطابقة الاتجاهات */
+function pI(k){const s=st();s.si=k;s.fb=null;render();say('اختر ما يحدّ المغرب من هذه الجهة.')}
+function pW(d){const s=st();
+ if(s.si==null){say('اضغط أولاً على جهة.',false);return}
+ if(d==s.si){s.m[d]=1;s.si=null;s.fb=null;if(s.m.every(x=>x)){s.done=1;render();nav();say('أحسنت! طابقت كل جهة بما يحدّ المغرب منها.')}else render()}
+ else{s.fb={ok:0,t:'ليس هذا ما يحدّ المغرب من هذه الجهة. فكّر مرة أخرى.'};render();say('ليس هذا. حاول مرة أخرى.',false)}}
+
+/* 2: مدن المغرب */
+function cities(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==4){s.done=1;nav();say('رائع! عرفت مدن المغرب الكبرى كلها. هيا نضعها على الخريطة.')}else say('عبارة صحيحة! هل من عبارة أخرى؟')}
+ else{s.w.push(k);render();say('هل هذه العبارة صحيحة عن مدن المغرب؟',false)}}
+
+/* 3: الخريطة التفاعلية */
+function mapPick(k){const s=st(),t=TARGETS[s.n];if(!t)return;
+ if(k===t.k){s.found[k]=1;s.n++;s.msg='صحيح! هذا هو '+t.label+'.';if(s.n==5){s.done=1;s.msg='أحسنت! وجدت كل الحدود على الخريطة.';render();nav();say('أحسنت! عرفت كل حدود المغرب على الخريطة. هيا نفسّر.')}else{s.msg='صحيح! هذا هو '+t.label+'. الآن اضغط على '+TARGETS[s.n].label+'.';render()}}
+ else{s.msg='ليس هذا المكان. ابحث عن '+t.label+'.';render();say('ليس هذا المكان. ابحث جيداً.',false)}}
+
+/* 7: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==R[k].a){s.r[k]=1;render();if(s.r.every(x=>x)){s.done=1;nav();say('أحسنت! استنتجنا خلاصة الدرس. هيا نختبر أنفسنا.')}else say('صحيح! أكمل الجمل الباقية.')}
+ else say(R[k].h,false)}
+
+/* 8-10: التقويم */
+function qBlock(qi){const q=Q[qi],s=QS[qi];s.w=s.w||[];
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ return `<p><b>${q.q}</b></p><div class="opts">${q.o.map((o,k)=>`<button class="opt${cl(k)}" ${dis(k)} onclick="ans(${qi},${k})">${o}</button>`).join('')}</div>${s.fb?`<div class="fb ${s.fb.ok?'ok':'no'}">${s.fb.t}</div>`:''}`}
+function quizStage(n){const a=2*(n-8),b=a+1;const s=st();
+ say(QS[a].d?'أحسنت يا بطل!':QS[a].bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(QS[a].bad&&!QS[a].d));
+ if(QS[a].d&&QS[b].d)st().done=1;
+ return `<div class="card"><h2>التطبيق والتقويم</h2>${qBlock(a)}${qBlock(b)}</div>`}
+function ans(qi,k){const q=Q[qi],s=QS[qi];if(s.d)return;
+ if(k==q.a){s.d=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! '+q.why}}
+ else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. تلميح: '+q.h}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
