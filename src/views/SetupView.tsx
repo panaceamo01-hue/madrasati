@@ -95,7 +95,7 @@ export function SetupView({ onDone }: Props) {
   return (
     <div className="setup-page">
       <div className="page-head">
-        <h1>🎒 أهلًا بك في مدرستي</h1>
+        <h1><img src="/icon-192.png" alt="" className="inline-brand-img" /> أهلًا بك في مدرستي</h1>
         <p>لنجهّز التطبيق لأبنائك في دقيقة واحدة.</p>
       </div>
 

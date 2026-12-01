@@ -98,7 +98,7 @@ function CertificateSheet({
     <div className="certificate-page">
       <div className="certificate-sheet">
         <div className="certificate-inner">
-          <p className="certificate-brand">🎒 مدرستي · تعلّم والعب</p>
+          <p className="certificate-brand"><img src="/icon-192.png" alt="" className="inline-brand-img" /> مدرستي · تعلّم والعب</p>
           <span className="certificate-medal" aria-hidden="true">
             🏅
           </span>

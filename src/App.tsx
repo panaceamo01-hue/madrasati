@@ -188,7 +188,7 @@ export function App() {
           <div className="container topbar-inner">
             <a className="brand" href="#/teacher">
               <span className="brand-mark" aria-hidden="true">
-                🎒
+                <img src="/icon-192.png" alt="" />
               </span>
               <span className="brand-text">
                 مدرستي
@@ -230,7 +230,7 @@ export function App() {
         <div className="container topbar-inner">
           <a className="brand" href="#/">
             <span className="brand-mark" aria-hidden="true">
-              🎒
+              <img src="/icon-192.png" alt="" />
             </span>
             <span className="brand-text">
               مدرستي

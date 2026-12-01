@@ -30,7 +30,7 @@ export function RoleView({ onChoose }: { onChoose: (role: UserRole) => void }) {
   return (
     <div className="license-page">
       <div className="license-hero" aria-hidden="true">
-        🎒
+        <img src="/icon-192.png" alt="" />
       </div>
       <div className="page-head license-head">
         <div className="page-title">
