@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنشطة السكان في قريتنا / باديتنا – المستوى الرابع ابتدائي</title>
+<style>
+:root{--b:#2563eb;--o:#f97316;--g:#16a34a;--r:#dc2626;--bg:#fff7e6;--ink:#1e293b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI","Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.7}
+#app{max-width:780px;margin:0 auto;padding:0 10px 10px;min-height:100vh;display:flex;flex-direction:column;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:#e2e8f0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .4s}
+#lab{font-size:14px;white-space:nowrap;font-weight:bold;color:#475569}
+.mascot{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mascot svg{width:66px;height:66px;flex:none}
+.bubble{background:#fff;border:3px solid var(--b);border-radius:18px;padding:6px 14px;flex:1;font-weight:bold;font-size:16px;line-height:1.5}
+main{flex:1}
+.card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 5px 0 #f1d9a8}
+.c{text-align:center}
+h1,h2,h3{margin:.2em 0;color:var(--b)}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;color:#7c3aed}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--b);color:#fff;font-weight:bold;box-shadow:0 4px 0 #1e40af}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #1e40af}
+button:disabled{background:#cbd5e1;color:#64748b;box-shadow:0 4px 0 #94a3b8;cursor:not-allowed}
+button:focus-visible{outline:4px solid #fbbf24;outline-offset:2px}
+.big{font-size:22px;padding:12px 28px;background:var(--g);box-shadow:0 4px 0 #166534;margin-top:8px}
+.nav{display:flex;gap:8px;padding:6px 0}
+.nav button{flex:1;min-width:0;padding:10px 6px;font-size:16px}
+#home{background:#7c3aed;box-shadow:0 4px 0 #5b21b6}
+#retry{background:#f59e0b;box-shadow:0 4px 0 #b45309}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;margin:8px 0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.opt{background:#fff;color:var(--ink);border:3px solid #cbd5e1;box-shadow:none;text-align:right}
+.pc{padding:4px;background:#fff;border:4px solid #cbd5e1;box-shadow:none;width:100%}
+.pc.sel{border-color:var(--b);background:#dbeafe}
+.opt.ok,.pc.ok,.chip.on{border-color:var(--g);background:#dcfce7;color:#14532d}
+.opt.no,.pc.no{border-color:var(--r);background:#fee2e2;color:#7f1d1d}
+.msg{background:#eff6ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:bold;min-height:3.4em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:2px 14px;border-radius:20px;border:3px solid #cbd5e1;background:#fff;font-size:15px;font-weight:bold}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0}
+.exp figure,.exp div{margin:0;text-align:center;font-size:16px}
+.b{color:var(--b)}.o{color:var(--o)}.r{color:var(--r)}
+.rule{border:3px dashed #cbd5e1;border-radius:16px;padding:8px 12px;margin:10px 0}
+.rule.ok{border:3px solid var(--g);background:#f0fdf4}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--o);text-align:center;color:var(--o)}
+.tip{background:#fef9c3;border-radius:12px;padding:8px 12px;font-weight:bold}
+.fb{padding:10px 14px;border-radius:12px;margin-top:10px;font-weight:bold}
+.fb.ok{background:#dcfce7;border:2px solid var(--g)}
+.fb.no{background:#fee2e2;border:2px solid var(--r)}
+.cap{text-align:center;font-weight:bold;min-height:1.7em;color:var(--g)}
+.score{font-size:34px;font-weight:bold;color:var(--o);margin:0}
+.emoji-big{font-size:64px;line-height:1}
+.vis{font-size:17px;background:#eff6ff;border-radius:12px;padding:6px 10px;margin-top:6px}
+.sortcard{border:3px solid #cbd5e1;border-radius:16px;padding:10px;margin:10px 0;background:#fff}
+.sortcard.done{border-color:var(--g);background:#f0fdf4}
+.sortcard .two{display:flex;gap:8px;margin-top:8px}
+.sortcard .two button{flex:1;padding:8px 6px;font-size:16px}
+.sortcard .tag{font-weight:bold;color:var(--g)}
+.tl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.tl .stepn{width:34px;height:34px;border-radius:50%;background:#e2e8f0;color:#475569;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.tl .stepn.on{background:var(--g);color:#fff}
+@media(max-width:480px){body{font-size:17px}h1{font-size:26px}.grid3{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><div class="bar"><i id="bar"></i></div><span id="lab"></span></div>
+ <div class="mascot">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+   <ellipse cx="50" cy="60" rx="36" ry="34" fill="#38bdf8"/><ellipse cx="50" cy="72" rx="22" ry="18" fill="#e0f2fe"/>
+   <circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="64" cy="50" r="10" fill="#fff"/>
+   <circle cx="37" cy="51" r="5" fill="#1e293b"/><circle cx="63" cy="51" r="5" fill="#1e293b"/>
+   <path d="M45 58h10l-5 8z" fill="#f97316"/>
+   <path id="mouth" d="M40 72q10 8 20 0" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+   <path d="M16 22L50 8l34 14-34 14z" fill="#1e3a8a"/><path d="M82 24v16" stroke="#facc15" stroke-width="3"/>
+  </svg>
+  <div class="bubble" id="say"></div>
+ </div>
+</header>
+<main id="stage"></main>
+<nav class="nav">
+ <button id="prev">السابق</button><button id="retry">إعادة المحاولة</button><button id="home">الرئيسية</button><button id="next">التالي</button>
+</nav>
+</div>
+<script>
+const CFG={"title":"أنشطة السكان في قريتنا / باديتنا","emoji":"🌾","objective":"أتعرف أنشطة سكان القرية والبادية، وأربط كل نشاط بوسطه الطبيعي.","teach":[{"title":"الفلاحة نشاط القرية الأول","body":"الفلاحة هي النشاط الرئيسي في القرية والبادية: يزرع الفلاحون القمح والشعير والذرة والخضر والفواكه، ويسقون أراضيهم من العيون والأودية والآبار. ويعتمدون على المطر في المناطق البورية، وعلى السقي في المناطق المسقية.","visual":"🌾 قمح وشعير · 🥕 خضر · 🍎 فواكه · 💧 سقي","tip":""},{"title":"تربية المواشي والأنشطة الأخرى","body":"يربي سكان البادية الأغنام والماعز والأبقار والدجاج، ويستفيدون منها في الحليب واللحم والصوف والبيض. كما يمارسون أنشطة أخرى: تربية النحل لإنتاج العسل، والحرف التقليدية مثل النسيج والفخار، والتجارة في السوق الأسبوعي.","visual":"🐑 أغنام · 🐄 أبقار · 🐝 نحل وعسل · 🏺 فخار ونسيج","tip":"الصوف من الأغنام يصنع منه الجلباب والزربية، والحليب يصنع منه الجبن والزبدة."},{"title":"الأنشطة والوسط الطبيعي","body":"ترتبط أنشطة السكان بوسطهم الطبيعي: ففي السهول الخصبة تنتشر الفلاحة، وفي الجبال والمراعي تنتشر تربية المواشي، وقرب الأودية والعيون تنتشر زراعة الخضر، وفي الغابات يشتغل بعض السكان في جمع الحطب وتربية النحل. فالطبيعة تحدد نشاط الإنسان.","visual":"🌱 سهل = فلاحة · ⛰️ جبل = رعي · 💧 واد = خضر","tip":""}],"q":[{"q":"ما النشاط الرئيسي لسكان القرية والبادية؟","o":["صيد الأسماك في المحيط","تعدين الذهب","صناعة الطائرات","الفلاحة"],"a":3,"h":null},{"q":"ماذا يربي سكان البادية؟","o":["الأغنام والماعز والأبقار","الدلافين","الفيلة والزرافات","الأسود والنمور"],"a":0,"h":null},{"q":"ماذا يستفيد الفلاح من الأغنام؟","o":["البيض فقط","الحليب والصوف واللحم","العسل فقط","الخشب فقط"],"a":1,"h":"ثلاث فوائد: شراب ولباس وطعام."},{"q":"أين يمارس سكان القرية التجارة؟","o":["في الميناء الكبير","في المطار","في السوق الأسبوعي","في الجامعة"],"a":2,"h":null},{"q":"لماذا تنتشر تربية المواشي في الجبال؟","o":["لأن الجبال فيها مراعٍ كثيرة","لأن الجبال بلا سكان","لأن الجبال بلا ماء","لأن الجبال فيها مصانع"],"a":0,"h":null},{"q":"أي نشاط يرتبط بالغابة؟","o":["تربية النحل وجمع الحطب","صناعة السيارات","زراعة القمح في السهل","صيد السمك في البحر"],"a":0,"h":"النحل يحب أزهار الغابة."}],"obs":{"intro":"هذه أنشطة سكان البادية. اضغط على كل ملاحظة صحيحة.","items":[["الفلاحة هي النشاط الرئيسي في القرية",1],["يربي سكان البادية الأغنام والماعز والأبقار",1],["سكان القرية يصنعون الطائرات",0],["يمارس سكان القرية التجارة في المطار",0]]},"explore":{"kind":"pair","say":"طابق كل نشاط بوسطه الطبيعي.","intro":"اضغط على نشاط، ثم اضغط على الوسط الطبيعي المناسب له.","startMsg":"اضغط على نشاط أولاً.","wrongMsg":"ليس هذا هو الوسط المناسب لهذا النشاط. فكّر في الطبيعة.","left":["زراعة القمح والشعير","تربية المواشي","زراعة الخضر","تربية النحل وجمع الحطب"],"right":["قرب الأودية والعيون","في الغابة","في السهول الخصبة","في الجبال والمراعي"],"ans":[2,3,0,1]},"rules":[{"pre":"ترتبط أنشطة السكان","opts":["بوسطهم الطبيعي","بلون ملابسهم"],"a":"بوسطهم الطبيعي","post":"فالطبيعة تحدد نشاط الإنسان.","hint":"السهل للفلاحة، والجبل للرعي."},{"pre":"من الأغنام يستفيد الفلاح","opts":["الحليب والصوف واللحم","العسل فقط"],"a":"الحليب والصوف واللحم","post":"ومن الحليب يصنع الجبن والزبدة.","hint":"ثلاث فوائد: شراب ولباس وطعام."}],"ruleTip":"تذكّر: السهل للفلاحة، والجبل للرعي، والوادي للخضر، والغابة للنحل والحطب.","tip":"الصوف من الأغنام يصنع منه الجلباب والزربية، والحليب يصنع منه الجبن والزبدة."};
+const S={},$=q=>document.querySelector(q);
+const names=['الرئيسية','الوضعية المشكلة','الاستكشاف','التفسير','الاستنتاج','تقويم 1/6','تقويم 2/6','تقويم 3/6','تقويم 4/6','تقويم 5/6','تقويم 6/6','النتيجة'];
+let i=0;
+const st=()=>S[i]||(S[i]={});
+const say=(t,ok)=>{$('#say').textContent=t;$('#mouth').setAttribute('d',ok===false?'M40 78q10-8 20 0':'M40 72q10 8 20 0')};
+const star=f=>'<svg viewBox="0 0 40 40" width="46" height="46"><path d="M20 3l5.2 11.4 12.3 1.4-9.2 8.4 2.6 12.2L20 30.2 9.1 36.4l2.6-12.2-9.2-8.4 12.3-1.4z" fill="'+(f?'#facc15':'#e2e8f0')+'" stroke="'+(f?'#ca8a04':'#cbd5e1')+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const scr=[
+// 0 الرئيسية
+()=>{st().done=1;say('أهلاً يا بطل! أنا بومة الاجتماعيات. هيا نكتشف درس «'+CFG.title+'» معاً!');
+ return '<div class="card c"><div class="emoji-big">'+CFG.emoji+'</div><h1>'+esc(CFG.title)+'</h1><p>'+esc(CFG.objective)+'</p><p>سنلاحظ ونجرّب ونكتشف، ثم نختبر أنفسنا في التقويم.</p><button class="big" onclick="go(1)">ابدأ اللعب</button></div>'},
+// 1 الوضعية المشكلة
+()=>{const s=st();s.f=s.f||[];s.w=s.w||[];say('اقرأ كل ملاحظة، واضغط على الملاحظات الصحيحة فقط.');
+ return '<div class="card"><h2>الوضعية المشكلة</h2><p>'+esc(CFG.obs.intro)+'</p><div class="opts">'+CFG.obs.items.map((x,k)=>'<button class="opt'+(s.f.includes(k)?' ok':s.w.includes(k)?' no':'')+'" '+(s.f.includes(k)||s.w.includes(k)?'disabled':'')+' onclick="obs('+k+','+x[1]+')">'+esc(x[0])+'</button>').join('')+'</div></div>'},
+// 2 الاستكشاف
+()=>{const s=st(),e=CFG.explore;say(e.say);
+ if(e.kind=='order'){s.next=s.next||0;s.ok=s.ok||[];
+  return '<div class="card"><h2>نستكشف</h2><p>'+esc(e.intro)+'</p><div class="tl">'+e.items.map((_,k)=>'<span class="stepn'+(s.ok.includes(k)?' on':'')+'">'+(k+1)+'</span>').join('')+'</div><div class="opts">'+e.display.map(k=>'<button class="opt'+(s.ok.includes(k)?' ok':'')+'" '+(s.ok.includes(k)?'disabled':'')+' onclick="ord('+k+')">'+esc(e.items[k].t)+(e.items[k].y?' ('+e.items[k].y+')':'')+'</button>').join('')+'</div><div class="msg" id="emsg">'+esc(e.startMsg)+'</div></div>'}
+ if(e.kind=='sort2'){s.done2=s.done2||{};
+  return '<div class="card"><h2>نستكشف</h2><p>'+esc(e.intro)+'</p>'+e.items.map((it,k)=>'<div class="sortcard'+(s.done2[k]!==undefined?' done':'')+'"><b>'+esc(it.t)+'</b>'+(s.done2[k]!==undefined?'<div class="tag">✓ '+esc(e.groups[s.done2[k]])+'</div>':'<div class="two"><button onclick="srt('+k+',0)">'+esc(e.groups[0])+'</button><button onclick="srt('+k+',1)">'+esc(e.groups[1])+'</button></div>')+'</div>').join('')+'<div class="msg">'+esc(e.startMsg)+'</div></div>'}
+ // pair
+ s.m=s.m||{};s.si=(s.si===undefined?null:s.si);
+ return '<div class="card"><h2>نستكشف</h2><p>'+esc(e.intro)+'</p><div class="grid3">'+e.left.map((t,k)=>'<div><button class="pc'+(s.m[k]?' ok':'')+(s.si===k?' sel':'')+'" '+(s.m[k]?'disabled':'')+' onclick="pI('+k+')">'+esc(t)+'</button><div class="cap">'+(s.m[k]?esc(e.right[e.ans[k]]):'؟')+'</div></div>').join('')+'</div><div class="opts">'+e.right.map((w,k)=>'<button class="opt'+(Object.keys(s.m).some(mk=>e.ans[mk]==k)?' ok':'')+'" '+(Object.keys(s.m).some(mk=>e.ans[mk]==k)?'disabled':'')+' onclick="pW('+k+')">'+esc(w)+'</button>').join('')+'</div><div class="msg">'+esc(e.startMsg)+'</div></div>'},
+// 3 التفسير
+()=>{st().done=1;say('اقرأ البطاقات جيداً، ففيها كل ما تحتاجه للتقويم.');
+ return '<div class="card"><h2>نفسّر ما اكتشفناه</h2>'+CFG.teach.map(t=>'<div class="rule"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p>'+(t.visual?'<p class="vis">'+esc(t.visual)+'</p>':'')+(t.tip?'<p class="tip">'+esc(t.tip)+'</p>':'')+'</div>').join('')+'</div>'},
+// 4 الاستنتاج
+()=>{const s=st();s.r=s.r||[0,0];say('أكمل القاعدتين باختيار الكلمة المناسبة.');
+ return '<div class="card"><h2>نستنتج القاعدتين</h2>'+CFG.rules.map((r,k)=>s.r[k]?'<div class="rule ok"><p>'+esc(r.pre)+' <b>'+esc(r.a)+'</b> '+esc(r.post)+'</p></div>':'<div class="rule"><p>'+esc(r.pre)+' <span class="blank">؟؟؟</span> '+esc(r.post)+'</p><div class="row">'+r.opts.map(w=>'<button class="opt" onclick="rl('+k+',\''+esc(w)+'\')">'+esc(w)+'</button>').join('')+'</div></div>').join('')+'<p class="tip">'+esc(CFG.ruleTip)+'</p></div>'},
+...Array.from({length:6},(_,n)=>()=>quiz(n)),
+// 11 النتيجة
+()=>{let sc=0;for(let k=5;k<11;k++)sc+=S[k]?S[k].sc||0:0;st().done=1;
+ const m=sc>=5?'ممتاز! أنت بطل درس «'+CFG.title+'».':sc>=3?'جيد جداً! راجع التفسير ثم حاول مجدداً.':'لا بأس! أعد المحاولة وسنتحسّن معاً.';say(m);
+ return '<div class="card c"><h1>النتيجة النهائية</h1><div class="row">'+[...Array(6)].map((_,k)=>star(k<sc)).join('')+'</div><p class="score">'+sc+' / 6</p><p>'+m+'</p><p class="tip">'+esc(CFG.tip)+'</p><button class="big" onclick="reset()">العب من جديد</button></div>'}
+];
+
+/* تنقّل */
+function render(){S[i]||(S[i]={});$('#stage').innerHTML=scr[i]();$('#bar').style.width=i/11*100+'%';$('#lab').textContent=names[i];nav()}
+function nav(){$('#prev').disabled=i==0;$('#next').disabled=!S[i].done;$('#next').style.display=i==11?'none':'';$('#retry').style.display=(i==0||i==3||i==11)?'none':''}
+const go=n=>{i=n;render();scrollTo(0,0)};
+const reset=()=>{for(const k in S)delete S[k];go(0)};
+$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go(i+1);$('#home').onclick=()=>go(0);
+$('#retry').onclick=()=>{delete S[i];render()};
+
+/* 1: الملاحظة */
+function obs(k,ok){const s=st();
+ if(ok){s.f.push(k);render();if(s.f.length==2){s.done=1;nav();say('رائع! لاحظت الملاحظتين الصحيحتين. هيا نجرّب بأنفسنا.')}else say('ملاحظة صحيحة! هل من ملاحظة صحيحة أخرى؟')}
+ else{s.w.push(k);render();say('ليست هذه ملاحظة صحيحة. اقرأها مرة أخرى وفكّر جيداً.',false)}}
+
+/* 2: الاستكشاف */
+function ord(k){const s=st(),e=CFG.explore;
+ if(k==s.next){s.ok.push(k);s.next++;render();if(s.next==e.items.length){s.done=1;nav();say('أحسنت! رتبت كل الأحداث ترتيباً صحيحاً. هيا نفسّر ما اكتشفناه.')}else say('صحيح! ما الحدث الذي يأتي بعد ذلك؟')}
+ else{say(e.wrongMsg,false)}}
+function srt(k,g){const s=st(),e=CFG.explore;
+ if(e.items[k].g==g){s.done2[k]=g;render();if(Object.keys(s.done2).length==e.items.length){s.done=1;nav();say('أحسنت! صنّفت كل البطاقات تصنيفاً صحيحاً. هيا نفسّر ما اكتشفناه.')}else say('صحيح! واصل التصنيف.')}
+ else{say(e.wrongMsg,false)}}
+function pI(k){const s=st();s.si=k;render();say('اختر الآن ما يناسب هذه البطاقة.')}
+function pW(w){const s=st(),e=CFG.explore;
+ if(s.si==null){say('اضغط أولاً على بطاقة من البطاقات.',false);return}
+ if(e.ans[s.si]==w){s.m[s.si]=1;s.si=null;render();if(Object.keys(s.m).length==e.left.length){s.done=1;nav();say('أحسنت! طابقت كل البطاقات. هيا نفسّر ما اكتشفناه.')}else say('صحيح! واصل المطابقة.')}
+ else{say(e.wrongMsg,false)}}
+
+/* 4: الاستنتاج */
+function rl(k,w){const s=st();
+ if(w==CFG.rules[k].a){s.r[k]=1;render();if(s.r[0]&&s.r[1]){s.done=1;nav();say('أحسنت! استنتجنا القاعدتين. هيا نختبر أنفسنا.')}else say('صحيح! بقيت قاعدة واحدة.')}
+ else say(CFG.rules[k].hint,false)}
+
+/* 5-10: التقويم */
+function quiz(n){const q=CFG.q[n],s=st();s.w=s.w||[];
+ say(s.d?'أحسنت يا بطل!':s.bad?'حاول مرة أخرى، أنت قادر!':'فكّر جيداً ثم أجب.',!(s.bad&&!s.d));
+ const dis=k=>s.d||s.w.includes(k)?'disabled':'',cl=k=>(s.d&&k==q.a?' ok':'')+(s.w.includes(k)?' no':'');
+ if(s.d)st().done=1;
+ return '<div class="card"><h2>التطبيق والتقويم</h2><p><b>'+esc(q.q)+'</b></p><div class="opts">'+q.o.map((o,k)=>'<button class="opt'+cl(k)+'" '+dis(k)+' onclick="ans('+k+')">'+esc(o)+'</button>').join('')+'</div>'+(s.fb?'<div class="fb '+(s.fb.ok?'ok':'no')+'">'+esc(s.fb.t)+'</div>':'')+'</div>'}
+function fin(s,q){s.d=1;s.done=1;if(!s.bad)s.sc=1;s.fb={ok:1,t:'صحيح! الإجابة الصحيحة هي «'+q.o[q.a]+'».'}}
+function ans(k){const q=CFG.q[i-5],s=st();if(s.d)return;
+ if(k==q.a)fin(s,q);else{s.bad=1;s.w.push(k);s.fb={ok:0,t:'ليست هذه الإجابة. '+(q.h?'تلميح: '+q.h:'فكّر مرة أخرى ثم حاول.')}}
+ render()}
+
+render();
+</script>
+</body>
+</html>
