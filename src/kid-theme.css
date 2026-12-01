@@ -3421,3 +3421,33 @@ html.a11y-reduce-motion *::after {
   gap: 6px;
   align-items: flex-start;
 }
+
+.app-footer {
+  text-align: center;
+  padding: 24px 16px 32px;
+}
+
+.app-footer .whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+}
+
+.app-footer .whatsapp-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.app-footer .copyright {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
