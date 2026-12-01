@@ -17,14 +17,16 @@ function formatSize(sizeKB: number): string {
 
 function PaperCard({
   paper,
-  onOpen,
+  isOpen,
+  onToggle,
 }: {
   paper: ExamPaper;
-  onOpen: (paper: ExamPaper) => void;
+  isOpen: boolean;
+  onToggle: (paper: ExamPaper) => void;
 }) {
   const url = `/exams/${paper.file}`;
   return (
-    <div className="paper-card">
+    <div className={isOpen ? 'paper-card open' : 'paper-card'}>
       <div className="paper-title">{paper.title}</div>
       <div className="paper-meta">
         <span className="hud-pill">{SUBJECT_BY_ID[paper.subject].name}</span>
@@ -34,13 +36,32 @@ function PaperCard({
         <span className="hud-pill">{formatSize(paper.sizeKB)}</span>
       </div>
       <div className="paper-actions">
-        <button className="btn primary small" onClick={() => onOpen(paper)}>
-          📄 عرض الورقة
+        <button className="btn primary small" onClick={() => onToggle(paper)}>
+          {isOpen ? '✕ إغلاق الورقة' : '📄 عرض الورقة'}
         </button>
         <a className="btn ghost small" href={url} download={paper.file}>
           ⬇️ تحميل PDF
         </a>
       </div>
+      {isOpen && (
+        <div className="paper-viewer">
+          <div className="paper-viewer-bar">
+            <a
+              className="btn ghost small"
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              فتح في تبويب جديد ↗
+            </a>
+          </div>
+          <iframe
+            className="pdf-frame"
+            src={url}
+            title={`ورقة: ${paper.title}`}
+          />
+        </div>
+      )}
       <p className="paper-source">المصدر: {paper.source}</p>
     </div>
   );
@@ -56,6 +77,8 @@ export function ExamsView() {
   const [level, setLevel] = useState<Level>(defaultLevel);
   const [subject, setSubject] = useState<SubjectId | 'all'>('all');
   const [open, setOpen] = useState<ExamPaper | null>(null);
+  const togglePaper = (paper: ExamPaper) =>
+    setOpen((current) => (current?.file === paper.file ? null : paper));
 
   const levelPapers = useMemo(() => EXAM_PAPERS.filter((paper) => paper.level === level), [level]);
   const subjectsInLevel = useMemo(
@@ -89,35 +112,6 @@ export function ExamsView() {
           </p>
         </div>
       </div>
-
-      {open && (
-        <section className="pdf-viewer" aria-label={`عرض: ${open.title}`}>
-          <div className="pdf-viewer-head">
-            <strong>{open.title}</strong>
-            <div className="game-actions">
-              <a className="btn ghost small" href={`/exams/${open.file}`} download={open.file}>
-                ⬇️ تحميل
-              </a>
-              <a
-                className="btn ghost small"
-                href={`/exams/${open.file}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                فتح في تبويب جديد ↗
-              </a>
-              <button className="btn ghost small" onClick={() => setOpen(null)}>
-                ✕ إغلاق
-              </button>
-            </div>
-          </div>
-          <iframe
-            className="pdf-frame"
-            src={`/exams/${open.file}`}
-            title={`ورقة: ${open.title}`}
-          />
-        </section>
-      )}
 
       <div className="exams-tabs" role="tablist" aria-label="اختر المستوى">
         {([1, 2, 3, 4, 5, 6] as Level[]).map((value) => {
@@ -171,7 +165,7 @@ export function ExamsView() {
               </h3>
               <div className="papers-grid">
                 {group.papers.map((paper) => (
-                  <PaperCard key={paper.file} paper={paper} onOpen={setOpen} />
+                  <PaperCard key={paper.file} paper={paper} isOpen={open?.file === paper.file} onToggle={togglePaper} />
                 ))}
               </div>
             </div>
@@ -189,7 +183,7 @@ export function ExamsView() {
               <h3>الامتحان الموحد المحلي — دورة يناير ({mahalli.length})</h3>
               <div className="papers-grid">
                 {mahalli.map((paper) => (
-                  <PaperCard key={paper.file} paper={paper} onOpen={setOpen} />
+                  <PaperCard key={paper.file} paper={paper} isOpen={open?.file === paper.file} onToggle={togglePaper} />
                 ))}
               </div>
             </div>
@@ -199,7 +193,7 @@ export function ExamsView() {
               <h3>الامتحان الموحد الإقليمي — دورة يونيو ({iqlimi.length})</h3>
               <div className="papers-grid">
                 {iqlimi.map((paper) => (
-                  <PaperCard key={paper.file} paper={paper} onOpen={setOpen} />
+                  <PaperCard key={paper.file} paper={paper} isOpen={open?.file === paper.file} onToggle={togglePaper} />
                 ))}
               </div>
             </div>
