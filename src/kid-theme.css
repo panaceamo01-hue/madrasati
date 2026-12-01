@@ -764,6 +764,15 @@ body {
   transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease;
 }
 
+.level-tab small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: #f4edff;
+  color: #6a3fd0;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
 .lesson-tab small {
   font-size: 0.66rem;
   font-weight: 700;

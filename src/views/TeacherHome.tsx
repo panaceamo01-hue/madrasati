@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { lessonsFor } from '../data';
+import { LESSONS, lessonsFor } from '../data';
 import { OFFICIAL_FICHES } from '../data/teacher-fiches';
 import { LEVEL_NAMES, LEVELS, SUBJECTS } from '../data/subjects';
 import type { Level, SubjectId } from '../types';
@@ -9,6 +9,8 @@ export function TeacherHome() {
   const [level, setLevel] = useState<Level>(6);
   const [subject, setSubject] = useState<SubjectId | 'all'>('all');
   const [query, setQuery] = useState('');
+
+  const levelCounts = useMemo(() => LEVELS.map((item) => lessonsFor(item).length), []);
 
   const lessons = useMemo(() => {
     const base = lessonsFor(level, subject === 'all' ? undefined : subject);
@@ -30,7 +32,7 @@ export function TeacherHome() {
       </div>
 
       <div className="level-tabs" role="tablist" aria-label="مستوى الدرس">
-        {LEVELS.map((item) => (
+        {LEVELS.map((item, index) => (
           <button
             key={item}
             className={`level-tab${level === item ? ' active' : ''}`}
@@ -38,6 +40,7 @@ export function TeacherHome() {
             aria-pressed={level === item}
           >
             {LEVEL_NAMES[item]}
+            <small>{levelCounts[index]}</small>
           </button>
         ))}
       </div>
@@ -81,6 +84,7 @@ export function TeacherHome() {
       <p className="license-note">
         {lessons.length} درسًا في {LEVEL_NAMES[level]}
         {subject !== 'all' ? ` · ${SUBJECTS.find((item) => item.id === subject)?.name}` : ''}
+        {' · '}المجموع {LESSONS.length} درسًا في كل المستويات
       </p>
 
       <div className="teacher-lessons">
