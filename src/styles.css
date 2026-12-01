@@ -1868,6 +1868,7 @@ html[dir='rtl'] .switch input:checked + span::after {
 @media print {
   .topbar,
   .bottom-nav,
+  .copyright-bar,
   .skip-link,
   .update-banner,
   .no-print {

@@ -37,20 +37,27 @@ function currentRoute(): Route {
   return parseRoute(window.location.hash);
 }
 
-/** تذييل موحد: زر واتساب «تواصل معي» + حقوق النشر. */
-function AppFooter() {
+/** سطر الحقوق ثابت في أسفل كل الصفحات. */
+function CopyrightBar() {
   return (
-    <footer className="app-footer">
-      <a
-        className="whatsapp-btn"
-        href="https://wa.me/212603555699?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <span aria-hidden="true">💬</span> تواصل معي
-      </a>
-      <p className="copyright">© 2026 جميع الحقوق محفوظة لصاحب التطبيق مصعب حاميد</p>
-    </footer>
+    <div className="copyright-bar">
+      © 2026 جميع الحقوق محفوظة لصاحب التطبيق مصعب حاميد
+    </div>
+  );
+}
+
+/** زر واتساب عائم ثابت في كل الصفحات، يتحرك ببطء (طفو لطيف). */
+function WhatsAppFloat() {
+  return (
+    <a
+      className="whatsapp-float"
+      href="https://wa.me/212603555699?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%AF%D8%B1%D8%B3%D8%AA%D9%8A"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="تواصل معي عبر واتساب"
+    >
+      <span aria-hidden="true">💬</span> تواصل معي
+    </a>
   );
 }
 
@@ -127,7 +134,8 @@ export function App() {
             <AdminView />
           </div>
         </main>
-        <AppFooter />
+        <CopyrightBar />
+        <WhatsAppFloat />
       </div>
     );
   }
@@ -147,7 +155,8 @@ export function App() {
             />
           </div>
         </main>
-        <AppFooter />
+        <CopyrightBar />
+        <WhatsAppFloat />
       </div>
     );
   }
@@ -168,7 +177,8 @@ export function App() {
             />
           </div>
         </main>
-        <AppFooter />
+        <CopyrightBar />
+        <WhatsAppFloat />
       </div>
     );
   }
@@ -192,7 +202,8 @@ export function App() {
             />
           </div>
         </main>
-        <AppFooter />
+        <CopyrightBar />
+        <WhatsAppFloat />
       </div>
     );
   }
@@ -237,7 +248,8 @@ export function App() {
             )}
           </div>
         </main>
-        <AppFooter />
+        <CopyrightBar />
+        <WhatsAppFloat />
       </div>
     );
   }
@@ -302,7 +314,8 @@ export function App() {
             route.name === 'teacherGame') && <Home />}
         </div>
       </main>
-      <AppFooter />
+      <CopyrightBar />
+      <WhatsAppFloat />
 
       <BottomNav current={route.name} />
     </div>
