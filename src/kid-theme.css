@@ -2788,6 +2788,24 @@ body {
   flex-shrink: 0;
 }
 
+/* الآية الجارية أثناء التلاوة بصوت المنشاوي. */
+.ayah.playing {
+  background: #fff3bf;
+  border-radius: 14px;
+  padding-inline: 10px;
+}
+
+.basmala.playing {
+  background: #fff3bf;
+  border-radius: 14px;
+}
+
+.reciter-note {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0 0 12px;
+}
+
 .record-box,
 .memorize-box {
   background: #fff;

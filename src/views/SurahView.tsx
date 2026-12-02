@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { BASMALA, LESSON_FOR_SURAH, SURAHS_BY_ID } from '../data/quran';
 import { LEVEL_NAMES } from '../data/subjects';
 import { deleteRecording, loadRecording, recordingSupported, saveRecording, startRecording, type ActiveRecording } from '../lib/recording';
-import { speak, speechAvailable, stopSpeaking } from '../lib/speech';
+import { ayahAudioUrl, playAyah, playSurah, stopQuranAudio, type QuranAudioCallbacks } from '../lib/quranAudio';
+import { stopSpeaking } from '../lib/speech';
 import { setMemorizationStatus } from '../lib/store';
 import { useProgress } from '../lib/useProgress';
 import { useProfiles } from '../lib/useProfiles';
@@ -27,6 +28,10 @@ export function SurahView({ surahId }: Props) {
   const [savedNote, setSavedNote] = useState('');
   const [error, setError] = useState('');
   const [seconds, setSeconds] = useState(0);
+  /** الآية الجارية في التلاوة (-1 للبسملة، null عند التوقف). */
+  const [playingAyah, setPlayingAyah] = useState<number | null>(null);
+  const [audioError, setAudioError] = useState('');
+  const [isPlaying, setIsPlaying] = useState(false);
   const timer = useRef<number | null>(null);
 
   const status: 0 | 1 | 2 = progress.memorization?.[surahId]?.status ?? 0;
@@ -58,12 +63,22 @@ export function SurahView({ surahId }: Props) {
   useEffect(
     () => () => {
       stopSpeaking();
+      stopQuranAudio();
       if (timer.current !== null) window.clearInterval(timer.current);
       if (audioUrl) URL.revokeObjectURL(audioUrl);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+
+  // عند الانتقال إلى سورة أخرى: أوقف تلاوة السورة السابقة.
+  useEffect(() => {
+    stopQuranAudio();
+    setPlayingAyah(null);
+    setIsPlaying(false);
+    setAudioError('');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [surahId]);
 
   if (!surah) {
     return (
@@ -76,8 +91,55 @@ export function SurahView({ surahId }: Props) {
     );
   }
 
-  const fullText = [...surah.verses].join(' ');
   const lessonId = LESSON_FOR_SURAH[surah.id];
+
+  /** وسائط مشتركة لتشغيل التلاوة: إبراز الآية الجارية ورسائل الخطأ. */
+  function audioCallbacks(): QuranAudioCallbacks {
+    return {
+      onAyah: (index) => setPlayingAyah(index),
+      onEnded: () => {
+        setIsPlaying(false);
+        setPlayingAyah(null);
+      },
+      onError: (message) => {
+        setIsPlaying(false);
+        setPlayingAyah(null);
+        setAudioError(message);
+      },
+    };
+  }
+
+  /** التلاوة تحتاج الإنترنت (بث آية بآية)؛ النص والتسجيل يعملان دونه. */
+  function ensureOnline(): boolean {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setAudioError('الاستماع يحتاج الإنترنت — النص والتسجيل يعملان دونه.');
+      return false;
+    }
+    return true;
+  }
+
+  function handleListenSurah() {
+    setAudioError('');
+    if (!ensureOnline()) return;
+    stopSpeaking();
+    setIsPlaying(true);
+    playSurah(surah, audioCallbacks());
+  }
+
+  function handleListenAyah(index: number) {
+    setAudioError('');
+    if (!ensureOnline()) return;
+    stopSpeaking();
+    setIsPlaying(true);
+    playAyah(ayahAudioUrl(surah.number, index + 1), index, audioCallbacks());
+  }
+
+  function handleStopAudio() {
+    stopQuranAudio();
+    stopSpeaking();
+    setIsPlaying(false);
+    setPlayingAyah(null);
+  }
 
   async function beginRecording() {
     setError('');
@@ -139,27 +201,24 @@ export function SurahView({ surahId }: Props) {
       </div>
 
       <div className="surah-actions">
-        <button
-          className="btn primary"
-          onClick={() => speak(`${surah.name}. ${fullText}`)}
-          disabled={!speechAvailable()}
-        >
-          🔊 استمع إلى السورة
+        <button className="btn primary" onClick={handleListenSurah}>
+          {isPlaying ? '🎧 جارٍ تشغيل التلاوة…' : '🔊 استمع إلى السورة'}
         </button>
-        <button className="btn ghost" onClick={stopSpeaking}>
+        <button className="btn ghost" onClick={handleStopAudio}>
           ⏹ إيقاف الصوت
         </button>
       </div>
+      <p className="reciter-note">التلاوة بصوت الشيخ محمد صديق المنشاوي (مرتل)</p>
+      {audioError && <p className="record-error">{audioError}</p>}
 
       <section className="surah-text" lang="ar" dir="rtl">
-        {surah.id !== 'fatiha' && <p className="basmala">{BASMALA}</p>}
+        {surah.id !== 'fatiha' && <p className={playingAyah === -1 ? 'basmala playing' : 'basmala'}>{BASMALA}</p>}
         {surah.verses.map((verse, index) => (
-          <p className="ayah" key={index}>
+          <p className={playingAyah === index ? 'ayah playing' : 'ayah'} key={index}>
             <span className="ayah-text">{verse}</span>
             <button
               className="ayah-listen"
-              onClick={() => speak(verse)}
-              disabled={!speechAvailable()}
+              onClick={() => handleListenAyah(index)}
               aria-label={`استمع إلى الآية ${index + 1}`}
               title="استمع إلى الآية"
             >
