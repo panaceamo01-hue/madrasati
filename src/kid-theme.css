@@ -3308,6 +3308,21 @@ html.a11y-reduce-motion *::after {
   box-shadow: var(--shadow-soft);
 }
 
+/* بطاقة «فعّل الإشعارات»: تظهر بعد تثبيت التطبيق لمن لم يفعّل إشعار
+   الصباح بعد (نفس بنية لافتة التذكير اللطيف، بلون أخضر مميز). */
+.push-prompt-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 6px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: #e6f4ea;
+  border: 2px solid #1f6f5c;
+  box-shadow: var(--shadow-soft);
+}
+
 .reminder-emoji {
   font-size: 1.6rem;
 }

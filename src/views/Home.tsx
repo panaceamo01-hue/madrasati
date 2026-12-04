@@ -7,6 +7,7 @@ import { switchProfile, todayMinutes, totalStars, todayKey } from '../lib/store'
 import { triggerReminder } from '../lib/reminder';
 import { useProgress } from '../lib/useProgress';
 import { useProfiles } from '../lib/useProfiles';
+import { PushPromptBanner } from '../components/PushPromptBanner';
 import { levelUnlocked, levelStatus, nextLessonFor, visibleLevels } from '../lib/unlock';
 
 const LEVEL_EMOJI: Record<Level, string> = {
@@ -115,6 +116,8 @@ export function Home() {
           <span className="blob" />
         </div>
       </section>
+
+      <PushPromptBanner />
 
       {reminderVisible && (
         <section className="reminder-banner" role="status" aria-label="تذكير لطيف بحصة اليوم">
