@@ -8,6 +8,7 @@ import { clearSetupDone, isSetupDone, markSetupDone } from './lib/setup';
 import { LESSON_BY_ID } from './data';
 import { BottomNav } from './components/BottomNav';
 import { UpdateBanner } from './components/UpdateBanner';
+import { InstallAppButton } from './components/InstallAppButton';
 import { Home } from './views/Home';
 import { LevelView } from './views/LevelView';
 import { LessonPlayer } from './views/LessonPlayer';
@@ -136,6 +137,7 @@ export function App() {
         </main>
         <CopyrightBar />
         <WhatsAppFloat />
+        <InstallAppButton fixed className="install-float-btn" />
       </div>
     );
   }
@@ -157,6 +159,7 @@ export function App() {
         </main>
         <CopyrightBar />
         <WhatsAppFloat />
+        <InstallAppButton fixed className="install-float-btn" />
       </div>
     );
   }
@@ -179,6 +182,7 @@ export function App() {
         </main>
         <CopyrightBar />
         <WhatsAppFloat />
+        <InstallAppButton fixed className="install-float-btn" />
       </div>
     );
   }
@@ -204,6 +208,7 @@ export function App() {
         </main>
         <CopyrightBar />
         <WhatsAppFloat />
+        <InstallAppButton fixed className="install-float-btn" />
       </div>
     );
   }
@@ -250,6 +255,7 @@ export function App() {
         </main>
         <CopyrightBar />
         <WhatsAppFloat />
+        <InstallAppButton fixed className="install-float-btn" />
       </div>
     );
   }
@@ -316,6 +322,7 @@ export function App() {
       </main>
       <CopyrightBar />
       <WhatsAppFloat />
+      <InstallAppButton fixed className="install-float-btn" />
 
       <BottomNav current={route.name} />
     </div>

@@ -1581,6 +1581,51 @@ body {
   max-width: 280px;
 }
 
+/* زر تحميل التطبيق العائم: ثابت في كل الصفحات، يمين الشاشة فوق شريط
+   التنقل (يقابل زر واتساب العائم على الجهة الأخرى)، ويختفي عند الطباعة
+   ومع التثبيت (المكوّن نفسه لا يُعرض إن كان التطبيق مثبّتًا). */
+.install-wrap--fixed {
+  position: fixed;
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  inset-inline-start: 16px;
+  z-index: 70;
+}
+
+.install-float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1f6f5c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(31, 111, 92, 0.45);
+}
+
+.install-float-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.install-wrap--fixed .install-help {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 32px));
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
 .license-owner {
   text-align: center;
   margin-top: 16px;

@@ -10,7 +10,6 @@ import {
   unsubscribeDailyPush,
   type DailyPushState,
 } from '../lib/dailyPush';
-import { InstallAppButton } from '../components/InstallAppButton';
 
 type OfflineState = 'checking' | 'ready' | 'dev' | 'insecure' | 'unsupported';
 type UpdateState = 'idle' | 'checking' | 'up-to-date' | 'available' | 'unsupported';
@@ -285,19 +284,6 @@ export function SettingsView() {
               أعلى الصفحة يقفز بك مباشرة إلى الدرس أو القائمة.
             </small>
           </div>
-        </div>
-      </div>
-
-      <div className="settings-card">
-        <h2 className="settings-title">⬇️ تحميل التطبيق</h2>
-        <div className="setting-row">
-          <div>
-            <p>ثبّت التطبيق على جهازك</p>
-            <small>
-              يثبّت كأيقونة على الشاشة الرئيسية، ويعمل دون إنترنت بعد أول فتح.
-            </small>
-          </div>
-          <InstallAppButton className="btn ghost small" />
         </div>
       </div>
 

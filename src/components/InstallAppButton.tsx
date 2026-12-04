@@ -9,14 +9,18 @@ import {
 
 interface Props {
   className?: string;
+  /** زر عائم ثابت في كل الصفحات (يُركَّب مرة واحدة في App). */
+  fixed?: boolean;
 }
 
 /**
  * زر تحميل التطبيق: يثبّت التطبيق كأيقونة على الشاشة الرئيسية.
  * يختفي تلقائيًا إن كان التطبيق مثبّتًا أصلًا. في المتصفحات بلا نافذة
  * تثبيت (مثل سفاري على آيفون) يعرض تعليمات التثبيت اليدوي.
+ * يظهر دائمًا لكل من يفتح التطبيق في المتصفح (لا ينتظر حدث التثبيت)،
+ * والضغطة تطلق نافذة التثبيت الأصلية إن توفرت، وإلا تعليمات يدوية.
  */
-export function InstallAppButton({ className = 'btn ghost small' }: Props) {
+export function InstallAppButton({ className = 'btn ghost small', fixed = false }: Props) {
   const [status, setStatus] = useState<InstallStatus>(() => getInstallStatus());
   const [showHelp, setShowHelp] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -34,7 +38,7 @@ export function InstallAppButton({ className = 'btn ghost small' }: Props) {
   }
 
   return (
-    <span className="install-wrap">
+    <span className={fixed ? 'install-wrap install-wrap--fixed' : 'install-wrap'}>
       <button
         type="button"
         className={className}
